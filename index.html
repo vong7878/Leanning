@@ -68,7 +68,7 @@
                 <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-door-closed"></i></div>
                 <div>
                   <div class="text-sm font-extrabold text-slate-900">ຫ້ອງໂຕລຸ່ມ</div>
-                  <p class="text-xs text-slate-500">ພາສາລາວ, ພູມສາດ-ປະຫວັດສາດ, ສຶກສາພົນລະເມືອງ</p>
+                  <p class="text-xs text-slate-500">ພາສາລາວ - ວັນນະຄະດີ, ພູມສາດ-ປະຫວັດສາດ, ສຶກສາພົນລະເມືອງ</p>
                 </div>
               </button>
             </div>
@@ -139,7 +139,7 @@
           <div>
             <span class="text-xs font-extrabold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">ຫ້ອງທີ 2</span>
             <h2 class="text-xl font-extrabold text-slate-900 mt-3">ຫ້ອງໂຕລຸ່ມ</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">ວິຊາ: ພາສາລາວ, ພູມສາດ-ປະຫວັດສາດ, ສຶກສາພົນລະເມືອງ</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">ວິຊາ: ພາສາລາວ - ວັນນະຄະດີ, ພູມສາດ-ປະຫວັດສາດ, ສຶກສາພົນລະເມືອງ</p>
           </div>
           <button type="button" onclick="openRoom('lower_room')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-2xl">
             ເຂົ້າ ຫ້ອງໂຕລຸ່ມ
@@ -613,6 +613,8 @@ const PHYSICS_50 = [
   { id: 49, topic: "ການປະຕິບັດຕົນເປັນພົນລະເມືອງດີ", question: "ຄຸນລັກສະນະໃດທີ່ສະແດງເຖິງພົນລະເມືອງດີໃນຍຸກປັດຈຸບັນ?", options: ["ມີຄວາມຮູ້ ຄວາມຊື່ສັດ ຮັບຜິດຊອບ ເຄົາລົບກົດໝາຍ ແລະ ມີຈິດສຳນຶກສ່ວນລວມ", "ເຫັນແກ່ຕົວ ແລະ ລະເມີດກົດໝາຍ", "ບໍ່ສົນໃຈການຮຽນຮູ້", "ສ້າງຄວາມເດືອດຮ້ອນໃຫ້ຜູ້ອື່ນ"], correctIndex: 0, explanation_lo: "ພົນລະເມືອງທີ່ດີປະສານທັງຄວາມຮູ້ ຄຸນສົມບັດ ແລະ ຄວາມຮັບຜິດຊອບຕໍ່ສັງຄົມ." },
   { id: 50, topic: "ສຶກສາພົນລະເມືອງ ມ.4 • ສະຫຼຸບ", question: "ເປັນຫຍັງວິຊາສຶກສາພົນລະເມືອງຈຶ່ງສຳຄັນຕໍ່ນັກຮຽນ ມ.4?", options: ["ຊ່ວຍໃຫ້ເຂົ້າໃຈສິດ-ພັນທະ ກົດໝາຍ ຄຸນສົມບັດ ແລະ ການຢູ່ຮ່ວມກັນຢ່າງມີຄຸນນະພາບໃນສັງຄົມ", "ໃຊ້ສອບຢ່າງດຽວໂດຍບໍ່ໃຊ້ໃນຊີວິດຈິງ", "ບໍ່ກ່ຽວກັບການຢູ່ຮ່ວມກັນ", "ໃຊ້ໄດ້ສະເພາະໃນອະດີດ"], correctIndex: 0, explanation_lo: "ສຶກສາພົນລະເມືອງຊ່ວຍປູພື້ນຖານການເປັນພົນລະເມືອງທີ່ມີຄຸນນະພາບທັງໃນໂຮງຮຽນ ແລະ ສັງຄົມ." }
 ];
+const LAO_LIT_50 = LAO_50;
+
 const ROOMS_DATA = {
   top_room: {
     id: "top_room",
@@ -627,7 +629,7 @@ const ROOMS_DATA = {
     id: "lower_room",
     title: "ຫ້ອງໂຕລຸ່ມ",
     subjects: {
-      lao: { id: "lao", name: "ພາສາລາວ (50 ຂໍ້)", durationSec: 60 * 60, questions: LAO_50 },
+      lao_lit: { id: "lao_lit", name: "ພາສາລາວ - ວັນນະຄະດີ (50 ຂໍ້)", durationSec: 60 * 60, questions: LAO_LIT_50 },
       history_geo: { id: "history_geo", name: "ປະຫວັດສາດ - ພູມສາດ (50 ຂໍ້)", durationSec: 60 * 60, questions: HISTORY_GEO_50 },
       civics: { id: "civics", name: "ສຶກສາພົນລະເມືອງ (50 ຂໍ້)", durationSec: 60 * 60, questions: CIVICS_50 }
     }

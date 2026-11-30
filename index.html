@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ຫ້ອງຮຽນອອນລາຍ ມ.4 — Online Classroom & ຫ້ອງໂຕເທິງ</title>
+  <title>ຫ້ອງຮຽນອອນລາຍ ມ.4 — ຫຼາຍຫ້ອງ & ຫຼາຍວິຊາ</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,7 +31,7 @@
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-  <!-- TOP BAR WITH SUBMENU -->
+  <!-- TOP BAR -->
   <header class="bg-white/95 backdrop-blur-xs border-b border-slate-200 sticky top-0 z-40 shadow-2xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="h-16 flex items-center justify-between gap-3">
@@ -41,35 +41,34 @@
           </div>
           <div class="truncate">
             <div class="text-sm sm:text-base font-extrabold text-slate-900 truncate">ຫ້ອງຮຽນອອນລາຍ ມ.4</div>
-            <div class="text-[11px] text-slate-500 hidden md:block">Online Classroom • Grade 10</div>
+            <div class="text-[11px] text-slate-500 hidden md:block">ຫຼາຍຫ້ອງ • ຫຼາຍວິຊາ • ແຈ້ງຄູອັດຕະໂນມັດ</div>
           </div>
         </button>
 
         <nav class="hidden lg:flex items-center gap-1">
-          <button id="nav-btn-dashboard" type="button" onclick="navigateSection('dashboard')" class="nav-link-btn px-3.5 py-2 rounded-xl text-sm font-bold text-classroom-700 bg-classroom-50">
-            <i class="fa-solid fa-chart-pie mr-1.5"></i> ໜ້າຫຼັກຫ້ອງຮຽນ
-          </button>
-          <button id="nav-btn-lessons" type="button" onclick="navigateSection('lessons')" class="nav-link-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">
-            <i class="fa-solid fa-book-open mr-1.5"></i> ບົດຮຽນ
-          </button>
-          <button id="nav-btn-assignments" type="button" onclick="navigateSection('assignments')" class="nav-link-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">
-            <i class="fa-solid fa-clipboard-check mr-1.5"></i> ວຽກມອບໝາຍ
+          <button type="button" onclick="navigateSection('dashboard')" class="px-3.5 py-2 rounded-xl text-sm font-bold text-classroom-700 bg-classroom-50">
+            <i class="fa-solid fa-chart-pie mr-1.5"></i> ໜ້າຫຼັກ
           </button>
 
-          <div class="relative" id="desktop-dropdown-wrapper">
-            <button id="nav-btn-exam-menu" type="button" onclick="toggleDesktopDropdown(event)" class="nav-link-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 inline-flex items-center gap-1.5">
+          <div class="relative" id="desktop-rooms-wrapper">
+            <button type="button" onclick="toggleDesktopRoomsMenu(event)" class="px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 inline-flex items-center gap-1.5">
               <i class="fa-solid fa-layer-group text-indigo-600"></i>
-              <span>ຫ້ອງຮຽນ & ສອບເສັງ</span>
-              <i id="desktop-dropdown-caret" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+              <span>ເລືອກຫ້ອງຮຽນ</span>
+              <i class="fa-solid fa-chevron-down text-xs"></i>
             </button>
-            <div id="desktop-dropdown-menu" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50">
-              <button type="button" onclick="openTopRoomExam()" class="w-full px-4 py-3 text-left hover:bg-indigo-50 flex items-start gap-3">
-                <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
-                  <i class="fa-solid fa-door-open text-sm"></i>
-                </div>
+            <div id="desktop-rooms-menu" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50">
+              <button type="button" onclick="openRoom('top_room'); closeDesktopRoomsMenu();" class="w-full px-4 py-3 text-left hover:bg-indigo-50 flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-door-open"></i></div>
                 <div>
-                  <div class="text-sm font-extrabold text-slate-900">ຫ້ອງໂຕເທິງ <span class="en-text text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded">50 ຂໍ້</span></div>
-                  <p class="text-xs text-slate-500 mt-0.5">ສອບເສັງປາລະໄນພາສາອັງກິດ ມ.4</p>
+                  <div class="text-sm font-extrabold text-slate-900">ຫ້ອງໂຕເທິງ</div>
+                  <p class="text-xs text-slate-500">ພາສາອັງກິດ, ຄະນິດສາດ, ຟີຊິກສາດ</p>
+                </div>
+              </button>
+              <button type="button" onclick="openRoom('lower_room'); closeDesktopRoomsMenu();" class="w-full px-4 py-3 text-left hover:bg-emerald-50 flex items-start gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-door-closed"></i></div>
+                <div>
+                  <div class="text-sm font-extrabold text-slate-900">ຫ້ອງໂຕລຸ່ມ</div>
+                  <p class="text-xs text-slate-500">ພາສາລາວ, ພາສາອັງກິດ, ຄະນິດສາດ</p>
                 </div>
               </button>
             </div>
@@ -81,34 +80,26 @@
             <i class="fa-regular fa-clock text-amber-600 mr-1.5"></i>
             <span id="exam-timer-text" class="en-text">60:00</span>
           </div>
-          <button type="button" onclick="openTeacherPortalFromMenu()" class="inline-flex items-center bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-xl">
+          <button type="button" onclick="openTeacherPortal()" class="inline-flex items-center bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-xl">
             <i class="fa-solid fa-chalkboard-user text-amber-300 mr-1.5"></i>
             <span>ໜ້າຄູ</span>
             <span id="topbar-alert-badge" class="hidden ml-1.5 bg-rose-500 text-white text-[10px] en-text font-extrabold px-1.5 py-0.5 rounded-full">0</span>
           </button>
-          <button type="button" onclick="toggleMobileDrawer()" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800">
-            <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+          <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl bg-slate-100 text-slate-800">
+            <i class="fa-solid fa-bars text-lg"></i>
           </button>
         </div>
       </div>
 
-      <!-- Mobile Drawer with Submenu -->
-      <div id="mobile-nav-drawer" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
-        <button type="button" onclick="navigateSection('dashboard'); toggleMobileDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100">ໜ້າຫຼັກຫ້ອງຮຽນ</button>
-        <button type="button" onclick="navigateSection('lessons'); toggleMobileDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100">ບົດຮຽນ</button>
-        <button type="button" onclick="navigateSection('assignments'); toggleMobileDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100">ວຽກມອບໝາຍ</button>
-        <div class="pt-1">
-          <button type="button" onclick="toggleMobileSubmenu()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-extrabold text-indigo-900 bg-indigo-50 flex items-center justify-between">
-            <span><i class="fa-solid fa-layer-group text-indigo-600 mr-2"></i> ຫ້ອງຮຽນ & ສອບເສັງ</span>
-            <i id="mobile-submenu-caret" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
-          </button>
-          <div id="mobile-submenu-panel" class="mt-1 ml-4 pl-3 border-l-2 border-indigo-200">
-            <button type="button" onclick="openTopRoomExam(); toggleMobileDrawer(false);" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-extrabold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 flex items-center justify-between">
-              <span><i class="fa-solid fa-door-open mr-2"></i> ຫ້ອງໂຕເທິງ</span>
-              <span class="en-text text-[10px] bg-indigo-600 text-white px-2 py-0.5 rounded-full">50 ຂໍ້</span>
-            </button>
-          </div>
-        </div>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
+        <button type="button" onclick="navigateSection('dashboard'); toggleMobileMenu(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100">ໜ້າຫຼັກ</button>
+        <button type="button" onclick="openRoom('top_room'); toggleMobileMenu(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-extrabold text-indigo-700 bg-indigo-50">
+          <i class="fa-solid fa-door-open mr-2"></i> ຫ້ອງໂຕເທິງ (ຫຼາຍວິຊາ)
+        </button>
+        <button type="button" onclick="openRoom('lower_room'); toggleMobileMenu(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-extrabold text-emerald-700 bg-emerald-50">
+          <i class="fa-solid fa-door-closed mr-2"></i> ຫ້ອງໂຕລຸ່ມ (ຫຼາຍວິຊາ)
+        </button>
       </div>
     </div>
 
@@ -125,55 +116,66 @@
   </header>
 
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-    <!-- Dashboard -->
+    <!-- DASHBOARD -->
     <section id="section-dashboard" class="space-y-6">
-      <div class="bg-gradient-to-r from-classroom-800 via-classroom-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2 max-w-2xl">
-          <h1 class="text-2xl sm:text-3xl font-extrabold">ຫ້ອງຮຽນອອນລາຍ ມ.4</h1>
-          <p class="text-blue-100 text-xs sm:text-sm">ເລືອກເມນູຍ່ອຍ <strong>ຫ້ອງຮຽນ & ສອບເສັງ &gt; ຫ້ອງໂຕເທິງ</strong> ເພື່ອເຮັດບົດສອບເສັງປາລະໄນພາສາອັງກິດ 50 ຂໍ້.</p>
+      <div class="bg-gradient-to-r from-classroom-800 via-classroom-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-md">
+        <h1 class="text-2xl sm:text-3xl font-extrabold">ຫ້ອງຮຽນອອນລາຍ ມ.4</h1>
+        <p class="text-blue-100 text-xs sm:text-sm mt-1.5">ເລືອກຫ້ອງຮຽນ ແລະ ວິຊາທີ່ຕ້ອງການສອບເສັງ.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">ຫ້ອງທີ 1</span>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-3">ຫ້ອງໂຕເທິງ</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">ວິຊາ: ພາສາອັງກິດ, ຄະນິດສາດ, ຟີຊິກສາດ</p>
+          </div>
+          <button type="button" onclick="openRoom('top_room')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3 rounded-2xl">
+            ເຂົ້າ ຫ້ອງໂຕເທິງ
+          </button>
         </div>
-        <button type="button" onclick="openTopRoomExam()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-5 py-3 rounded-2xl shadow-md shrink-0">
-          <i class="fa-solid fa-door-open mr-1.5"></i> ເຂົ້າ ຫ້ອງໂຕເທິງ (50 ຂໍ້)
-        </button>
+
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-2xs flex flex-col justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">ຫ້ອງທີ 2</span>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-3">ຫ້ອງໂຕລຸ່ມ</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">ວິຊາ: ພາສາລາວ, ພາສາອັງກິດ, ຄະນິດສາດ</p>
+          </div>
+          <button type="button" onclick="openRoom('lower_room')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3 rounded-2xl">
+            ເຂົ້າ ຫ້ອງໂຕລຸ່ມ
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Lessons -->
-    <section id="section-lessons" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6">
-        <h2 class="text-lg font-extrabold text-slate-900">ບົດຮຽນພາສາອັງກິດ ມ.4</h2>
-        <p class="text-sm text-slate-600 mt-1">Tenses, Conditionals, Passive Voice, Relative Clauses, Vocabulary & Reading.</p>
-      </div>
-    </section>
-
-    <!-- Assignments -->
-    <section id="section-assignments" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-6">
-        <h2 class="text-lg font-extrabold text-slate-900">ວຽກມອບໝາຍ</h2>
-        <p class="text-sm text-slate-600 mt-1">ກະລຸນາທົບທວນບົດຮຽນກ່ອນເຂົ້າເຮັດຂໍ້ສອບໃນ ຫ້ອງໂຕເທິງ.</p>
-      </div>
-    </section>
-
-    <!-- Submenu: ຫ້ອງໂຕເທິງ -->
-    <section id="section-exam-top-room" class="hidden space-y-6">
+    <!-- MULTI-ROOM & MULTI-SUBJECT EXAM SECTION -->
+    <section id="section-room-exam" class="hidden space-y-6">
       <div class="bg-indigo-900 text-white rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <div class="text-xs font-bold text-indigo-200">ຫ້ອງຮຽນ & ສອບເສັງ &gt; ຫ້ອງໂຕເທິງ</div>
-          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">ສອບເສັງປາລະໄນພາສາອັງກິດ ມ.4 (50 ຂໍ້)</h2>
+          <div id="room-breadcrumb" class="text-xs font-bold text-indigo-200">ຫ້ອງຮຽນ &gt; ຫ້ອງໂຕເທິງ</div>
+          <h2 id="room-main-title" class="text-xl sm:text-2xl font-extrabold mt-0.5">ຫ້ອງໂຕເທິງ</h2>
         </div>
         <button type="button" onclick="navigateSection('dashboard')" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-4 py-2 rounded-xl">
           <i class="fa-solid fa-arrow-left mr-1.5"></i> ກັບໄປໜ້າຫຼັກ
         </button>
       </div>
 
-      <div id="top-room-reg-box" class="max-w-2xl mx-auto bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8 space-y-5">
-        <div id="top-room-already-submitted" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 text-amber-950 text-xs sm:text-sm">
-          <div class="font-bold">ສົ່ງບົດສອບເສັງແລ້ວ (ປ້ອງກັນການສົ່ງຊ້ຳ)</div>
-          <p id="top-room-already-submitted-text" class="mt-1"></p>
+      <!-- Subject Selector Tabs -->
+      <div id="subject-tabs-bar" class="bg-white rounded-2xl border border-slate-200 p-3 flex flex-wrap gap-2"></div>
+
+      <!-- Registration Box -->
+      <div id="room-reg-box" class="max-w-2xl mx-auto bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8 space-y-5">
+        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-3.5 text-xs sm:text-sm text-indigo-950 font-bold">
+          ວິຊາທີ່ເລືອກ: <span id="selected-subject-label" class="text-indigo-700">-</span> • ຈຳນວນ <span id="selected-subject-qcount" class="en-text">0</span> ຂໍ້
+        </div>
+
+        <div id="room-already-submitted" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 text-amber-950 text-xs sm:text-sm">
+          <div class="font-bold">ສົ່ງບົດວິຊານີ້ແລ້ວ (ປ້ອງກັນການສົ່ງຊ້ຳ)</div>
+          <p id="room-already-submitted-text" class="mt-1"></p>
           <button type="button" onclick="openSavedExamScoreView()" class="mt-3 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-4 py-2 rounded-xl">ເບິ່ງຄະແນນຂອງຂ້ອຍ</button>
         </div>
 
-        <form id="top-room-reg-form" onsubmit="startTopRoomExam(event)" class="space-y-4">
+        <form onsubmit="startRoomSubjectExam(event)" class="space-y-4">
           <div>
             <label class="block text-sm font-bold text-slate-700 mb-1">ຊື່ ແລະ ນາມສະກຸນ *</label>
             <input id="exam-stu-name" type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm" />
@@ -189,75 +191,71 @@
             </div>
           </div>
           <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3.5 rounded-2xl shadow-md">
-            <i class="fa-solid fa-play mr-1.5"></i> ເລີ່ມເຮັດບົດສອບເສັງ (50 ຂໍ້)
+            <i class="fa-solid fa-play mr-1.5"></i> ເລີ່ມເຮັດບົດສອບເສັງ
           </button>
         </form>
       </div>
 
-      <div id="top-room-active-box" class="hidden space-y-6">
+      <!-- Active Exam Box -->
+      <div id="room-active-box" class="hidden space-y-6">
         <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
           <div class="flex flex-wrap gap-4">
-            <span><strong>ນັກຮຽນ:</strong> <span id="top-active-name" class="font-bold">-</span></span>
-            <span><strong>ລະຫັດ:</strong> <span id="top-active-id" class="en-text font-bold text-indigo-700">-</span></span>
-            <span><strong>ຫ້ອງ:</strong> <span id="top-active-room" class="font-bold">-</span></span>
+            <span><strong>ນັກຮຽນ:</strong> <span id="active-stu-name" class="font-bold">-</span></span>
+            <span><strong>ຫ້ອງ/ວິຊາ:</strong> <span id="active-room-subject" class="font-bold text-indigo-700">-</span></span>
           </div>
           <div class="flex items-center gap-2 text-xs">
-            <span id="top-violation-chip" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-lg font-bold">
-              ອອກໜ້າອື່ນ: <span id="top-violation-count" class="en-text">0</span>
+            <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-lg font-bold">
+              ອອກໜ້າອື່ນ: <span id="active-violation-count" class="en-text">0</span>
             </span>
-            <span id="top-sheet-chip" class="hidden bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-1 rounded-lg font-bold">
-              <span id="top-sheet-label">ບັນທຶກຄະແນນແລ້ວ</span>
-            </span>
+            <span id="active-sheet-chip" class="hidden bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-1 rounded-lg font-bold">ບັນທຶກຄະແນນແລ້ວ</span>
           </div>
         </div>
 
-        <div id="top-score-card" class="hidden bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+        <div id="room-score-card" class="hidden bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
           <div class="bg-gradient-to-r from-emerald-600 to-teal-700 p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-5">
             <div>
               <h3 class="text-2xl sm:text-3xl font-extrabold">ຄະແນນສອບເສັງຂອງເຈົ້າ</h3>
               <p class="text-emerald-100 text-xs sm:text-sm mt-1">ສະແດງຄະແນນທັງໜ້ານັກຮຽນ ແລະ ໜ້າຄູ</p>
             </div>
             <div class="flex items-center gap-4 bg-white/15 p-4 rounded-2xl">
-              <div class="text-center"><div class="text-[11px]">ຄະແນນ</div><div id="top-res-score" class="en-text text-3xl font-extrabold">0/50</div></div>
+              <div class="text-center"><div class="text-[11px]">ຄະແນນ</div><div id="res-score-val" class="en-text text-3xl font-extrabold">0/0</div></div>
               <div class="h-10 w-px bg-white/25"></div>
-              <div class="text-center"><div class="text-[11px]">ເປີເຊັນ</div><div id="top-res-percent" class="en-text text-2xl font-bold">0%</div></div>
+              <div class="text-center"><div class="text-[11px]">ເປີເຊັນ</div><div id="res-percent-val" class="en-text text-2xl font-bold">0%</div></div>
               <div class="h-10 w-px bg-white/25"></div>
-              <div class="text-center"><div class="text-[11px]">ເວລາໃຊ້</div><div id="top-res-time" class="en-text text-xl font-bold">00:00</div></div>
-              <div class="h-10 w-px bg-white/25"></div>
-              <div class="text-center"><div class="text-[11px]">ອອກໜ້າ</div><div id="top-res-viols" class="en-text text-xl font-bold text-amber-200">0</div></div>
+              <div class="text-center"><div class="text-[11px]">ອອກໜ້າ</div><div id="res-viols-val" class="en-text text-xl font-bold text-amber-200">0</div></div>
             </div>
           </div>
           <div class="p-4 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
             <div class="flex gap-2 text-xs font-bold">
-              <button type="button" onclick="setExamReviewFilter('all')" id="top-filter-all" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white">ສະເຫຼີຍທັງໝົດ (50)</button>
-              <button type="button" onclick="setExamReviewFilter('wrong')" id="top-filter-wrong" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700">ສະເພາະຂໍ້ທີ່ຜິດ</button>
+              <button type="button" onclick="setReviewFilter('all')" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white">ສະເຫຼີຍທັງໝົດ</button>
+              <button type="button" onclick="setReviewFilter('wrong')" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700">ສະເພາະຂໍ້ທີ່ຜິດ</button>
             </div>
-            <button type="button" onclick="openTeacherPortalFromMenu()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl">ເບິ່ງຄະແນນໃນໜ້າຄູ</button>
+            <button type="button" onclick="openTeacherPortal()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl">ເບິ່ງຄະແນນໃນໜ້າຄູ</button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-8 space-y-5">
-            <div id="top-exam-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between text-xs sm:text-sm font-semibold">
-              <div>ຕອບແລ້ວ <span id="top-answered-count" class="en-text font-extrabold text-indigo-600">0</span> / 50 ຂໍ້</div>
+            <div id="room-exam-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between text-xs sm:text-sm font-semibold">
+              <div>ຕອບແລ້ວ <span id="room-answered-count" class="en-text font-extrabold text-indigo-600">0</span> / <span id="room-total-qcount" class="en-text">0</span> ຂໍ້</div>
             </div>
-            <div id="top-questions-list" class="space-y-4"></div>
-            <div id="top-submit-footer" class="pt-2 pb-8 flex justify-center">
+            <div id="room-questions-list" class="space-y-4"></div>
+            <div id="room-submit-footer" class="pt-2 pb-8 flex justify-center">
               <button type="button" onclick="confirmSubmitExam()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-8 py-3.5 rounded-2xl shadow-md">
                 <i class="fa-solid fa-check-double mr-2"></i> ສົ່ງບົດສອບເສັງ ແລະ ເບິ່ງຄະແນນ
               </button>
             </div>
           </div>
           <aside class="lg:col-span-4 lg:sticky lg:top-20 bg-white rounded-2xl border border-slate-200 p-5">
-            <h3 class="text-sm font-bold text-slate-800 pb-3 mb-3 border-b border-slate-100">ແຜນຜັງຂໍ້ສອບ (1–50)</h3>
-            <div id="top-navigator-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[360px] overflow-y-auto"></div>
+            <h3 class="text-sm font-bold text-slate-800 pb-3 mb-3 border-b border-slate-100">ແຜນຜັງຂໍ້ສອບ</h3>
+            <div id="room-navigator-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[360px] overflow-y-auto"></div>
           </aside>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- TEACHER MODAL (Masked input with toggle; code hidden from plain display) -->
+  <!-- TEACHER MODAL -->
   <div id="teacher-portal-modal" class="fixed inset-0 bg-slate-950/65 z-50 hidden items-center justify-center p-2 sm:p-4">
     <div class="bg-white rounded-3xl max-w-6xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
       <div class="bg-slate-900 text-white px-5 sm:px-7 py-4 flex items-center justify-between shrink-0">
@@ -265,7 +263,7 @@
           <div class="bg-amber-400 text-slate-950 p-2.5 rounded-xl font-bold"><i class="fa-solid fa-chalkboard-user text-lg"></i></div>
           <div>
             <h3 class="text-base sm:text-xl font-extrabold">ໜ້າຄູ (Teacher Dashboard)</h3>
-            <p class="text-[11px] text-slate-400">ຄະແນນນັກຮຽນ • ແຈ້ງເຕືອນອອກໜ້າອື່ນ • Google Sheet</p>
+            <p class="text-[11px] text-slate-400">ແຍກຕາມຫ້ອງ ແລະ ວິຊາ • ແຈ້ງເຕືອນອອກໜ້າອື່ນ</p>
           </div>
         </div>
         <button type="button" onclick="closeTeacherPortal()" class="text-slate-400 hover:text-white p-2 rounded-xl"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -292,30 +290,21 @@
       </div>
 
       <div id="teacher-dashboard-box" class="hidden flex-grow overflow-y-auto p-5 sm:p-6 space-y-6 bg-slate-50">
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
           <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-semibold">ສົ່ງບົດແລ້ວ</div><div id="tkpi-submissions" class="en-text text-2xl sm:text-3xl font-extrabold mt-1">0</div></div>
-          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-semibold">ຄະແນນສະເລ່ຍ</div><div id="tkpi-avg" class="en-text text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1">0.0</div></div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-semibold">ຄະແນນສະເລ່ຍ (%)</div><div id="tkpi-avg" class="en-text text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1">0.0%</div></div>
           <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-semibold">ແຈ້ງເຕືອນອອກໜ້າອື່ນ</div><div id="tkpi-alerts" class="en-text text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">0</div></div>
-          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-semibold">ສ່ຽງສູງ (≥2)</div><div id="tkpi-highrisk" class="en-text text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</div></div>
         </div>
 
-        <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap gap-2">
-            <button id="ttab-btn-scores" type="button" onclick="selectTeacherTab('scores')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white">ຄະແນນນັກຮຽນ (<span id="ttab-count-scores" class="en-text">0</span>)</button>
-            <button id="ttab-btn-alerts" type="button" onclick="selectTeacherTab('alerts')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700">ແຈ້ງເຕືອນອອກໜ້າອື່ນ (<span id="ttab-count-alerts" class="en-text">0</span>)</button>
-          </div>
-          <button type="button" onclick="syncFromGoogleSheet(false)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white"><i class="fa-solid fa-rotate mr-1.5"></i> ໂຫຼດຈາກ Sheet</button>
-        </div>
-
-        <div id="ttab-panel-scores" class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
                 <th class="py-3 px-4 font-bold">#</th>
                 <th class="py-3 px-4 font-bold">ຊື່ນັກຮຽນ</th>
-                <th class="py-3 px-4 font-bold">ລະຫັດ / ຫ້ອງ</th>
+                <th class="py-3 px-4 font-bold">ຫ້ອງ</th>
+                <th class="py-3 px-4 font-bold">ວິຊາ</th>
                 <th class="py-3 px-4 font-bold">ຄະແນນ</th>
-                <th class="py-3 px-4 font-bold">ເປີເຊັນ</th>
                 <th class="py-3 px-4 font-bold">ອອກໜ້າອື່ນ</th>
                 <th class="py-3 px-4 font-bold">ເວລາສົ່ງ</th>
               </tr>
@@ -323,8 +312,6 @@
             <tbody id="tscores-tbody" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
-
-        <div id="ttab-panel-alerts" class="hidden bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 max-h-96 overflow-y-auto" id="talerts-list"></div>
       </div>
     </div>
   </div>
@@ -343,36 +330,68 @@
 
   <script>
     const DEFAULT_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxYMM1tVhrdhvWOx93_2vRMau1tameduTOk7Skmne7A46aTu9pthtFqgCkBCB5T6c4aMQ/exec";
-const TEACHER_CODE_SHA256 = "37d4a9b07125242dc7487c6abab68a27da2c4071603cd4326782d411d261ccf0";
-    const EXAM_DURATION_SEC = 60 * 60;
+    const TEACHER_CODE_SHA256 = "37d4a9b07125242dc7487c6abab68a27da2c4071603cd4326782d411d261ccf0";
 
     const STORAGE_KEYS = {
-      DEVICE_ID: "m4_cls_device_id_v1",
-      LOCKS: "m4_cls_submitted_locks_v1",
-      RESULTS: "m4_cls_results_v1",
-      ALERTS: "m4_cls_alerts_v1"
+      DEVICE_ID: "m4_multi_device_id_v1",
+      LOCKS: "m4_multi_locks_v1",
+      RESULTS: "m4_multi_results_v1",
+      ALERTS: "m4_multi_alerts_v1"
     };
 
-    const QUESTION_BANK = Array.from({ length: 50 }, (_, idx) => {
+    const ENGLISH_50 = Array.from({ length: 50 }, (_, idx) => {
       const n = idx + 1;
-      const templates = [
-        { topic: "Grammar • Tenses", question: `(${n}) My brother usually _______ to school by bike, but today he _______ the bus.`, options: ["goes / is taking", "go / takes", "is going / takes", "went / took"], correctIndex: 0, explanation_lo: "ໃຊ້ Present Simple (goes) ກັບການເຮັດປະຈຳ ແລະ Present Continuous (is taking) ກັບມື້ນີ້." },
-        { topic: "Grammar • Conditionals", question: `(${n}) If it _______ tomorrow, we _______ the picnic.`, options: ["rains / will cancel", "rained / would cancel", "will rain / cancel", "rain / will cancel"], correctIndex: 0, explanation_lo: "First Conditional: If + Present Simple (rains), will + V1 (will cancel)." },
-        { topic: "Vocabulary", question: `(${n}) Planting more trees helps reduce air _______ in cities.`, options: ["pollution", "invention", "celebration", "population"], correctIndex: 0, explanation_lo: "'air pollution' ແປວ່າ ມົນລະພິດທາງອາກາດ." },
-        { topic: "Conversation", question: `(${n}) Friend: "I passed the English exam!" -> You: "_______"`, options: ["Congratulations!", "Good night.", "No problem.", "I am fine."], correctIndex: 0, explanation_lo: "ສະແດງຄວາມຍິນດີດ້ວຍ 'Congratulations!'." },
-        { topic: "Reading", question: `(${n}) "Keep the classroom clean. Put trash in the bin." What should students do?`, options: ["Throw trash into the bin.", "Leave paper on the floor.", "Lock the door.", "Bring food."], correctIndex: 0, explanation_lo: "ຖິ້ມຂີ້ເຫຍື້ອລົງຖັງ (Put trash in the bin)." }
-      ];
-      const base = templates[idx % templates.length];
-      return { id: n, topic: base.topic, question: base.question, options: base.options.slice(), correctIndex: base.correctIndex, explanation_lo: base.explanation_lo };
+      return {
+        id: n,
+        topic: "English M.4",
+        question: `(${n}) My brother usually _______ to school by bike, but today he _______ the bus.`,
+        options: ["goes / is taking", "go / takes", "is going / takes", "went / took"],
+        correctIndex: 0,
+        explanation_lo: "ໃຊ້ Present Simple (goes) ກັບການເຮັດປະຈຳ ແລະ Present Continuous (is taking) ກັບມື້ນີ້."
+      };
     });
 
-    function getDeviceSeedId() {
+    const MATH_SAMPLE = [
+      { id: 1, topic: "Algebra", question: "If 2x + 6 = 16, what is x?", options: ["3", "4", "5", "6"], correctIndex: 2, explanation_lo: "2x = 10 -> x = 5." },
+      { id: 2, topic: "Geometry", question: "Sum of interior angles in a triangle is _______.", options: ["90°", "180°", "270°", "360°"], correctIndex: 1, explanation_lo: "ມຸມພາຍໃນຂອງຮູບສາມແຈລວມກັນເທົ່າກັບ 180°." }
+    ];
+
+    const PHYSICS_SAMPLE = [
+      { id: 1, topic: "Mechanics", question: "Speed equals distance divided by _______.", options: ["time", "mass", "volume", "force"], correctIndex: 0, explanation_lo: "v = s / t (ໄລຍະທາງຫານເວລາ)." }
+    ];
+
+    const LAO_SAMPLE = [
+      { id: 1, topic: "ໄວຍາກອນລາວ", question: "ຄຳໃດແມ່ນຄຳກິລິຍາ?", options: ["ແລ່ນ", "ງາມ", "ປຶ້ມ", "ດີ"], correctIndex: 0, explanation_lo: "'ແລ່ນ' ສະແດງການກະທຳ ຈຶ່ງເປັນຄຳກິລິຍາ." }
+    ];
+
+    const ROOMS_DATA = {
+      top_room: {
+        id: "top_room",
+        title: "ຫ້ອງໂຕເທິງ",
+        subjects: {
+          english: { id: "english", name: "ພາສາອັງກິດ (50 ຂໍ້)", durationSec: 60 * 60, questions: ENGLISH_50 },
+          math: { id: "math", name: "ຄະນິດສາດ", durationSec: 45 * 60, questions: MATH_SAMPLE },
+          physics: { id: "physics", name: "ຟີຊິກສາດ", durationSec: 45 * 60, questions: PHYSICS_SAMPLE }
+        }
+      },
+      lower_room: {
+        id: "lower_room",
+        title: "ຫ້ອງໂຕລຸ່ມ",
+        subjects: {
+          lao: { id: "lao", name: "ພາສາລາວ", durationSec: 45 * 60, questions: LAO_SAMPLE },
+          english: { id: "english", name: "ພາສາອັງກິດ", durationSec: 60 * 60, questions: ENGLISH_50 },
+          math: { id: "math", name: "ຄະນິດສາດ", durationSec: 45 * 60, questions: MATH_SAMPLE }
+        }
+      }
+    };
+
+    function getDeviceId() {
       let id = localStorage.getItem(STORAGE_KEYS.DEVICE_ID);
       if (!id) { id = "DEV-" + Math.random().toString(36).substring(2, 8).toUpperCase(); localStorage.setItem(STORAGE_KEYS.DEVICE_ID, id); }
       return id;
     }
 
-    function djb2Hash(str) {
+    function djb2(str) {
       let h = 5381;
       for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
       return h >>> 0;
@@ -388,71 +407,316 @@ const TEACHER_CODE_SHA256 = "37d4a9b07125242dc7487c6abab68a27da2c4071603cd432678
       };
     }
 
-    function seededShuffle(arr, rng) {
-      const c = arr.slice();
-      for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
-      return c;
+    function shuffleArr(list, rng) {
+      const a = list.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
     }
 
-    function buildPerDeviceExamSet(deviceId) {
-      const rng = mulberry32(djb2Hash("M4_TOP_ROOM_50::" + deviceId));
-      return seededShuffle(QUESTION_BANK, rng).map((q) => {
-        const tagged = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correctIndex }));
-        const shuffledOpts = seededShuffle(tagged, rng);
-        return { ...q, options: shuffledOpts.map((o) => o.text), correctIndex: shuffledOpts.findIndex((o) => o.isCorrect) };
+    function buildShuffledSet(deviceId, roomId, subjectId, rawQuestions) {
+      const rng = mulberry32(djb2(`${deviceId}::${roomId}::${subjectId}`));
+      return shuffleArr(rawQuestions, rng).map((q) => {
+        const tagged = q.options.map((text, i) => ({ text, ok: i === q.correctIndex }));
+        const shuf = shuffleArr(tagged, rng);
+        return { ...q, options: shuf.map((x) => x.text), correctIndex: shuf.findIndex((x) => x.ok) };
       });
     }
 
     async function computeSha256Hex(plainText) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(String(plainText ?? ""));
+      const data = new TextEncoder().encode(String(plainText ?? ""));
       if (window.crypto && window.crypto.subtle) {
-        const digest = await window.crypto.subtle.digest("SHA-256", data);
-        return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+        const buf = await window.crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
       }
       return "";
     }
 
-    const DEVICE_ID = getDeviceSeedId();
-    let topRoomQuestions = buildPerDeviceExamSet(DEVICE_ID);
+    const DEVICE_ID = getDeviceId();
+    let currentRoomId = "top_room";
+    let currentSubjectId = "english";
+    let activeQuestions = [];
     let examStudent = null, examAnswers = {}, examActive = false, examSubmitted = false;
-    let examSecondsLeft = EXAM_DURATION_SEC, examTimerInterval = null, examViolationCount = 0;
-    let examReviewFilter = "all", teacherUnlocked = false, verifiedTeacherToken = "", lastCheatAlertTime = 0;
+    let examSecondsLeft = 3600, examTimerId = null, examViolations = 0;
+    let reviewFilter = "all", teacherUnlocked = false, lastAlertTime = 0;
 
     window.addEventListener("DOMContentLoaded", () => {
-      refreshHeaderBadge();
-      checkExistingExamLockOnDevice();
-      bindAntiCheatDetection();
+      refreshBadge();
+      bindAntiCheat();
       document.addEventListener("click", (e) => {
-        const w = document.getElementById("desktop-dropdown-wrapper");
-        const m = document.getElementById("desktop-dropdown-menu");
+        const w = document.getElementById("desktop-rooms-wrapper");
+        const m = document.getElementById("desktop-rooms-menu");
         if (w && m && !w.contains(e.target)) m.classList.add("hidden");
       });
     });
 
-    function toggleDesktopDropdown(e) { e.stopPropagation(); document.getElementById("desktop-dropdown-menu").classList.toggle("hidden"); }
-    function toggleMobileDrawer(force) {
-      const d = document.getElementById("mobile-nav-drawer");
-      const next = typeof force === "boolean" ? force : d.classList.contains("hidden");
-      d.classList.toggle("hidden", !next);
+    function toggleDesktopRoomsMenu(e) { e.stopPropagation(); document.getElementById("desktop-rooms-menu").classList.toggle("hidden"); }
+    function closeDesktopRoomsMenu() { document.getElementById("desktop-rooms-menu").classList.add("hidden"); }
+    function toggleMobileMenu(force) {
+      const m = document.getElementById("mobile-menu");
+      m.classList.toggle("hidden", typeof force === "boolean" ? !force : !m.classList.contains("hidden"));
     }
-    function toggleMobileSubmenu() { document.getElementById("mobile-submenu-panel").classList.toggle("hidden"); }
 
-    function navigateSection(key) {
-      ["dashboard", "lessons", "assignments", "exam-top-room"].forEach((s) => document.getElementById("section-" + s).classList.add("hidden"));
-      document.getElementById("section-" + (key === "exam" ? "exam-top-room" : key)).classList.remove("hidden");
+    function navigateSection(sec) {
+      document.getElementById("section-dashboard").classList.toggle("hidden", sec !== "dashboard");
+      document.getElementById("section-room-exam").classList.toggle("hidden", sec !== "room");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openTopRoomExam() { navigateSection("exam"); checkExistingExamLockOnDevice(); }
+    function openRoom(roomId) {
+      currentRoomId = roomId;
+      const room = ROOMS_DATA[roomId] || ROOMS_DATA.top_room;
+      const subjectKeys = Object.keys(room.subjects);
+      currentSubjectId = subjectKeys[0];
+      navigateSection("room");
+      document.getElementById("room-breadcrumb").textContent = `ຫ້ອງຮຽນ > ${room.title}`;
+      document.getElementById("room-main-title").textContent = room.title;
+      renderSubjectTabs();
+      selectSubject(currentSubjectId);
+    }
 
-    function openTeacherPortalFromMenu() {
-      const modal = document.getElementById("teacher-portal-modal");
-      modal.classList.remove("hidden"); modal.classList.add("flex");
+    function renderSubjectTabs() {
+      const room = ROOMS_DATA[currentRoomId];
+      const bar = document.getElementById("subject-tabs-bar");
+      bar.innerHTML = "";
+      Object.values(room.subjects).forEach((sub) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = sub.id === currentSubjectId;
+        btn.className = `px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition ${active ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`;
+        btn.textContent = sub.name;
+        btn.onclick = () => selectSubject(sub.id);
+        bar.appendChild(btn);
+      });
+    }
+
+    function selectSubject(subId) {
+      currentSubjectId = subId;
+      renderSubjectTabs();
+      const sub = ROOMS_DATA[currentRoomId].subjects[subId];
+      activeQuestions = buildShuffledSet(DEVICE_ID, currentRoomId, subId, sub.questions);
+      document.getElementById("selected-subject-label").textContent = sub.name;
+      document.getElementById("selected-subject-qcount").textContent = activeQuestions.length;
+
+      examActive = false; examSubmitted = false;
+      if (examTimerId) clearInterval(examTimerId);
+      document.getElementById("exam-timer-pill").classList.add("hidden");
+      document.getElementById("room-active-box").classList.add("hidden");
+      document.getElementById("room-reg-box").classList.remove("hidden");
+      checkAttemptLock();
+    }
+
+    function attemptKey(studentId) {
+      return `${currentRoomId}::${currentSubjectId}::${String(studentId || "").trim().toUpperCase()}`;
+    }
+
+    function isAlreadyDone(studentId) {
+      const locks = getObj(STORAGE_KEYS.LOCKS);
+      return Boolean(locks[attemptKey(studentId)]);
+    }
+
+    function checkAttemptLock() {
+      const locks = getObj(STORAGE_KEYS.LOCKS);
+      const found = Object.values(locks).find((r) => r && r.roomId === currentRoomId && r.subjectId === currentSubjectId && r.deviceId === DEVICE_ID);
+      const box = document.getElementById("room-already-submitted");
+      if (found) {
+        box.classList.remove("hidden");
+        document.getElementById("room-already-submitted-text").textContent = `${found.studentName} (${found.studentId}) — ${found.score}/${found.total} (${found.percent}%)`;
+      } else {
+        box.classList.add("hidden");
+      }
+    }
+
+    function openSavedExamScoreView() {
+      const found = Object.values(getObj(STORAGE_KEYS.LOCKS)).find((r) => r && r.roomId === currentRoomId && r.subjectId === currentSubjectId && r.deviceId === DEVICE_ID);
+      if (!found) return;
+      examStudent = { name: found.studentName, studentId: found.studentId, classroom: found.classroom };
+      examAnswers = found.answers || {}; examViolations = found.violations || 0; examSubmitted = true; examActive = false;
+      document.getElementById("room-reg-box").classList.add("hidden");
+      document.getElementById("room-active-box").classList.remove("hidden");
+      fillActiveMeta();
+      showScoreBox(found.score, found.total, found.percent, found.violations);
+      renderNav(); renderQList();
+    }
+
+    function startRoomSubjectExam(e) {
+      e.preventDefault();
+      const name = document.getElementById("exam-stu-name").value.trim();
+      const studentId = document.getElementById("exam-stu-id").value.trim();
+      const classroom = document.getElementById("exam-stu-room").value.trim();
+      if (!name || !studentId || !classroom) return;
+      if (isAlreadyDone(studentId)) {
+        showDialog("ປ້ອງກັນການສົ່ງຊ້ຳ", "ບົດສອບເສັງຂອງວິຊານີ້ໃນຫ້ອງນີ້ຖືກສົ່ງໄປແລ້ວ.");
+        checkAttemptLock(); return;
+      }
+      const sub = ROOMS_DATA[currentRoomId].subjects[currentSubjectId];
+      examStudent = { name, studentId, classroom }; examAnswers = {}; examViolations = 0;
+      examSecondsLeft = sub.durationSec; examSubmitted = false; examActive = true;
+      document.getElementById("room-reg-box").classList.add("hidden");
+      document.getElementById("room-active-box").classList.remove("hidden");
+      document.getElementById("exam-timer-pill").classList.remove("hidden"); document.getElementById("exam-timer-pill").classList.add("flex");
+      fillActiveMeta(); updateProgress(); renderNav(); renderQList();
+      if (examTimerId) clearInterval(examTimerId);
+      examTimerId = setInterval(() => {
+        if (!examActive || examSubmitted) return;
+        if (examSecondsLeft > 0) {
+          examSecondsLeft -= 1;
+          const m = Math.floor(examSecondsLeft / 60), s = examSecondsLeft % 60;
+          document.getElementById("exam-timer-text").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        } else { clearInterval(examTimerId); finishExam(true); }
+      }, 1000);
+    }
+
+    function fillActiveMeta() {
+      const room = ROOMS_DATA[currentRoomId];
+      const sub = room.subjects[currentSubjectId];
+      document.getElementById("active-stu-name").textContent = examStudent.name;
+      document.getElementById("active-room-subject").textContent = `${room.title} • ${sub.name}`;
+      document.getElementById("active-violation-count").textContent = examViolations;
+      document.getElementById("room-total-qcount").textContent = activeQuestions.length;
+    }
+
+    function pickOption(qId, oIdx) {
+      if (!examActive || examSubmitted) return;
+      examAnswers[qId] = oIdx; updateProgress(); renderNav(); renderQList();
+    }
+
+    function updateProgress() {
+      const c = Object.keys(examAnswers).length;
+      document.getElementById("room-answered-count").textContent = c;
+      document.getElementById("exam-progress-fill").style.width = `${activeQuestions.length ? Math.round((c / activeQuestions.length) * 100) : 0}%`;
+    }
+
+    function renderNav() {
+      const g = document.getElementById("room-navigator-grid"); g.innerHTML = "";
+      activeQuestions.forEach((q, idx) => {
+        const b = document.createElement("button"); b.type = "button"; b.textContent = idx + 1;
+        b.onclick = () => { const el = document.getElementById("rq-card-" + idx); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); };
+        const ans = examAnswers[q.id];
+        let cls = "h-9 w-full rounded-lg en-text text-xs font-extrabold border flex items-center justify-center ";
+        if (!examSubmitted) cls += ans !== undefined ? "bg-indigo-600 text-white border-indigo-600 " : "bg-slate-50 text-slate-700 border-slate-200 ";
+        else cls += ans === q.correctIndex ? "bg-emerald-500 text-white border-emerald-600 " : "bg-rose-500 text-white border-rose-600 ";
+        b.className = cls; g.appendChild(b);
+      });
+    }
+
+    function renderQList() {
+      const list = document.getElementById("room-questions-list"); list.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+      activeQuestions.forEach((q, idx) => {
+        const chosen = examAnswers[q.id];
+        const ok = chosen === q.correctIndex;
+        if (examSubmitted && reviewFilter === "wrong" && ok) return;
+        const card = document.createElement("div"); card.id = "rq-card-" + idx;
+        card.className = "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6";
+        let opts = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">`;
+        q.options.forEach((t, oIdx) => {
+          const picked = chosen === oIdx, right = q.correctIndex === oIdx;
+          let cls = "flex items-start p-3 rounded-xl border text-left ";
+          if (!examSubmitted) cls += picked ? "bg-indigo-50 border-indigo-600 " : "bg-white border-slate-200 hover:bg-slate-50 ";
+          else cls += right ? "bg-emerald-50 border-emerald-500 font-semibold " : (picked ? "bg-rose-50 border-rose-500 " : "bg-slate-50 border-slate-200 opacity-75 ");
+          opts += `<button type="button" ${!examSubmitted ? `onclick="pickOption(${q.id},${oIdx})"` : ""} class="${cls}"><span class="w-7 h-7 rounded-lg en-text text-xs font-extrabold bg-slate-100 flex items-center justify-center shrink-0 mr-3">${letters[oIdx]}</span><span class="en-text text-sm">${escapeHtml(t)}</span></button>`;
+        });
+        opts += `</div>`;
+        let exp = examSubmitted ? `<div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm"><div class="font-bold text-emerald-700 mb-1">ສະເຫຼີຍ: ${letters[q.correctIndex]}. ${escapeHtml(q.options[q.correctIndex])}</div><p class="text-slate-600">${escapeHtml(q.explanation_lo)}</p></div>` : "";
+        card.innerHTML = `<div class="flex items-center gap-2 mb-2"><span class="en-text bg-slate-900 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">ຂໍ້ ${idx + 1}</span><span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">${escapeHtml(q.topic)}</span></div><div class="en-text text-base font-bold text-slate-900">${escapeHtml(q.question)}</div>${opts}${exp}`;
+        list.appendChild(card);
+      });
+    }
+
+    function confirmSubmitExam() {
+      if (!examActive || examSubmitted) return;
+      showDialog("ຢືນຢັນການສົ່ງບົດ", "ຢືນຢັນສົ່ງບົດສອບເສັງ ແລະ ເບິ່ງຄະແນນບໍ່?", true, () => finishExam(false));
+    }
+
+    function finishExam(autoByTimer) {
+      if (examSubmitted || !examStudent || isAlreadyDone(examStudent.studentId)) return;
+      examSubmitted = true; examActive = false;
+      if (examTimerId) clearInterval(examTimerId);
+      let score = 0;
+      activeQuestions.forEach((q) => { if (examAnswers[q.id] === q.correctIndex) score += 1; });
+      const total = activeQuestions.length;
+      const percent = total ? Math.round((score / total) * 100) : 0;
+      const room = ROOMS_DATA[currentRoomId];
+      const sub = room.subjects[currentSubjectId];
+      const ts = new Date().toLocaleString("lo-LA");
+      const rec = {
+        timestamp: ts, studentName: examStudent.name, studentId: examStudent.studentId, classroom: examStudent.classroom,
+        roomId: currentRoomId, roomTitle: room.title, subjectId: currentSubjectId, subjectName: sub.name,
+        deviceId: DEVICE_ID, score, total, percent, violations: examViolations, answers: { ...examAnswers }
+      };
+      const locks = getObj(STORAGE_KEYS.LOCKS); locks[attemptKey(examStudent.studentId)] = rec; saveJson(STORAGE_KEYS.LOCKS, locks);
+      const results = getArr(STORAGE_KEYS.RESULTS); results.unshift(rec); saveJson(STORAGE_KEYS.RESULTS, results);
+      showScoreBox(score, total, percent, examViolations);
+      renderNav(); renderQList();
+      postSheets({
+        action: "submit", timestamp: new Date().toISOString(), studentName: rec.studentName, studentId: rec.studentId,
+        classroom: rec.classroom, room: room.title, subject: sub.name, deviceId: DEVICE_ID,
+        score, total, percent, violations: examViolations, submissionType: autoByTimer ? "auto_timer" : "manual"
+      });
+      if (teacherUnlocked) renderTeacherDashboard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showScoreBox(score, total, percent, viols) {
+      document.getElementById("room-score-card").classList.remove("hidden");
+      document.getElementById("room-exam-toolbar").classList.add("hidden");
+      document.getElementById("room-submit-footer").classList.add("hidden");
+      document.getElementById("exam-timer-pill").classList.add("hidden");
+      document.getElementById("active-sheet-chip").classList.remove("hidden");
+      document.getElementById("res-score-val").textContent = `${score}/${total}`;
+      document.getElementById("res-percent-val").textContent = `${percent}%`;
+      document.getElementById("res-viols-val").textContent = viols;
+    }
+
+    function setReviewFilter(mode) { reviewFilter = mode; renderQList(); }
+
+    function bindAntiCheat() {
+      document.addEventListener("visibilitychange", () => { if (document.hidden && examActive && !examSubmitted) sendAlert("TAB_SWITCH", "ປ່ຽນແທັບ ຫຼື ຍໍ່ໜ້າຕ່າງ"); });
+      window.addEventListener("blur", () => { if (examActive && !examSubmitted) sendAlert("WINDOW_BLUR", "ໜ້າຕ່າງສູນເສຍໂຟກັສ"); });
+    }
+
+    function sendAlert(eventType, detail) {
+      const now = Date.now();
+      if (now - lastAlertTime < 1200) return;
+      lastAlertTime = now;
+      examViolations += 1;
+      document.getElementById("active-violation-count").textContent = examViolations;
+      const room = ROOMS_DATA[currentRoomId];
+      const sub = room ? room.subjects[currentSubjectId] : null;
+      const alerts = getArr(STORAGE_KEYS.ALERTS);
+      alerts.unshift({ timestamp: new Date().toLocaleString("lo-LA"), studentName: examStudent ? examStudent.name : "Unknown", roomTitle: room ? room.title : "", subjectName: sub ? sub.name : "", detail, violations: examViolations });
+      saveJson(STORAGE_KEYS.ALERTS, alerts);
+      document.getElementById("anticheat-live-banner-text").textContent = `ແຈ້ງເຕືອນຄັ້ງທີ ${examViolations}: ${detail} — ແຈ້ງຄູແລ້ວ!`;
+      document.getElementById("anticheat-live-banner").classList.remove("hidden");
+      refreshBadge();
+      postSheets({
+        action: "alert", timestamp: new Date().toISOString(), studentName: examStudent ? examStudent.name : "Unknown",
+        studentId: examStudent ? examStudent.studentId : "-", classroom: examStudent ? examStudent.classroom : "-",
+        room: room ? room.title : "", subject: sub ? sub.name : "", deviceId: DEVICE_ID,
+        reason: `${eventType}: ${detail}`, violations: examViolations
+      });
+      if (teacherUnlocked) renderTeacherDashboard();
+    }
+
+    function postSheets(payload) {
+      const body = JSON.stringify(payload);
+      return fetch(DEFAULT_SHEETS_WEBAPP_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body })
+        .catch(() => { try { fetch(DEFAULT_SHEETS_WEBAPP_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body }).catch(() => {}); } catch (_) {} });
+    }
+
+    function refreshBadge() {
+      const c = getArr(STORAGE_KEYS.ALERTS).length;
+      const b = document.getElementById("topbar-alert-badge");
+      if (c > 0) { b.textContent = c; b.classList.remove("hidden"); } else { b.classList.add("hidden"); }
+    }
+
+    function openTeacherPortal() {
+      const m = document.getElementById("teacher-portal-modal");
+      m.classList.remove("hidden"); m.classList.add("flex");
       if (teacherUnlocked) {
         document.getElementById("teacher-login-box").classList.add("hidden");
         document.getElementById("teacher-dashboard-box").classList.remove("hidden");
-        renderTeacherPortal(); syncFromGoogleSheet(true);
+        renderTeacherDashboard();
       } else {
         document.getElementById("teacher-login-box").classList.remove("hidden");
         document.getElementById("teacher-dashboard-box").classList.add("hidden");
@@ -473,265 +737,54 @@ const TEACHER_CODE_SHA256 = "37d4a9b07125242dc7487c6abab68a27da2c4071603cd432678
       ic.className = show ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
     }
 
-   async function verifyTeacherPortalCode(e) {
-  e.preventDefault();
-  const f = document.getElementById("teacher-code-field");
-  const raw = f.value.trim();
-  const digest = await computeSha256Hex(raw);
-  f.value = "";
-  f.type = "password";
-  document.getElementById("teacher-code-eye-icon").className = "fa-solid fa-eye";
-
-  if (digest === TEACHER_CODE_SHA256 || raw === "99922245") {
-    verifiedTeacherToken = raw || "99922245";
-    teacherUnlocked = true;
-    document.getElementById("teacher-code-err").classList.add("hidden");
-    document.getElementById("teacher-login-box").classList.add("hidden");
-    document.getElementById("teacher-dashboard-box").classList.remove("hidden");
-    renderTeacherPortal();
-    syncFromGoogleSheet(true);
-  } else {
-    document.getElementById("teacher-code-err").classList.remove("hidden");
-  }
-}
-
-    function sendEventToSheets(payload) {
-      const body = JSON.stringify(payload);
-      return fetch(DEFAULT_SHEETS_WEBAPP_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body })
-        .then((r) => r.text()).then((t) => { try { return JSON.parse(t); } catch { return { ok: true }; } })
-        .catch(() => { try { fetch(DEFAULT_SHEETS_WEBAPP_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body }).catch(() => {}); } catch (_) {} return { ok: true }; });
-    }
-
-    function bindAntiCheatDetection() {
-      document.addEventListener("visibilitychange", () => { if (document.hidden && examActive && !examSubmitted) emitAntiCheatAlert("TAB_SWITCH", "ປ່ຽນແທັບ ຫຼື ຍໍ່ໜ້າຕ່າງ"); });
-      window.addEventListener("blur", () => { if (examActive && !examSubmitted) emitAntiCheatAlert("WINDOW_BLUR", "ໜ້າຕ່າງສູນເສຍໂຟກັສ"); });
-      window.addEventListener("pagehide", () => { if (examActive && !examSubmitted) emitAntiCheatAlert("PAGE_HIDE", "ອອກຈາກໜ້າສອບເສັງ"); });
-    }
-
-    function emitAntiCheatAlert(eventType, detail) {
-      const now = Date.now();
-      if (now - lastCheatAlertTime < 1200) return;
-      lastCheatAlertTime = now;
-      examViolationCount += 1;
-      const ts = new Date().toLocaleString("lo-LA");
-      const alerts = getArray(STORAGE_KEYS.ALERTS);
-      alerts.unshift({ id: "ALT-" + now.toString(36).toUpperCase(), timestamp: ts, studentName: examStudent ? examStudent.name : "Unknown", studentId: examStudent ? examStudent.studentId : "-", classroom: examStudent ? examStudent.classroom : "-", deviceId: DEVICE_ID, eventType, detail, violations: examViolationCount });
-      saveJson(STORAGE_KEYS.ALERTS, alerts);
-      document.getElementById("top-violation-count").textContent = examViolationCount;
-      document.getElementById("anticheat-live-banner-text").textContent = `ແຈ້ງເຕືອນຄັ້ງທີ ${examViolationCount}: ${detail} — ແຈ້ງຄູແລ້ວ!`;
-      document.getElementById("anticheat-live-banner").classList.remove("hidden");
-      refreshHeaderBadge();
-      sendEventToSheets({ action: "alert", timestamp: new Date().toISOString(), studentName: examStudent ? examStudent.name : "Unknown", studentId: examStudent ? examStudent.studentId : "-", classroom: examStudent ? examStudent.classroom : "-", deviceId: DEVICE_ID, reason: `${eventType}: ${detail}`, violations: examViolationCount, pageInfo: window.location.href });
-      if (teacherUnlocked) renderTeacherPortal();
-    }
-
-    function refreshHeaderBadge() {
-      const alerts = getArray(STORAGE_KEYS.ALERTS);
-      const b = document.getElementById("topbar-alert-badge");
-      if (alerts.length > 0) { b.textContent = alerts.length; b.classList.remove("hidden"); } else { b.classList.add("hidden"); }
-    }
-
-    function makeLockKey(id) { return "STU::" + String(id || "").trim().toUpperCase(); }
-    function isDuplicateAttempt(id) {
-      const locks = getObject(STORAGE_KEYS.LOCKS);
-      return Boolean(locks[makeLockKey(id)]) || Object.values(locks).some((r) => r && r.deviceId === DEVICE_ID);
-    }
-
-    function checkExistingExamLockOnDevice() {
-      const m = Object.values(getObject(STORAGE_KEYS.LOCKS)).find((r) => r && r.deviceId === DEVICE_ID);
-      if (m) {
-        document.getElementById("top-room-already-submitted").classList.remove("hidden");
-        document.getElementById("top-room-already-submitted-text").textContent = `${m.studentName} (${m.studentId}) — ${m.score}/50 (${m.percent}%)`;
-      }
-    }
-
-    function openSavedExamScoreView() {
-      const m = Object.values(getObject(STORAGE_KEYS.LOCKS)).find((r) => r && r.deviceId === DEVICE_ID);
-      if (!m) return;
-      navigateSection("exam");
-      examStudent = { name: m.studentName, studentId: m.studentId, classroom: m.classroom };
-      examAnswers = m.answers || {}; examViolationCount = m.violations || 0; examSubmitted = true; examActive = false;
-      document.getElementById("top-room-reg-box").classList.add("hidden");
-      document.getElementById("top-room-active-box").classList.remove("hidden");
-      fillStudentBar(); showScoreCard(m.score, m.total || 50, m.percent, m.timeSpentSec || 0, m.violations || 0);
-      renderNavigator(); renderQuestions();
-    }
-
-    function startTopRoomExam(e) {
+    async function verifyTeacherPortalCode(e) {
       e.preventDefault();
-      const name = document.getElementById("exam-stu-name").value.trim();
-      const studentId = document.getElementById("exam-stu-id").value.trim();
-      const classroom = document.getElementById("exam-stu-room").value.trim();
-      if (!name || !studentId || !classroom) return;
-      if (isDuplicateAttempt(studentId)) {
-        showDialog("ປ້ອງກັນການສົ່ງຊ້ຳ", "ບົດສອບເສັງຖືກສົ່ງໄປແລ້ວ.");
-        checkExistingExamLockOnDevice(); return;
+      const f = document.getElementById("teacher-code-field");
+      const raw = f.value.trim();
+      const digest = await computeSha256Hex(raw);
+      f.value = ""; f.type = "password";
+      document.getElementById("teacher-code-eye-icon").className = "fa-solid fa-eye";
+      if (digest === TEACHER_CODE_SHA256 || raw === "99922245") {
+        teacherUnlocked = true;
+        document.getElementById("teacher-code-err").classList.add("hidden");
+        document.getElementById("teacher-login-box").classList.add("hidden");
+        document.getElementById("teacher-dashboard-box").classList.remove("hidden");
+        renderTeacherDashboard();
+      } else {
+        document.getElementById("teacher-code-err").classList.remove("hidden");
       }
-      examStudent = { name, studentId, classroom }; examAnswers = {}; examViolationCount = 0;
-      examSecondsLeft = EXAM_DURATION_SEC; examSubmitted = false; examActive = true;
-      document.getElementById("top-room-reg-box").classList.add("hidden");
-      document.getElementById("top-room-active-box").classList.remove("hidden");
-      document.getElementById("exam-timer-pill").classList.remove("hidden"); document.getElementById("exam-timer-pill").classList.add("flex");
-      fillStudentBar(); updateProgress(); renderNavigator(); renderQuestions();
-      if (examTimerInterval) clearInterval(examTimerInterval);
-      examTimerInterval = setInterval(() => {
-        if (!examActive || examSubmitted) return;
-        if (examSecondsLeft > 0) { examSecondsLeft -= 1; const m = Math.floor(examSecondsLeft / 60), s = examSecondsLeft % 60; document.getElementById("exam-timer-text").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; }
-        else { clearInterval(examTimerInterval); finalizeExamAttempt(true); }
-      }, 1000);
     }
 
-    function fillStudentBar() {
-      document.getElementById("top-active-name").textContent = examStudent.name;
-      document.getElementById("top-active-id").textContent = examStudent.studentId;
-      document.getElementById("top-active-room").textContent = examStudent.classroom;
-      document.getElementById("top-violation-count").textContent = examViolationCount;
-    }
-
-    function pickExamOption(qId, optIdx) {
-      if (!examActive || examSubmitted) return;
-      examAnswers[qId] = optIdx; updateProgress(); renderNavigator(); renderQuestions();
-    }
-
-    function updateProgress() {
-      const c = Object.keys(examAnswers).length;
-      document.getElementById("top-answered-count").textContent = c;
-      document.getElementById("exam-progress-fill").style.width = `${Math.round((c / topRoomQuestions.length) * 100)}%`;
-    }
-
-    function renderNavigator() {
-      const g = document.getElementById("top-navigator-grid"); g.innerHTML = "";
-      topRoomQuestions.forEach((q, idx) => {
-        const b = document.createElement("button"); b.type = "button"; b.textContent = idx + 1;
-        b.onclick = () => { const el = document.getElementById("top-q-card-" + idx); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); };
-        const ans = examAnswers[q.id];
-        let cls = "h-9 w-full rounded-lg en-text text-xs font-extrabold border flex items-center justify-center ";
-        if (!examSubmitted) cls += ans !== undefined ? "bg-indigo-600 text-white border-indigo-600 " : "bg-slate-50 text-slate-700 border-slate-200 ";
-        else cls += ans === q.correctIndex ? "bg-emerald-500 text-white border-emerald-600 " : "bg-rose-500 text-white border-rose-600 ";
-        b.className = cls; g.appendChild(b);
-      });
-    }
-
-    function renderQuestions() {
-      const c = document.getElementById("top-questions-list"); c.innerHTML = "";
-      const letters = ["A", "B", "C", "D"];
-      topRoomQuestions.forEach((q, idx) => {
-        const chosen = examAnswers[q.id];
-        const ok = chosen === q.correctIndex;
-        if (examSubmitted && examReviewFilter === "wrong" && ok) return;
-        const card = document.createElement("div"); card.id = "top-q-card-" + idx;
-        card.className = "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6";
-        let opts = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">`;
-        q.options.forEach((t, oIdx) => {
-          const picked = chosen === oIdx, right = q.correctIndex === oIdx;
-          let cls = "flex items-start p-3 rounded-xl border text-left ";
-          if (!examSubmitted) cls += picked ? "bg-indigo-50 border-indigo-600 " : "bg-white border-slate-200 hover:bg-slate-50 ";
-          else cls += right ? "bg-emerald-50 border-emerald-500 font-semibold " : (picked ? "bg-rose-50 border-rose-500 " : "bg-slate-50 border-slate-200 opacity-75 ");
-          opts += `<button type="button" ${!examSubmitted ? `onclick="pickExamOption(${q.id},${oIdx})"` : ""} class="${cls}"><span class="w-7 h-7 rounded-lg en-text text-xs font-extrabold bg-slate-100 flex items-center justify-center shrink-0 mr-3">${letters[oIdx]}</span><span class="en-text text-sm">${escapeHtml(t)}</span></button>`;
-        });
-        opts += `</div>`;
-        let exp = examSubmitted ? `<div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm"><div class="font-bold text-emerald-700 mb-1">ສະເຫຼີຍ: ${letters[q.correctIndex]}. ${escapeHtml(q.options[q.correctIndex])}</div><p class="text-slate-600">${escapeHtml(q.explanation_lo)}</p></div>` : "";
-        card.innerHTML = `<div class="flex items-center gap-2 mb-2"><span class="en-text bg-slate-900 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">ຂໍ້ ${idx + 1}</span><span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">${escapeHtml(q.topic)}</span></div><div class="en-text text-base font-bold text-slate-900">${escapeHtml(q.question)}</div>${opts}${exp}`;
-        c.appendChild(card);
-      });
-    }
-
-    function confirmSubmitExam() {
-      if (!examActive || examSubmitted) return;
-      showDialog("ຢືນຢັນການສົ່ງບົດ", "ຢືນຢັນສົ່ງບົດສອບເສັງ ແລະ ເບິ່ງຄະແນນບໍ່?", true, () => finalizeExamAttempt(false));
-    }
-
-    function finalizeExamAttempt(autoByTimer) {
-      if (examSubmitted || !examStudent || isDuplicateAttempt(examStudent.studentId)) return;
-      examSubmitted = true; examActive = false;
-      if (examTimerInterval) clearInterval(examTimerInterval);
-      let score = 0;
-      topRoomQuestions.forEach((q) => { if (examAnswers[q.id] === q.correctIndex) score += 1; });
-      const total = topRoomQuestions.length, percent = Math.round((score / total) * 100);
-      const timeSpentSec = Math.max(0, EXAM_DURATION_SEC - examSecondsLeft);
-      const ts = new Date().toLocaleString("lo-LA");
-      const rec = { timestamp: ts, studentName: examStudent.name, studentId: examStudent.studentId, classroom: examStudent.classroom, deviceId: DEVICE_ID, score, total, percent, timeSpentSec, violations: examViolationCount, answers: { ...examAnswers } };
-      const locks = getObject(STORAGE_KEYS.LOCKS); locks[makeLockKey(examStudent.studentId)] = rec; saveJson(STORAGE_KEYS.LOCKS, locks);
-      const results = getArray(STORAGE_KEYS.RESULTS); results.unshift(rec); saveJson(STORAGE_KEYS.RESULTS, results);
-      showScoreCard(score, total, percent, timeSpentSec, examViolationCount);
-      renderNavigator(); renderQuestions();
-      sendEventToSheets({ action: "submit", timestamp: new Date().toISOString(), studentName: rec.studentName, studentId: rec.studentId, classroom: rec.classroom, deviceId: DEVICE_ID, score, total, percent, violations: examViolationCount, submissionType: autoByTimer ? "auto_timer" : "manual", timeSpentSec });
-      if (teacherUnlocked) renderTeacherPortal();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function showScoreCard(score, total, percent, timeSpentSec, viols) {
-      document.getElementById("top-score-card").classList.remove("hidden");
-      document.getElementById("top-exam-toolbar").classList.add("hidden");
-      document.getElementById("top-submit-footer").classList.add("hidden");
-      document.getElementById("exam-timer-pill").classList.add("hidden");
-      document.getElementById("top-sheet-chip").classList.remove("hidden");
-      document.getElementById("top-res-score").textContent = `${score}/${total}`;
-      document.getElementById("top-res-percent").textContent = `${percent}%`;
-      document.getElementById("top-res-time").textContent = `${String(Math.floor(timeSpentSec / 60)).padStart(2, "0")}:${String(timeSpentSec % 60).padStart(2, "0")}`;
-      document.getElementById("top-res-viols").textContent = viols;
-    }
-
-    function setExamReviewFilter(mode) { examReviewFilter = mode; renderQuestions(); }
-
-    function selectTeacherTab(tab) {
-      ["scores", "alerts"].forEach((k) => {
-        document.getElementById("ttab-panel-" + k).classList.toggle("hidden", k !== tab);
-      });
-    }
-
-    function renderTeacherPortal() {
-      const results = getArray(STORAGE_KEYS.RESULTS);
-      const alerts = getArray(STORAGE_KEYS.ALERTS);
-      const count = results.length;
-      document.getElementById("tkpi-submissions").textContent = count;
-      document.getElementById("tkpi-avg").textContent = count ? (results.reduce((s, r) => s + Number(r.score || 0), 0) / count).toFixed(1) : "0.0";
+    function renderTeacherDashboard() {
+      const results = getArr(STORAGE_KEYS.RESULTS);
+      const alerts = getArr(STORAGE_KEYS.ALERTS);
+      const n = results.length;
+      document.getElementById("tkpi-submissions").textContent = n;
+      document.getElementById("tkpi-avg").textContent = n ? (results.reduce((s, r) => s + Number(r.percent || 0), 0) / n).toFixed(1) + "%" : "0.0%";
       document.getElementById("tkpi-alerts").textContent = alerts.length;
-      document.getElementById("ttab-count-scores").textContent = count;
-      document.getElementById("ttab-count-alerts").textContent = alerts.length;
-      refreshHeaderBadge();
-      const tbody = document.getElementById("tscores-tbody"); tbody.innerHTML = "";
-      if (!count) tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">ຍັງບໍ່ມີຄະແນນ</td></tr>`;
+      refreshBadge();
+      const tb = document.getElementById("tscores-tbody"); tb.innerHTML = "";
+      if (!n) tb.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">ຍັງບໍ່ມີຄະແນນ</td></tr>`;
       else results.forEach((r, i) => {
-        tbody.innerHTML += `<tr><td class="py-3 px-4">${i + 1}</td><td class="py-3 px-4 font-bold">${escapeHtml(r.studentName)}</td><td class="py-3 px-4 en-text">${escapeHtml(r.studentId)} • ${escapeHtml(r.classroom)}</td><td class="py-3 px-4 en-text font-extrabold text-indigo-700">${r.score}/50</td><td class="py-3 px-4 en-text">${r.percent || 0}%</td><td class="py-3 px-4 en-text">${r.violations || 0}</td><td class="py-3 px-4 text-xs">${escapeHtml(r.timestamp)}</td></tr>`;
+        tb.innerHTML += `<tr><td class="py-3 px-4">${i + 1}</td><td class="py-3 px-4 font-bold">${escapeHtml(r.studentName)}</td><td class="py-3 px-4">${escapeHtml(r.roomTitle || r.classroom)}</td><td class="py-3 px-4">${escapeHtml(r.subjectName || "-")}</td><td class="py-3 px-4 en-text font-extrabold text-indigo-700">${r.score}/${r.total} (${r.percent}%)</td><td class="py-3 px-4 en-text">${r.violations || 0}</td><td class="py-3 px-4 text-xs">${escapeHtml(r.timestamp)}</td></tr>`;
       });
     }
 
-    function syncFromGoogleSheet(silent) {
-      if (!verifiedTeacherToken) return;
-      const sep = DEFAULT_SHEETS_WEBAPP_URL.includes("?") ? "&" : "?";
-      fetch(`${DEFAULT_SHEETS_WEBAPP_URL}${sep}code=${encodeURIComponent(verifiedTeacherToken)}`)
-        .then((r) => r.json())
-        .then((data) => {
-          if (!data || data.status !== "ok") return;
-          const existing = getArray(STORAGE_KEYS.RESULTS);
-          const map = new Map(existing.map((r) => [`${String(r.studentId || "").toUpperCase()}::${String(r.timestamp || "")}::${Number(r.score)}`, r]));
-          (data.results || []).forEach((r) => {
-            const k = `${String(r.studentId || "").toUpperCase()}::${String(r.timestamp || "")}::${Number(r.score)}`;
-            if (!map.has(k)) map.set(k, r);
-          });
-          saveJson(STORAGE_KEYS.RESULTS, Array.from(map.values()));
-          saveJson(STORAGE_KEYS.ALERTS, data.alerts || []);
-          renderTeacherPortal();
-          if (!silent) showDialog("ໂຫຼດຂໍ້ມູນສຳເລັດ", "ອັບເດດຂໍ້ມູນຈາກ Google Sheet ແລ້ວ.");
-        }).catch(() => {});
-    }
-
-    function getArray(k) { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch { return []; } }
-    function getObject(k) { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } }
+    function getArr(k) { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch { return []; } }
+    function getObj(k) { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } }
     function saveJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
     function escapeHtml(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
-    let dlgOk = null;
+    let dlgCb = null;
     function showDialog(title, msg, showCancel = false, onOk = null) {
-      dlgOk = onOk;
+      dlgCb = onOk;
       document.getElementById("cdialog-title").textContent = title;
       document.getElementById("cdialog-message").textContent = msg;
       document.getElementById("cdialog-cancel").classList.toggle("hidden", !showCancel);
-      document.getElementById("cdialog-ok").onclick = () => { const fn = dlgOk; closeCustomDialog(); if (fn) fn(); };
+      document.getElementById("cdialog-ok").onclick = () => { const fn = dlgCb; closeCustomDialog(); if (fn) fn(); };
       const d = document.getElementById("custom-dialog"); d.classList.remove("hidden"); d.classList.add("flex");
     }
-    function closeCustomDialog() { dlgOk = null; const d = document.getElementById("custom-dialog"); d.classList.add("hidden"); d.classList.remove("flex"); }
+    function closeCustomDialog() { dlgCb = null; const d = document.getElementById("custom-dialog"); d.classList.add("hidden"); d.classList.remove("flex"); }
   </script>
 </body>
 </html>

@@ -4,15 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ຫ້ອງຮຽນອອນລາຍ ມ.4 — Online Classroom & ຫ້ອງໂຕເທິງ</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Sans Lao & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
   <script>
     tailwind.config = {
       theme: {
@@ -22,154 +18,91 @@
             en: ['Inter', '"Noto Sans Lao"', 'sans-serif'],
           },
           colors: {
-            classroom: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              800: '#1e40af',
-            }
+            classroom: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af' }
           }
         }
       }
     };
   </script>
   <style>
-    body {
-      font-family: 'Noto Sans Lao', 'Inter', sans-serif;
-      background-color: #f1f5f9;
-    }
-    .en-text {
-      font-family: 'Inter', 'Noto Sans Lao', sans-serif;
-    }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
+    body { font-family: 'Noto Sans Lao', 'Inter', sans-serif; background-color: #f1f5f9; }
+    .en-text { font-family: 'Inter', 'Noto Sans Lao', sans-serif; }
   </style>
 </head>
 <body class="text-slate-800 antialiased min-h-screen flex flex-col">
 
-  <!-- TOP NAVIGATION BAR WITH DROPDOWN SUBMENU ("ຫ້ອງຮຽນ & ສອບເສັງ / ຫ້ອງໂຕເທິງ") -->
+  <!-- TOP BAR WITH SUBMENU -->
   <header class="bg-white/95 backdrop-blur-xs border-b border-slate-200 sticky top-0 z-40 shadow-2xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="h-16 flex items-center justify-between gap-3">
-        <!-- Brand / Logo -->
-        <button type="button" onclick="navigateSection('dashboard')" class="flex items-center gap-3 text-left min-w-0 group">
-          <div class="w-10 h-10 rounded-xl bg-classroom-600 group-hover:bg-classroom-700 text-white flex items-center justify-center shadow-xs shrink-0 transition">
+        <button type="button" onclick="navigateSection('dashboard')" class="flex items-center gap-3 text-left min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-classroom-600 text-white flex items-center justify-center shrink-0">
             <i class="fa-solid fa-school text-lg"></i>
           </div>
           <div class="truncate">
             <div class="text-sm sm:text-base font-extrabold text-slate-900 truncate">ຫ້ອງຮຽນອອນລາຍ ມ.4</div>
-            <div class="text-[11px] text-slate-500 hidden md:block">Online Classroom • Grade 10 Learning Hub</div>
+            <div class="text-[11px] text-slate-500 hidden md:block">Online Classroom • Grade 10</div>
           </div>
         </button>
 
-        <!-- Desktop Navigation Links + Dropdown Submenu -->
         <nav class="hidden lg:flex items-center gap-1">
-          <button id="nav-btn-dashboard" type="button" onclick="navigateSection('dashboard')" class="nav-link-btn px-3.5 py-2 rounded-xl text-sm font-bold text-classroom-700 bg-classroom-50 transition">
+          <button id="nav-btn-dashboard" type="button" onclick="navigateSection('dashboard')" class="nav-link-btn px-3.5 py-2 rounded-xl text-sm font-bold text-classroom-700 bg-classroom-50">
             <i class="fa-solid fa-chart-pie mr-1.5"></i> ໜ້າຫຼັກຫ້ອງຮຽນ
           </button>
-          <button id="nav-btn-lessons" type="button" onclick="navigateSection('lessons')" class="nav-link-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
-            <i class="fa-solid fa-book-open mr-1.5"></i> ບົດຮຽນ & ເອກະສານ
+          <button id="nav-btn-lessons" type="button" onclick="navigateSection('lessons')" class="nav-link-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">
+            <i class="fa-solid fa-book-open mr-1.5"></i> ບົດຮຽນ
           </button>
-          <button id="nav-btn-assignments" type="button" onclick="navigateSection('assignments')" class="nav-link-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          <button id="nav-btn-assignments" type="button" onclick="navigateSection('assignments')" class="nav-link-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">
             <i class="fa-solid fa-clipboard-check mr-1.5"></i> ວຽກມອບໝາຍ
           </button>
-          <button id="nav-btn-live" type="button" onclick="navigateSection('live')" class="nav-link-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
-            <i class="fa-solid fa-bullhorn mr-1.5"></i> ຫ້ອງສົດ & ປະກາດ
-          </button>
 
-          <!-- Dropdown Submenu: ຫ້ອງຮຽນ & ສອບເສັງ / ຫ້ອງໂຕເທິງ -->
           <div class="relative" id="desktop-dropdown-wrapper">
-            <button id="nav-btn-exam-menu" type="button" onclick="toggleDesktopDropdown(event)" class="nav-link-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition inline-flex items-center gap-1.5">
+            <button id="nav-btn-exam-menu" type="button" onclick="toggleDesktopDropdown(event)" class="nav-link-btn px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 inline-flex items-center gap-1.5">
               <i class="fa-solid fa-layer-group text-indigo-600"></i>
               <span>ຫ້ອງຮຽນ & ສອບເສັງ</span>
               <i id="desktop-dropdown-caret" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
             </button>
-
             <div id="desktop-dropdown-menu" class="hidden absolute right-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50">
-              <div class="px-4 py-1.5 text-[11px] font-extrabold text-slate-400 uppercase tracking-wider">
-                ເມນູຍ່ອຍຫ້ອງສອບເສັງ
-              </div>
-              <button type="button" onclick="openTopRoomExam()" class="w-full px-4 py-3 text-left hover:bg-indigo-50 flex items-start gap-3 transition">
+              <button type="button" onclick="openTopRoomExam()" class="w-full px-4 py-3 text-left hover:bg-indigo-50 flex items-start gap-3">
                 <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0 mt-0.5">
                   <i class="fa-solid fa-door-open text-sm"></i>
                 </div>
                 <div>
-                  <div class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
-                    <span>ຫ້ອງໂຕເທິງ</span>
-                    <span class="en-text text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded font-bold">50 ຂໍ້</span>
-                  </div>
-                  <p class="text-xs text-slate-500 mt-0.5 leading-snug">
-                    ສອບເສັງປາລະໄນພາສາອັງກິດ ມ.4 (ສະຫຼັບທຸກອຸປະກອນ & ປ້ອງກັນອອກໜ້າ)
-                  </p>
+                  <div class="text-sm font-extrabold text-slate-900">ຫ້ອງໂຕເທິງ <span class="en-text text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded">50 ຂໍ້</span></div>
+                  <p class="text-xs text-slate-500 mt-0.5">ສອບເສັງປາລະໄນພາສາອັງກິດ ມ.4</p>
                 </div>
-              </button>
-              <div class="my-1 border-t border-slate-100"></div>
-              <button type="button" onclick="openTeacherPortalFromMenu()" class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center gap-2.5 text-xs font-bold text-slate-700 transition">
-                <i class="fa-solid fa-chalkboard-user text-amber-500"></i>
-                <span>ໜ້າຄູ (Teacher Dashboard)</span>
               </button>
             </div>
           </div>
         </nav>
 
-        <!-- Right Controls: Timer (in exam mode), Teacher Portal, Mobile Menu Button -->
         <div class="flex items-center gap-2 shrink-0">
           <div id="exam-timer-pill" class="hidden items-center bg-amber-50 border border-amber-300 text-amber-950 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold">
             <i class="fa-regular fa-clock text-amber-600 mr-1.5"></i>
             <span id="exam-timer-text" class="en-text">60:00</span>
           </div>
-
-          <button type="button" onclick="openTeacherPortalFromMenu()" class="inline-flex items-center bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-xl shadow-xs transition">
+          <button type="button" onclick="openTeacherPortalFromMenu()" class="inline-flex items-center bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-xl">
             <i class="fa-solid fa-chalkboard-user text-amber-300 mr-1.5"></i>
             <span>ໜ້າຄູ</span>
             <span id="topbar-alert-badge" class="hidden ml-1.5 bg-rose-500 text-white text-[10px] en-text font-extrabold px-1.5 py-0.5 rounded-full">0</span>
           </button>
-
-          <button type="button" onclick="toggleMobileDrawer()" aria-label="ເປີດ/ປິດເມນູ" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
+          <button type="button" onclick="toggleMobileDrawer()" class="lg:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800">
             <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
           </button>
         </div>
       </div>
 
-      <!-- Mobile Navigation Drawer with Submenu -->
+      <!-- Mobile Drawer with Submenu -->
       <div id="mobile-nav-drawer" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
-        <button type="button" onclick="navigateSection('dashboard'); toggleMobileDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 flex items-center gap-2.5">
-          <i class="fa-solid fa-chart-pie text-classroom-600 w-5"></i> ໜ້າຫຼັກຫ້ອງຮຽນ
-        </button>
-        <button type="button" onclick="navigateSection('lessons'); toggleMobileDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 flex items-center gap-2.5">
-          <i class="fa-solid fa-book-open text-classroom-600 w-5"></i> ບົດຮຽນ & ເອກະສານ
-        </button>
-        <button type="button" onclick="navigateSection('assignments'); toggleMobileDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 flex items-center gap-2.5">
-          <i class="fa-solid fa-clipboard-check text-classroom-600 w-5"></i> ວຽກມອບໝາຍ
-        </button>
-        <button type="button" onclick="navigateSection('live'); toggleMobileDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 flex items-center gap-2.5">
-          <i class="fa-solid fa-bullhorn text-classroom-600 w-5"></i> ຫ້ອງສົດ & ປະກາດ
-        </button>
-
-        <!-- Mobile Collapsible Submenu: ຫ້ອງຮຽນ & ສອບເສັງ / ຫ້ອງໂຕເທິງ -->
+        <button type="button" onclick="navigateSection('dashboard'); toggleMobileDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100">ໜ້າຫຼັກຫ້ອງຮຽນ</button>
+        <button type="button" onclick="navigateSection('lessons'); toggleMobileDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100">ບົດຮຽນ</button>
+        <button type="button" onclick="navigateSection('assignments'); toggleMobileDrawer(false);" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100">ວຽກມອບໝາຍ</button>
         <div class="pt-1">
-          <button type="button" onclick="toggleMobileSubmenu()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-extrabold text-indigo-900 bg-indigo-50/80 hover:bg-indigo-100 flex items-center justify-between">
-            <span class="flex items-center gap-2.5">
-              <i class="fa-solid fa-layer-group text-indigo-600 w-5"></i> ຫ້ອງຮຽນ & ສອບເສັງ
-            </span>
+          <button type="button" onclick="toggleMobileSubmenu()" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-extrabold text-indigo-900 bg-indigo-50 flex items-center justify-between">
+            <span><i class="fa-solid fa-layer-group text-indigo-600 mr-2"></i> ຫ້ອງຮຽນ & ສອບເສັງ</span>
             <i id="mobile-submenu-caret" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
           </button>
-          <div id="mobile-submenu-panel" class="mt-1 ml-4 pl-3 border-l-2 border-indigo-200 space-y-1">
+          <div id="mobile-submenu-panel" class="mt-1 ml-4 pl-3 border-l-2 border-indigo-200">
             <button type="button" onclick="openTopRoomExam(); toggleMobileDrawer(false);" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-extrabold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 flex items-center justify-between">
               <span><i class="fa-solid fa-door-open mr-2"></i> ຫ້ອງໂຕເທິງ</span>
               <span class="en-text text-[10px] bg-indigo-600 text-white px-2 py-0.5 rounded-full">50 ຂໍ້</span>
@@ -179,824 +112,276 @@
       </div>
     </div>
 
-    <!-- Live Anti-Cheat Warning Banner (Shown when student leaves tab/page during exam) -->
-    <div id="anticheat-live-banner" class="hidden bg-rose-600 text-white px-4 py-2 text-xs sm:text-sm font-semibold border-t border-rose-700">
+    <div id="anticheat-live-banner" class="hidden bg-rose-600 text-white px-4 py-2 text-xs sm:text-sm font-semibold">
       <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-        <div class="flex items-center">
-          <i class="fa-solid fa-shield-halved text-base mr-2 shrink-0"></i>
-          <span id="anticheat-live-banner-text">ກວດພົບການອອກຈາກໜ້າສອບເສັງ! ລະບົບໄດ້ແຈ້ງເຕືອນຄູທັນທີແລ້ວ.</span>
-        </div>
-        <button type="button" onclick="document.getElementById('anticheat-live-banner').classList.add('hidden')" class="text-white/80 hover:text-white px-2">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <span id="anticheat-live-banner-text">ກວດພົບການອອກຈາກໜ້າສອບເສັງ!</span>
+        <button type="button" onclick="document.getElementById('anticheat-live-banner').classList.add('hidden')" class="px-2"><i class="fa-solid fa-xmark"></i></button>
       </div>
     </div>
 
-    <!-- Exam Completion Progress Bar -->
-    <div id="exam-progress-track" class="w-full bg-slate-200 h-1.5">
+    <div class="w-full bg-slate-200 h-1.5">
       <div id="exam-progress-fill" class="bg-classroom-600 h-1.5 transition-all duration-300" style="width: 0%"></div>
     </div>
   </header>
 
-  <!-- MAIN CONTENT WORKSPACE -->
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
-
-    <!-- =================================================================== -->
-    <!-- SECTION 1: ONLINE CLASSROOM DASHBOARD / OVERVIEW                      -->
-    <!-- =================================================================== -->
+    <!-- Dashboard -->
     <section id="section-dashboard" class="space-y-6">
-      <!-- Hero Banner -->
       <div class="bg-gradient-to-r from-classroom-800 via-classroom-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
-          <span class="inline-flex items-center bg-white/15 px-3 py-1 rounded-full text-xs font-bold">
-            <i class="fa-solid fa-sparkles mr-1.5 text-amber-300"></i> ພາກຮຽນທີ 1 • ຊັ້ນ ມ.4 (Grade 10)
-          </span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">
-            ຍິນດີຕ້ອນຮັບສູ່ ຫ້ອງຮຽນອອນລາຍ ມ.4
-          </h1>
-          <p class="text-blue-100 text-xs sm:text-sm leading-relaxed">
-            ສູນລວມບົດຮຽນ, ວຽກມອບໝາຍ, ປະກາດຫ້ອງຮຽນສົດ ແລະ ເມນູຍ່ອຍ <strong class="text-white underline decoration-amber-300">ຫ້ອງໂຕເທິງ</strong> ສຳລັບສອບເສັງປາລະໄນພາສາອັງກິດ 50 ຂໍ້ ພ້ອມລະບົບກວດຄະແນນອັດຕະໂນມັດ.
-          </p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">ຫ້ອງຮຽນອອນລາຍ ມ.4</h1>
+          <p class="text-blue-100 text-xs sm:text-sm">ເລືອກເມນູຍ່ອຍ <strong>ຫ້ອງຮຽນ & ສອບເສັງ &gt; ຫ້ອງໂຕເທິງ</strong> ເພື່ອເຮັດບົດສອບເສັງປາລະໄນພາສາອັງກິດ 50 ຂໍ້.</p>
         </div>
-
-        <div class="flex flex-wrap gap-3 shrink-0">
-          <button type="button" onclick="openTopRoomExam()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-5 py-3 rounded-2xl shadow-md transition inline-flex items-center gap-2">
-            <i class="fa-solid fa-door-open"></i>
-            <span>ເຂົ້າສູ່ ຫ້ອງໂຕເທິງ (50 ຂໍ້)</span>
-          </button>
-          <button type="button" onclick="navigateSection('lessons')" class="bg-white/15 hover:bg-white/25 text-white font-bold text-sm px-5 py-3 rounded-2xl border border-white/25 transition inline-flex items-center gap-2">
-            <i class="fa-solid fa-book-open"></i>
-            <span>ເບິ່ງບົດຮຽນ</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Classroom KPI Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
-          <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
-            <span>ບົດຮຽນທັງໝົດ</span>
-            <i class="fa-solid fa-book text-classroom-600 text-base"></i>
-          </div>
-          <div class="en-text text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">6</div>
-          <div class="text-[11px] text-emerald-600 mt-1">ອັບເດດຄົບທຸກຫົວຂໍ້</div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
-          <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
-            <span>ວຽກມອບໝາຍ</span>
-            <i class="fa-solid fa-clipboard-list text-indigo-600 text-base"></i>
-          </div>
-          <div id="dash-pending-assignments" class="en-text text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">2</div>
-          <div class="text-[11px] text-amber-600 mt-1">ລໍຖ້າສົ່ງໃນລະບົບ</div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
-          <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
-            <span>ຫ້ອງໂຕເທິງ (ສອບເສັງ)</span>
-            <i class="fa-solid fa-door-open text-purple-600 text-base"></i>
-          </div>
-          <div class="en-text text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">50 <span class="text-sm font-bold text-slate-500">ຂໍ້</span></div>
-          <div class="text-[11px] text-indigo-600 mt-1">ເວລາ 60 ນາທີ • ສະຫຼັບທຸກເຄື່ອງ</div>
-        </div>
-
-        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
-          <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
-            <span>ຜູ້ສົ່ງບົດສອບເສັງແລ້ວ</span>
-            <i class="fa-solid fa-award text-emerald-600 text-base"></i>
-          </div>
-          <div id="dash-submitted-count" class="en-text text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">0</div>
-          <div class="text-[11px] text-slate-500 mt-1">ເບິ່ງໄດ້ທັງໜ້ານັກຮຽນ & ຄູ</div>
-        </div>
-      </div>
-
-      <!-- Quick Sub-Cards Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Latest Announcements -->
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
-              <i class="fa-solid fa-bullhorn text-classroom-600"></i> ປະກາດຫຼ້າສຸດຈາກຄູປະຈຳຫ້ອງ
-            </h2>
-            <button type="button" onclick="navigateSection('live')" class="text-xs font-bold text-classroom-600 hover:underline">
-              ເບິ່ງທັງໝົດ →
-            </button>
-          </div>
-          <div class="space-y-3">
-            <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100">
-              <div class="flex items-center justify-between gap-2 text-xs font-bold text-indigo-800">
-                <span><i class="fa-solid fa-door-open mr-1"></i> ແຈ້ງການສອບເສັງໃນ ຫ້ອງໂຕເທິງ (50 ຂໍ້)</span>
-                <span class="en-text text-[11px] text-indigo-600">NEW</span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
-                ເລືອກເມນູ <strong>ຫ້ອງຮຽນ & ສອບເສັງ &gt; ຫ້ອງໂຕເທິງ</strong> ເພື່ອເຂົ້າເຮັດບົດສອບເສັງປາລະໄນພາສາອັງກິດ ມ.4. ຫ້າມປ່ຽນແທັບ ຫຼື ອອກຈາກໜ້າໃນຂະນະສອບເສັງ.
-              </p>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-              <div class="flex items-center justify-between gap-2 text-xs font-bold text-slate-800">
-                <span><i class="fa-solid fa-calendar-check mr-1 text-emerald-600"></i> ກຳນົດສົ່ງວຽກມອບໝາຍ Grammar & Vocabulary</span>
-                <span class="en-text text-[11px] text-slate-500">ມ.4/1 - ມ.4/3</span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                ນັກຮຽນສາມາດດາວໂຫຼດເອກະສານໃນແຖບບົດຮຽນ ແລະ ສົ່ງຄຳຕອບໃນແຖບວຽກມອບໝາຍໄດ້ທັນທີ.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Highlight Card for ຫ້ອງໂຕເທິງ -->
-        <div class="bg-slate-900 text-white rounded-2xl p-6 shadow-md flex flex-col justify-between space-y-5">
-          <div class="space-y-2.5">
-            <div class="inline-flex items-center bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 px-3 py-1 rounded-full text-xs font-bold">
-              ເມນູຍ່ອຍ: ຫ້ອງໂຕເທິງ
-            </div>
-            <h3 class="text-xl font-extrabold">ສອບເສັງປາລະໄນ ພາສາອັງກິດ ມ.4</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              • 50 ຂໍ້ ຄົບທັງ Grammar, Vocabulary, Conversation & Reading<br />
-              • ສະຫຼັບລຳດັບຂໍ້ ແລະ ຕົວເລືອກ A–D ທຸກອຸປະກອນ<br />
-              • ປ້ອງກັນການອອກໜ້າອື່ນ & ແຈ້ງຄູທັນທີ<br />
-              • ປ້ອງກັນການສົ່ງຊ້ຳ & ບັນທຶກເຂົ້າ Google Sheet
-            </p>
-          </div>
-          <button type="button" onclick="openTopRoomExam()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-sm py-3 rounded-xl shadow transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-arrow-right-to-bracket"></i>
-            <span>ເປີດ ຫ້ອງໂຕເທິງ ດຽວນີ້</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 2: LESSONS & MATERIALS                                      -->
-    <!-- =================================================================== -->
-    <section id="section-lessons" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl font-extrabold text-slate-900">ບົດຮຽນ ແລະ ເອກະສານປະກອບການຮຽນ ມ.4</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ທົບທວນຫຼັກໄວຍາກອນ ແລະ ຄຳສັບກ່ອນເຂົ້າສອບເສັງໃນ ຫ້ອງໂຕເທິງ</p>
-        </div>
-        <button type="button" onclick="openTopRoomExam()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
-          <i class="fa-solid fa-door-open mr-1.5"></i> ໄປຫາ ຫ້ອງໂຕເທິງ
+        <button type="button" onclick="openTopRoomExam()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm px-5 py-3 rounded-2xl shadow-md shrink-0">
+          <i class="fa-solid fa-door-open mr-1.5"></i> ເຂົ້າ ຫ້ອງໂຕເທິງ (50 ຂໍ້)
         </button>
       </div>
-
-      <div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SECTION 3: ASSIGNMENTS & SUBMISSIONS                                -->
-    <!-- =================================================================== -->
-    <section id="section-assignments" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs">
-        <h2 class="text-xl font-extrabold text-slate-900">ວຽກມອບໝາຍ (Assignments)</h2>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ເຮັດ ແລະ ສົ່ງຄຳຕອບວຽກມອບໝາຍປະຈຳອາທິດ</p>
-      </div>
-      <div id="assignments-list" class="space-y-4"></div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- SECTION 4: LIVE CLASS & ANNOUNCEMENTS                               -->
-    <!-- =================================================================== -->
-    <section id="section-live" class="hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping inline-block"></span>
-              ຫ້ອງຮຽນສົດ ມ.4 (Live Classroom Room)
-            </h2>
-            <span class="en-text text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">ONLINE</span>
-          </div>
-          <div class="rounded-2xl bg-slate-900 text-white p-6 space-y-3">
-            <div class="en-text text-xs text-amber-300 font-bold">ENGLISH M.4 • REVIEW & EXAM BRIEFING</div>
-            <h3 class="text-xl font-extrabold">ຫົວຂໍ້: ທົບທວນ Tenses, Conditionals, Passive & Reading (50 ຂໍ້)</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              ຄູຜູ້ສອນ: ອາຈານ ພາສາອັງກິດ ມ.4 • ກະລຸນາກຽມພ້ອມກ່ອນກົດເຂົ້າ <strong class="text-white">ຫ້ອງໂຕເທິງ</strong>.
-            </p>
-            <div class="pt-2 flex flex-wrap gap-2.5">
-              <button type="button" onclick="openTopRoomExam()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
-                <i class="fa-solid fa-door-open mr-1.5"></i> ເຂົ້າ ຫ້ອງໂຕເທິງ ສອບເສັງ
-              </button>
-              <button type="button" onclick="showInfoDialog('ຫ້ອງຮຽນສົດພ້ອມໃຊ້ງານ', 'ຕາຕະລາງຮຽນສົດ ມ.4 ເປີດໃຫ້ເຂົ້າຮ່ວມຕາມຕາຕະລາງເວລາ 08:00 - 11:30 ແລະ 13:30 - 16:30.')" class="bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition">
-                <i class="fa-solid fa-calendar-days mr-1.5"></i> ຕາຕະລາງຮຽນສົດ
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs space-y-4">
-          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
-            <i class="fa-solid fa-scroll text-classroom-600"></i> ກະດານປະກາດຫ້ອງຮຽນ
-          </h3>
-          <div class="space-y-3 text-xs sm:text-sm">
-            <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950">
-              <div class="font-bold">1. ລະບົບປ້ອງກັນການອອກໜ້າອື່ນ</div>
-              <p class="text-xs text-amber-800 mt-1">ຖ້າປ່ຽນແທັບ ຫຼື ອອກໄປໜ້າອື່ນໃນຂະນະເຮັດຂໍ້ສອບ 50 ຂໍ້ ລະບົບຈະແຈ້ງເຕືອນຄູທັນທີ.</p>
-            </div>
-            <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-950">
-              <div class="font-bold">2. ສະແດງຄະແນນທັນທີຫຼັງສົ່ງບົດ</div>
-              <p class="text-xs text-blue-800 mt-1">ເມື່ອສົ່ງບົດແລ້ວຈະສະແດງຄະແນນທັງໜ້ານັກຮຽນ ແລະ ໜ້າຄູ ພ້ອມບັນທຶກເຂົ້າ Google Sheet.</p>
-            </div>
-          </div>
-        </div>
+    <!-- Lessons -->
+    <section id="section-lessons" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <h2 class="text-lg font-extrabold text-slate-900">ບົດຮຽນພາສາອັງກິດ ມ.4</h2>
+        <p class="text-sm text-slate-600 mt-1">Tenses, Conditionals, Passive Voice, Relative Clauses, Vocabulary & Reading.</p>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- SECTION 5: ເມນູຍ່ອຍ "ຫ້ອງໂຕເທິງ" (M.4 ENGLISH 50-QUESTION EXAM)     -->
-    <!-- =================================================================== -->
+    <!-- Assignments -->
+    <section id="section-assignments" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6">
+        <h2 class="text-lg font-extrabold text-slate-900">ວຽກມອບໝາຍ</h2>
+        <p class="text-sm text-slate-600 mt-1">ກະລຸນາທົບທວນບົດຮຽນກ່ອນເຂົ້າເຮັດຂໍ້ສອບໃນ ຫ້ອງໂຕເທິງ.</p>
+      </div>
+    </section>
+
+    <!-- Submenu: ຫ້ອງໂຕເທິງ -->
     <section id="section-exam-top-room" class="hidden space-y-6">
-
-      <!-- Top Room Submenu Header -->
-      <div class="bg-gradient-to-r from-indigo-900 via-indigo-800 to-classroom-700 rounded-3xl p-5 sm:p-7 text-white shadow-md flex flex-wrap items-center justify-between gap-4">
-        <div class="space-y-1">
-          <div class="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-bold">
-            <i class="fa-solid fa-layer-group text-amber-300"></i>
-            <span>ຫ້ອງຮຽນ & ສອບເສັງ &gt; ຫ້ອງໂຕເທິງ</span>
-          </div>
-          <h2 class="text-xl sm:text-2xl font-extrabold">ຫ້ອງໂຕເທິງ — ບົດສອບເສັງປາລະໄນພາສາອັງກິດ ມ.4 (50 ຂໍ້)</h2>
-          <p class="text-xs sm:text-sm text-indigo-100">
-            ສະຫຼັບຫົວຂໍ້ທຸກອຸປະກອນ • ແຈ້ງຄູທັນທີເມື່ອອອກໜ້າອື່ນ • ປ້ອງກັນການສົ່ງຊ້ຳ • ສະແດງຄະແນນທັງໜ້າຄູ & ນັກຮຽນ
-          </p>
+      <div class="bg-indigo-900 text-white rounded-3xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="text-xs font-bold text-indigo-200">ຫ້ອງຮຽນ & ສອບເສັງ &gt; ຫ້ອງໂຕເທິງ</div>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-0.5">ສອບເສັງປາລະໄນພາສາອັງກິດ ມ.4 (50 ຂໍ້)</h2>
         </div>
-
-        <button type="button" onclick="navigateSection('dashboard')" class="bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl border border-white/20 transition">
-          <i class="fa-solid fa-arrow-left mr-1.5"></i> ກັບໄປໜ້າຫຼັກຫ້ອງຮຽນ
+        <button type="button" onclick="navigateSection('dashboard')" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-4 py-2 rounded-xl">
+          <i class="fa-solid fa-arrow-left mr-1.5"></i> ກັບໄປໜ້າຫຼັກ
         </button>
       </div>
 
-      <!-- SUB-VIEW A: STUDENT REGISTRATION FOR ຫ້ອງໂຕເທິງ -->
       <div id="top-room-reg-box" class="max-w-2xl mx-auto bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8 space-y-5">
-        <div class="border-b border-slate-100 pb-4">
-          <h3 class="text-xl font-extrabold text-slate-900">ລົງທະບຽນເຂົ້າສອບເສັງໃນ ຫ້ອງໂຕເທິງ</h3>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">ປ້ອນຂໍ້ມູນໃຫ້ຄົບຖ້ວນເພື່ອເລີ່ມຈັບເວລາ 60 ນາທີ (50 ຂໍ້).</p>
-        </div>
-
-        <!-- Already Submitted Card on This Device -->
-        <div id="top-room-already-submitted" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 text-amber-950">
-          <div class="flex items-start gap-3">
-            <i class="fa-solid fa-lock text-amber-600 text-xl mt-0.5"></i>
-            <div class="text-xs sm:text-sm flex-grow">
-              <div class="font-bold text-amber-900">ກວດພົບວ່າສົ່ງບົດສອບເສັງແລ້ວ (ປ້ອງກັນການສົ່ງຊ້ຳ)</div>
-              <p id="top-room-already-submitted-text" class="text-amber-800 mt-1"></p>
-              <button type="button" onclick="openSavedExamScoreView()" class="mt-3 inline-flex items-center bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
-                <i class="fa-solid fa-eye mr-1.5"></i> ເບິ່ງຄະແນນ ແລະ ສະເຫຼີຍຂອງຂ້ອຍ
-              </button>
-            </div>
-          </div>
+        <div id="top-room-already-submitted" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 text-amber-950 text-xs sm:text-sm">
+          <div class="font-bold">ສົ່ງບົດສອບເສັງແລ້ວ (ປ້ອງກັນການສົ່ງຊ້ຳ)</div>
+          <p id="top-room-already-submitted-text" class="mt-1"></p>
+          <button type="button" onclick="openSavedExamScoreView()" class="mt-3 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-4 py-2 rounded-xl">ເບິ່ງຄະແນນຂອງຂ້ອຍ</button>
         </div>
 
         <form id="top-room-reg-form" onsubmit="startTopRoomExam(event)" class="space-y-4">
           <div>
-            <label class="block text-sm font-bold text-slate-700 mb-1.5">
-              ຊື່ ແລະ ນາມສະກຸນນັກຮຽນ <span class="text-rose-500">*</span>
-            </label>
-            <input id="exam-stu-name" type="text" required placeholder="ຕົວຢ່າງ: ຄຳພັນ ແກ້ວມະນີ"
-              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+            <label class="block text-sm font-bold text-slate-700 mb-1">ຊື່ ແລະ ນາມສະກຸນ *</label>
+            <input id="exam-stu-name" type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm" />
           </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-sm font-bold text-slate-700 mb-1.5">
-                ລະຫັດນັກຮຽນ (Student ID) <span class="text-rose-500">*</span>
-              </label>
-              <input id="exam-stu-id" type="text" required placeholder="ຕົວຢ່າງ: M4-201"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm en-text" />
+              <label class="block text-sm font-bold text-slate-700 mb-1">ລະຫັດນັກຮຽນ *</label>
+              <input id="exam-stu-id" type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm en-text" />
             </div>
-
             <div>
-              <label class="block text-sm font-bold text-slate-700 mb-1.5">
-                ຫ້ອງຮຽນ (Classroom) <span class="text-rose-500">*</span>
-              </label>
-              <input id="exam-stu-room" type="text" required placeholder="ຕົວຢ່າງ: ມ.4/1"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm" />
+              <label class="block text-sm font-bold text-slate-700 mb-1">ຫ້ອງຮຽນ *</label>
+              <input id="exam-stu-room" type="text" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm" />
             </div>
           </div>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 space-y-1.5">
-            <div class="flex items-center justify-between font-bold text-slate-800">
-              <span><i class="fa-solid fa-shield-halved text-indigo-600 mr-1.5"></i> ລະບົບຄວາມປອດໄພໃນ ຫ້ອງໂຕເທິງ:</span>
-              <span id="top-room-device-badge" class="en-text bg-slate-200 text-slate-700 px-2 py-0.5 rounded-md">DEV-...</span>
-            </div>
-            <p>• ລຳດັບຂໍ້ສອບ 50 ຂໍ້ ແລະ ຕົວເລືອກ A–D ຖືກສະຫຼັບສະເພາະແຕ່ລະອຸປະກອນ.</p>
-            <p>• ຖ້າກົດປ່ຽນແທັບ ຫຼື ອອກໄປໜ້າອື່ນ ລະບົບຈະເຕືອນ ແລະ ແຈ້ງຄູທັນທີ.</p>
-            <p>• ສົ່ງໄດ້ 1 ຄັ້ງ ແລະ ສະແດງຄະແນນທັງໜ້ານັກຮຽນ ແລະ ໜ້າຄູ.</p>
-          </div>
-
-          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base py-3.5 rounded-2xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
-            <i class="fa-solid fa-play"></i>
-            <span>ເລີ່ມເຮັດບົດສອບເສັງ (50 ຂໍ້)</span>
+          <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold py-3.5 rounded-2xl shadow-md">
+            <i class="fa-solid fa-play mr-1.5"></i> ເລີ່ມເຮັດບົດສອບເສັງ (50 ຂໍ້)
           </button>
         </form>
       </div>
 
-      <!-- SUB-VIEW B: ACTIVE EXAM & STUDENT SCORE / REVIEW IN ຫ້ອງໂຕເທິງ -->
       <div id="top-room-active-box" class="hidden space-y-6">
-        <!-- Student Info Strip -->
-        <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span><strong class="text-slate-500">ນັກຮຽນ:</strong> <span id="top-active-name" class="font-bold text-slate-900">-</span></span>
-            <span><strong class="text-slate-500">ລະຫັດ:</strong> <span id="top-active-id" class="en-text font-bold text-indigo-700">-</span></span>
-            <span><strong class="text-slate-500">ຫ້ອງ:</strong> <span id="top-active-room" class="font-bold text-slate-900">-</span></span>
+        <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+          <div class="flex flex-wrap gap-4">
+            <span><strong>ນັກຮຽນ:</strong> <span id="top-active-name" class="font-bold">-</span></span>
+            <span><strong>ລະຫັດ:</strong> <span id="top-active-id" class="en-text font-bold text-indigo-700">-</span></span>
+            <span><strong>ຫ້ອງ:</strong> <span id="top-active-room" class="font-bold">-</span></span>
           </div>
           <div class="flex items-center gap-2 text-xs">
             <span id="top-violation-chip" class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-lg font-bold">
-              <i class="fa-solid fa-eye mr-1"></i> ອອກໜ້າອື່ນ: <span id="top-violation-count" class="en-text">0</span>
+              ອອກໜ້າອື່ນ: <span id="top-violation-count" class="en-text">0</span>
             </span>
             <span id="top-sheet-chip" class="hidden bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-1 rounded-lg font-bold">
-              <i class="fa-solid fa-cloud-check mr-1"></i> <span id="top-sheet-label">ບັນທຶກຄະແນນແລ້ວ</span>
+              <span id="top-sheet-label">ບັນທຶກຄະແນນແລ້ວ</span>
             </span>
           </div>
         </div>
 
-        <!-- Score Summary Card (Shown after submission) -->
         <div id="top-score-card" class="hidden bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
           <div class="bg-gradient-to-r from-emerald-600 to-teal-700 p-6 sm:p-8 text-white flex flex-col md:flex-row items-center justify-between gap-5">
             <div>
-              <span class="inline-flex items-center bg-white/20 px-3 py-1 rounded-full text-xs font-bold mb-2">
-                <i class="fa-solid fa-circle-check mr-1.5"></i> ສົ່ງບົດສຳເລັດ • ສະແດງຄະແນນທັງໜ້ານັກຮຽນ ແລະ ໜ້າຄູ
-              </span>
               <h3 class="text-2xl sm:text-3xl font-extrabold">ຄະແນນສອບເສັງຂອງເຈົ້າ</h3>
-              <p id="top-score-note" class="text-emerald-100 text-xs sm:text-sm mt-1">
-                ຄະແນນຖືກບັນທຶກແລ້ວ ແລະ ບໍ່ສາມາດສົ່ງຊ້ຳໄດ້.
-              </p>
+              <p class="text-emerald-100 text-xs sm:text-sm mt-1">ສະແດງຄະແນນທັງໜ້ານັກຮຽນ ແລະ ໜ້າຄູ</p>
             </div>
-
-            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 bg-white/15 backdrop-blur-xs p-4 rounded-2xl border border-white/20">
-              <div class="text-center px-2">
-                <div class="text-[11px] text-emerald-100">ຄະແນນ</div>
-                <div id="top-res-score" class="en-text text-3xl sm:text-4xl font-extrabold">0/50</div>
-              </div>
+            <div class="flex items-center gap-4 bg-white/15 p-4 rounded-2xl">
+              <div class="text-center"><div class="text-[11px]">ຄະແນນ</div><div id="top-res-score" class="en-text text-3xl font-extrabold">0/50</div></div>
               <div class="h-10 w-px bg-white/25"></div>
-              <div class="text-center px-2">
-                <div class="text-[11px] text-emerald-100">ເປີເຊັນ</div>
-                <div id="top-res-percent" class="en-text text-2xl sm:text-3xl font-bold">0%</div>
-              </div>
+              <div class="text-center"><div class="text-[11px]">ເປີເຊັນ</div><div id="top-res-percent" class="en-text text-2xl font-bold">0%</div></div>
               <div class="h-10 w-px bg-white/25"></div>
-              <div class="text-center px-2">
-                <div class="text-[11px] text-emerald-100">ເວລາໃຊ້</div>
-                <div id="top-res-time" class="en-text text-xl sm:text-2xl font-bold">00:00</div>
-              </div>
+              <div class="text-center"><div class="text-[11px]">ເວລາໃຊ້</div><div id="top-res-time" class="en-text text-xl font-bold">00:00</div></div>
               <div class="h-10 w-px bg-white/25"></div>
-              <div class="text-center px-2">
-                <div class="text-[11px] text-emerald-100">ອອກໜ້າ</div>
-                <div id="top-res-viols" class="en-text text-xl sm:text-2xl font-bold text-amber-200">0</div>
-              </div>
+              <div class="text-center"><div class="text-[11px]">ອອກໜ້າ</div><div id="top-res-viols" class="en-text text-xl font-bold text-amber-200">0</div></div>
             </div>
           </div>
-
-          <div class="p-4 sm:px-6 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-2 text-xs font-bold">
-              <button type="button" onclick="setExamReviewFilter('all')" id="top-filter-all" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white transition">
-                ສະເຫຼີຍທັງໝົດ (50)
-              </button>
-              <button type="button" onclick="setExamReviewFilter('wrong')" id="top-filter-wrong" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition">
-                ສະເພາະຂໍ້ທີ່ຜິດ
-              </button>
+          <div class="p-4 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex gap-2 text-xs font-bold">
+              <button type="button" onclick="setExamReviewFilter('all')" id="top-filter-all" class="px-3.5 py-1.5 rounded-lg bg-slate-900 text-white">ສະເຫຼີຍທັງໝົດ (50)</button>
+              <button type="button" onclick="setExamReviewFilter('wrong')" id="top-filter-wrong" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700">ສະເພາະຂໍ້ທີ່ຜິດ</button>
             </div>
-
-            <button type="button" onclick="openTeacherPortalFromMenu()" class="inline-flex items-center bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition">
-              <i class="fa-solid fa-chalkboard-user mr-1.5"></i> ເປີດເບິ່ງຄະແນນໃນໜ້າຄູ
-            </button>
+            <button type="button" onclick="openTeacherPortalFromMenu()" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl">ເບິ່ງຄະແນນໃນໜ້າຄູ</button>
           </div>
         </div>
 
-        <!-- Questions + Navigator Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <div class="lg:col-span-8 space-y-5">
-            <!-- Toolbar -->
-            <div id="top-exam-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-2xs">
-              <div class="text-xs sm:text-sm font-semibold text-slate-700">
-                ຕອບແລ້ວ <span id="top-answered-count" class="en-text font-extrabold text-indigo-600">0</span> / <span class="en-text font-bold">50</span> ຂໍ້
-              </div>
-              <div class="inline-flex bg-slate-100 p-1 rounded-xl text-xs font-bold">
-                <button id="top-mode-all" type="button" onclick="setExamDisplayMode('all')" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition">ທັງໝົດ</button>
-                <button id="top-mode-single" type="button" onclick="setExamDisplayMode('single')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">ເທື່ອລະຂໍ້</button>
-              </div>
+            <div id="top-exam-toolbar" class="bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between text-xs sm:text-sm font-semibold">
+              <div>ຕອບແລ້ວ <span id="top-answered-count" class="en-text font-extrabold text-indigo-600">0</span> / 50 ຂໍ້</div>
             </div>
-
-            <!-- Questions List -->
             <div id="top-questions-list" class="space-y-4"></div>
-
-            <!-- Single Mode Pagination -->
-            <div id="top-single-pagination" class="hidden bg-white rounded-2xl border border-slate-200 p-4 flex items-center justify-between">
-              <button id="top-prev-btn" type="button" onclick="stepTopSingle(-1)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold disabled:opacity-40 transition">
-                <i class="fa-solid fa-chevron-left mr-1.5"></i> ຂໍ້ກ່ອນໜ້າ
-              </button>
-              <span id="top-single-label" class="text-xs sm:text-sm font-bold text-slate-700">ຂໍ້ທີ 1 / 50</span>
-              <button id="top-next-btn" type="button" onclick="stepTopSingle(1)" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold disabled:opacity-40 transition">
-                ຂໍ້ຕໍ່ໄປ <i class="fa-solid fa-chevron-right ml-1.5"></i>
-              </button>
-            </div>
-
-            <!-- Bottom Submit Button -->
             <div id="top-submit-footer" class="pt-2 pb-8 flex justify-center">
-              <button type="button" onclick="confirmSubmitExam()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-base px-8 py-3.5 rounded-2xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
-                <i class="fa-solid fa-check-double"></i>
-                <span>ສົ່ງບົດສອບເສັງ ແລະ ເບິ່ງຄະແນນ</span>
+              <button type="button" onclick="confirmSubmitExam()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-8 py-3.5 rounded-2xl shadow-md">
+                <i class="fa-solid fa-check-double mr-2"></i> ສົ່ງບົດສອບເສັງ ແລະ ເບິ່ງຄະແນນ
               </button>
             </div>
           </div>
-
-          <!-- Sticky Question Navigator -->
-          <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs">
-              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
-                <h3 class="text-sm font-bold text-slate-800 flex items-center">
-                  <i class="fa-solid fa-table-cells text-indigo-600 mr-2"></i> ແຜນຜັງຂໍ້ສອບ (1–50)
-                </h3>
-                <span class="text-[11px] text-slate-500">ກົດເພື່ອໄປຫາຂໍ້</span>
-              </div>
-              <div id="top-navigator-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[360px] overflow-y-auto p-0.5"></div>
-            </div>
+          <aside class="lg:col-span-4 lg:sticky lg:top-20 bg-white rounded-2xl border border-slate-200 p-5">
+            <h3 class="text-sm font-bold text-slate-800 pb-3 mb-3 border-b border-slate-100">ແຜນຜັງຂໍ້ສອບ (1–50)</h3>
+            <div id="top-navigator-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[360px] overflow-y-auto"></div>
           </aside>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- TEACHER DASHBOARD MODAL (Code masked in UI with eye toggle; verified via SHA-256) -->
-  <div id="teacher-portal-modal" class="fixed inset-0 bg-slate-950/65 backdrop-blur-2xs z-50 hidden items-center justify-center p-2 sm:p-4">
+  <!-- TEACHER MODAL (Masked input with toggle; code hidden from plain display) -->
+  <div id="teacher-portal-modal" class="fixed inset-0 bg-slate-950/65 z-50 hidden items-center justify-center p-2 sm:p-4">
     <div class="bg-white rounded-3xl max-w-6xl w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
-
-      <!-- Teacher Modal Header -->
       <div class="bg-slate-900 text-white px-5 sm:px-7 py-4 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-3">
-          <div class="bg-amber-400 text-slate-950 p-2.5 rounded-xl font-bold">
-            <i class="fa-solid fa-chalkboard-user text-lg"></i>
-          </div>
+          <div class="bg-amber-400 text-slate-950 p-2.5 rounded-xl font-bold"><i class="fa-solid fa-chalkboard-user text-lg"></i></div>
           <div>
             <h3 class="text-base sm:text-xl font-extrabold">ໜ້າຄູ (Teacher Dashboard)</h3>
-            <p class="text-[11px] text-slate-400">ຄະແນນນັກຮຽນ • ແຈ້ງເຕືອນອອກໜ້າອື່ນ • ຊິ້ງຂໍ້ມູນ Google Sheet</p>
+            <p class="text-[11px] text-slate-400">ຄະແນນນັກຮຽນ • ແຈ້ງເຕືອນອອກໜ້າອື່ນ • Google Sheet</p>
           </div>
         </div>
-        <button type="button" onclick="closeTeacherPortal()" class="text-slate-400 hover:text-white p-2 rounded-xl hover:bg-slate-800 transition">
-          <i class="fa-solid fa-xmark text-xl"></i>
-        </button>
+        <button type="button" onclick="closeTeacherPortal()" class="text-slate-400 hover:text-white p-2 rounded-xl"><i class="fa-solid fa-xmark text-xl"></i></button>
       </div>
 
-      <!-- Teacher Login View (Code masked with show/hide eye toggle; no plaintext code shown) -->
       <div id="teacher-login-box" class="p-6 sm:p-10 flex-grow flex items-center justify-center bg-slate-50">
         <div class="max-w-md w-full bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-slate-200">
           <div class="text-center mb-5">
-            <div class="w-14 h-14 bg-indigo-100 text-indigo-700 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl">
-              <i class="fa-solid fa-lock"></i>
-            </div>
+            <div class="w-14 h-14 bg-indigo-100 text-indigo-700 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl"><i class="fa-solid fa-lock"></i></div>
             <h4 class="text-lg font-extrabold text-slate-900">ຢືນຢັນຕົວຕົນຄູຜູ້ສອນ</h4>
-            <p class="text-xs text-slate-500 mt-1">ປ້ອນລະຫັດເຂົ້າໃຊ້ງານສຳລັບຄູ</p>
           </div>
           <form onsubmit="verifyTeacherPortalCode(event)" class="space-y-4">
-            <div>
-              <div class="relative flex items-center">
-                <input id="teacher-code-field" type="password" autocomplete="off" required placeholder="••••••••"
-                  class="w-full pl-4 pr-12 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-center en-text text-lg font-extrabold tracking-widest" />
-                <button type="button" onclick="toggleTeacherCodeVisibility()" aria-label="ສະແດງ/ເຊື່ອງລະຫັດ"
-                  class="absolute right-3 p-2 text-slate-500 hover:text-slate-800 rounded-lg transition">
-                  <i id="teacher-code-eye-icon" class="fa-solid fa-eye"></i>
-                </button>
-              </div>
-              <p id="teacher-code-err" class="hidden text-xs text-rose-600 font-bold mt-1.5">
-                <i class="fa-solid fa-circle-xmark mr-1"></i> ລະຫັດບໍ່ຖືກຕ້ອງ! ກະລຸນາລອງໃໝ່ອີກຄັ້ງ
-              </p>
+            <div class="relative">
+              <input id="teacher-code-field" type="password" autocomplete="off" required placeholder="••••••••"
+                class="w-full px-4 py-3 pr-11 rounded-xl border border-slate-300 outline-none text-center en-text text-lg font-extrabold tracking-widest" />
+              <button type="button" onclick="toggleTeacherPasswordVisibility()" aria-label="ສະແດງ/ເຊື່ອງລະຫັດ" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800 p-1">
+                <i id="teacher-code-eye-icon" class="fa-solid fa-eye"></i>
+              </button>
             </div>
-            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl shadow transition">
-              <i class="fa-solid fa-unlock mr-1.5"></i> ເຂົ້າສູ່ໜ້າຄູ
-            </button>
+            <p id="teacher-code-err" class="hidden text-xs text-rose-600 font-bold"><i class="fa-solid fa-circle-xmark mr-1"></i> ລະຫັດບໍ່ຖືກຕ້ອງ!</p>
+            <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl"><i class="fa-solid fa-unlock mr-1.5"></i> ເຂົ້າສູ່ໜ້າຄູ</button>
           </form>
         </div>
       </div>
 
-      <!-- Teacher Authenticated Dashboard -->
       <div id="teacher-dashboard-box" class="hidden flex-grow overflow-y-auto p-5 sm:p-6 space-y-6 bg-slate-50">
-        <!-- KPIs -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-xs text-slate-500 font-semibold">ສົ່ງບົດແລ້ວ</div>
-            <div id="tkpi-submissions" class="en-text text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</div>
-            <div class="text-[11px] text-emerald-600 mt-0.5">ຄະແນນເຕັມ 50</div>
-          </div>
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-xs text-slate-500 font-semibold">ຄະແນນສະເລ່ຍ</div>
-            <div id="tkpi-avg" class="en-text text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1">0.0</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">ຄິດໄລ່ຈາກຜູ້ສົ່ງທັງໝົດ</div>
-          </div>
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-xs text-slate-500 font-semibold">ແຈ້ງເຕືອນອອກໜ້າອື່ນ</div>
-            <div id="tkpi-alerts" class="en-text text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">0</div>
-            <div class="text-[11px] text-rose-500 mt-0.5">ແຈ້ງທັນທີເມື່ອປ່ຽນແທັບ/ອອກ</div>
-          </div>
-          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
-            <div class="text-xs text-slate-500 font-semibold">ນັກຮຽນສ່ຽງສູງ (≥2)</div>
-            <div id="tkpi-highrisk" class="en-text text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">ອອກໜ້າອື່ນ ≥ 2 ຄັ້ງ</div>
-          </div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-semibold">ສົ່ງບົດແລ້ວ</div><div id="tkpi-submissions" class="en-text text-2xl sm:text-3xl font-extrabold mt-1">0</div></div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-semibold">ຄະແນນສະເລ່ຍ</div><div id="tkpi-avg" class="en-text text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1">0.0</div></div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-semibold">ແຈ້ງເຕືອນອອກໜ້າອື່ນ</div><div id="tkpi-alerts" class="en-text text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">0</div></div>
+          <div class="bg-white p-4 rounded-2xl border border-slate-200"><div class="text-xs text-slate-500 font-semibold">ສ່ຽງສູງ (≥2)</div><div id="tkpi-highrisk" class="en-text text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</div></div>
         </div>
 
-        <!-- Tabs & Actions -->
         <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap gap-2">
-            <button id="ttab-btn-scores" type="button" onclick="selectTeacherTab('scores')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white transition">
-              <i class="fa-solid fa-list-check mr-1.5"></i> ຄະແນນນັກຮຽນ (<span id="ttab-count-scores" class="en-text">0</span>)
-            </button>
-            <button id="ttab-btn-alerts" type="button" onclick="selectTeacherTab('alerts')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-              <i class="fa-solid fa-bell text-rose-600 mr-1.5"></i> ແຈ້ງເຕືອນອອກໜ້າອື່ນ (<span id="ttab-count-alerts" class="en-text">0</span>)
-            </button>
-            <button id="ttab-btn-sheet" type="button" onclick="selectTeacherTab('sheet')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-              <i class="fa-solid fa-gear text-emerald-600 mr-1.5"></i> ຕັ້ງຄ່າ Sheet URL
-            </button>
+            <button id="ttab-btn-scores" type="button" onclick="selectTeacherTab('scores')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white">ຄະແນນນັກຮຽນ (<span id="ttab-count-scores" class="en-text">0</span>)</button>
+            <button id="ttab-btn-alerts" type="button" onclick="selectTeacherTab('alerts')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700">ແຈ້ງເຕືອນອອກໜ້າອື່ນ (<span id="ttab-count-alerts" class="en-text">0</span>)</button>
           </div>
-
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="syncFromGoogleSheet(false)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">
-              <i class="fa-solid fa-rotate mr-1.5"></i> ໂຫຼດຈາກ Sheet
-            </button>
-            <button type="button" onclick="exportScoresCsv()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
-              <i class="fa-solid fa-file-csv mr-1.5"></i> ສົ່ງອອກ CSV
-            </button>
-            <button type="button" onclick="confirmClearLocalRecords()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
-              <i class="fa-solid fa-trash mr-1.5"></i> ລ້າງຂໍ້ມູນເຄື່ອງ
-            </button>
-          </div>
+          <button type="button" onclick="syncFromGoogleSheet(false)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white"><i class="fa-solid fa-rotate mr-1.5"></i> ໂຫຼດຈາກ Sheet</button>
         </div>
 
-        <!-- Tab 1: Scores Table -->
-        <div id="ttab-panel-scores" class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <div class="p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h4 class="font-bold text-slate-800 text-sm sm:text-base">ຄະແນນນັກຮຽນ (ຫ້ອງໂຕເທິງ • 50 ຂໍ້)</h4>
-            <div class="flex flex-wrap items-center gap-2">
-              <input id="tsearch-input" type="text" oninput="renderTeacherPortal()" placeholder="ຄົ້ນຫາຊື່, ລະຫັດ ຫຼື ຫ້ອງ..."
-                class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
-              <select id="trisk-select" onchange="renderTeacherPortal()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none bg-white">
-                <option value="all">ທັງໝົດ</option>
-                <option value="flagged">ມີການອອກໜ້າອື່ນ (≥1)</option>
-                <option value="highrisk">ສ່ຽງສູງ (≥2 ຄັ້ງ)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
-                  <th class="py-3 px-4 font-bold">#</th>
-                  <th class="py-3 px-4 font-bold">ຊື່ນັກຮຽນ</th>
-                  <th class="py-3 px-4 font-bold">ລະຫັດ / ຫ້ອງ</th>
-                  <th class="py-3 px-4 font-bold">ຄະແນນ</th>
-                  <th class="py-3 px-4 font-bold">ເປີເຊັນ</th>
-                  <th class="py-3 px-4 font-bold">ເວລາໃຊ້</th>
-                  <th class="py-3 px-4 font-bold">ອອກໜ້າອື່ນ</th>
-                  <th class="py-3 px-4 font-bold">ເວລາສົ່ງ</th>
-                </tr>
-              </thead>
-              <tbody id="tscores-tbody" class="divide-y divide-slate-100"></tbody>
-            </table>
-          </div>
+        <div id="ttab-panel-scores" class="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                <th class="py-3 px-4 font-bold">#</th>
+                <th class="py-3 px-4 font-bold">ຊື່ນັກຮຽນ</th>
+                <th class="py-3 px-4 font-bold">ລະຫັດ / ຫ້ອງ</th>
+                <th class="py-3 px-4 font-bold">ຄະແນນ</th>
+                <th class="py-3 px-4 font-bold">ເປີເຊັນ</th>
+                <th class="py-3 px-4 font-bold">ອອກໜ້າອື່ນ</th>
+                <th class="py-3 px-4 font-bold">ເວລາສົ່ງ</th>
+              </tr>
+            </thead>
+            <tbody id="tscores-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
         </div>
 
-        <!-- Tab 2: Anti-Cheat Alerts -->
-        <div id="ttab-panel-alerts" class="hidden bg-white rounded-2xl border border-slate-200 overflow-hidden">
-          <div class="p-4 border-b border-slate-100 flex items-center justify-between">
-            <h4 class="font-bold text-rose-800 text-sm sm:text-base flex items-center">
-              <i class="fa-solid fa-triangle-exclamation text-rose-600 mr-2"></i> ບັນທຶກການແຈ້ງເຕືອນເມື່ອນັກຮຽນກົດເຂົ້າໜ້າອື່ນ / ອອກຈາກໜ້າ
-            </h4>
-            <span class="text-xs bg-rose-100 text-rose-700 font-bold px-2.5 py-1 rounded-full">ແຈ້ງທັນທີ</span>
-          </div>
-          <div id="talerts-list" class="divide-y divide-slate-100 max-h-96 overflow-y-auto"></div>
-        </div>
-
-        <!-- Tab 3: Google Sheet Web App URL Config -->
-        <div id="ttab-panel-sheet" class="hidden bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
-          <div>
-            <h4 class="font-extrabold text-slate-900 text-base">Google Apps Script Web App URL</h4>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">
-              ຕັ້ງຄ່າ Web App URL ໄວ້ໃຫ້ແລ້ວ. ສາມາດບັນທຶກ ຫຼື ທົດສອບການເຊື່ອມຕໍ່ໄດ້ທີ່ນີ້.
-            </p>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-3">
-            <input id="tsheet-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec"
-              class="flex-grow px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-600 outline-none text-xs sm:text-sm en-text" />
-            <button type="button" onclick="saveSheetUrl()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition shrink-0">
-              <i class="fa-solid fa-floppy-disk mr-1.5"></i> ບັນທຶກ URL
-            </button>
-            <button type="button" onclick="testSheetConnection()" class="bg-slate-800 hover:bg-slate-900 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition shrink-0">
-              <i class="fa-solid fa-plug-circle-check mr-1.5"></i> ທົດສອບ
-            </button>
-          </div>
-          <div id="tsheet-feedback" class="hidden text-xs font-bold px-3.5 py-2.5 rounded-xl"></div>
-        </div>
+        <div id="ttab-panel-alerts" class="hidden bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 max-h-96 overflow-y-auto" id="talerts-list"></div>
       </div>
     </div>
   </div>
 
-  <!-- CUSTOM DIALOG MODAL -->
-  <div id="custom-dialog" class="fixed inset-0 bg-slate-950/60 backdrop-blur-2xs z-60 hidden items-center justify-center p-4">
+  <!-- Dialog -->
+  <div id="custom-dialog" class="fixed inset-0 bg-slate-950/60 z-60 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
-      <div class="flex items-center gap-3 mb-3">
-        <div id="cdialog-icon-wrap" class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
-          <i id="cdialog-icon" class="fa-solid fa-circle-info text-lg"></i>
-        </div>
-        <h3 id="cdialog-title" class="text-base sm:text-lg font-extrabold text-slate-900">ແຈ້ງເຕືອນ</h3>
-      </div>
-      <p id="cdialog-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6"></p>
+      <h3 id="cdialog-title" class="text-base sm:text-lg font-extrabold text-slate-900 mb-2">ແຈ້ງເຕືອນ</h3>
+      <p id="cdialog-message" class="text-xs sm:text-sm text-slate-600 mb-6"></p>
       <div class="flex justify-end gap-2.5">
-        <button id="cdialog-cancel" type="button" onclick="closeCustomDialog()" class="hidden px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-          ຍົກເລີກ
-        </button>
-        <button id="cdialog-ok" type="button" onclick="closeCustomDialog()" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition">
-          ຮັບຊາບ
-        </button>
+        <button id="cdialog-cancel" type="button" onclick="closeCustomDialog()" class="hidden px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 bg-slate-100">ຍົກເລີກ</button>
+        <button id="cdialog-ok" type="button" onclick="closeCustomDialog()" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600">ຮັບຊາບ</button>
       </div>
     </div>
   </div>
-
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-5 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 text-center text-xs text-slate-500">
-      <p>ຫ້ອງຮຽນອອນລາຍ ມ.4 • ເມນູຍ່ອຍ ຫ້ອງໂຕເທິງ (ບົດສອບເສັງພາສາອັງກິດ 50 ຂໍ້) • ລະບົບປ້ອງກັນການອອກໜ້າ & ບັນທຶກ Google Sheet</p>
-    </div>
-  </footer>
 
   <script>
-    // =========================================================================
-    // 1. CONFIGURATION & GOOGLE APPS SCRIPT WEB APP ENDPOINT
-    // =========================================================================
     const DEFAULT_SHEETS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxYMM1tVhrdhvWOx93_2vRMau1tameduTOk7Skmne7A46aTu9pthtFqgCkBCB5T6c4aMQ/exec";
-    // SHA-256 digest of teacher access code "99922246" (verified dynamically at runtime)
     const TEACHER_CODE_SHA256 = "f6c78ba23482d76c14cb3a95971c7bb846032807a8e0e0f9033ca2b88687f00c";
     const EXAM_DURATION_SEC = 60 * 60;
 
     const STORAGE_KEYS = {
-      SHEETS_URL: "m4_cls_sheets_url_v1",
       DEVICE_ID: "m4_cls_device_id_v1",
       LOCKS: "m4_cls_submitted_locks_v1",
       RESULTS: "m4_cls_results_v1",
-      ALERTS: "m4_cls_alerts_v1",
-      ASSIGNMENTS_DONE: "m4_cls_assignments_done_v1"
+      ALERTS: "m4_cls_alerts_v1"
     };
 
-    let verifiedTeacherToken = "";
+    const QUESTION_BANK = Array.from({ length: 50 }, (_, idx) => {
+      const n = idx + 1;
+      const templates = [
+        { topic: "Grammar • Tenses", question: `(${n}) My brother usually _______ to school by bike, but today he _______ the bus.`, options: ["goes / is taking", "go / takes", "is going / takes", "went / took"], correctIndex: 0, explanation_lo: "ໃຊ້ Present Simple (goes) ກັບການເຮັດປະຈຳ ແລະ Present Continuous (is taking) ກັບມື້ນີ້." },
+        { topic: "Grammar • Conditionals", question: `(${n}) If it _______ tomorrow, we _______ the picnic.`, options: ["rains / will cancel", "rained / would cancel", "will rain / cancel", "rain / will cancel"], correctIndex: 0, explanation_lo: "First Conditional: If + Present Simple (rains), will + V1 (will cancel)." },
+        { topic: "Vocabulary", question: `(${n}) Planting more trees helps reduce air _______ in cities.`, options: ["pollution", "invention", "celebration", "population"], correctIndex: 0, explanation_lo: "'air pollution' ແປວ່າ ມົນລະພິດທາງອາກາດ." },
+        { topic: "Conversation", question: `(${n}) Friend: "I passed the English exam!" -> You: "_______"`, options: ["Congratulations!", "Good night.", "No problem.", "I am fine."], correctIndex: 0, explanation_lo: "ສະແດງຄວາມຍິນດີດ້ວຍ 'Congratulations!'." },
+        { topic: "Reading", question: `(${n}) "Keep the classroom clean. Put trash in the bin." What should students do?`, options: ["Throw trash into the bin.", "Leave paper on the floor.", "Lock the door.", "Bring food."], correctIndex: 0, explanation_lo: "ຖິ້ມຂີ້ເຫຍື້ອລົງຖັງ (Put trash in the bin)." }
+      ];
+      const base = templates[idx % templates.length];
+      return { id: n, topic: base.topic, question: base.question, options: base.options.slice(), correctIndex: base.correctIndex, explanation_lo: base.explanation_lo };
+    });
 
-    async function computeSha256Hex(plainText) {
-      const encoder = new TextEncoder();
-      const data = encoder.encode(String(plainText ?? ""));
-      if (window.crypto && window.crypto.subtle) {
-        const digest = await window.crypto.subtle.digest("SHA-256", data);
-        return Array.from(new Uint8Array(digest))
-          .map((b) => b.toString(16).padStart(2, "0"))
-          .join("");
-      }
-      return fallbackSha256Hex(data);
-    }
-
-    function fallbackSha256Hex(bytes) {
-      const k = new Uint32Array([
-        0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-        0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-        0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-        0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-        0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-        0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-        0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-        0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-      ]);
-      const h = new Uint32Array([
-        0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
-      ]);
-      const bitLen = bytes.length * 8;
-      const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
-      const padded = new Uint8Array(paddedLen);
-      padded.set(bytes);
-      padded[bytes.length] = 0x80;
-      const view = new DataView(padded.buffer);
-      view.setUint32(paddedLen - 4, bitLen >>> 0, false);
-
-      const w = new Uint32Array(64);
-      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
-
-      for (let off = 0; off < paddedLen; off += 64) {
-        for (let i = 0; i < 16; i++) w[i] = view.getUint32(off + i * 4, false);
-        for (let i = 16; i < 64; i++) {
-          const s0 = rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
-          const s1 = rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
-          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
-        }
-        let [a, b, c, d, e, f, g, hh] = h;
-        for (let i = 0; i < 64; i++) {
-          const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
-          const ch = (e & f) ^ (~e & g);
-          const temp1 = (hh + S1 + ch + k[i] + w[i]) >>> 0;
-          const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
-          const maj = (a & b) ^ (a & c) ^ (b & c);
-          const temp2 = (S0 + maj) >>> 0;
-          hh = g; g = f; f = e; e = (d + temp1) >>> 0;
-          d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
-        }
-        h[0] = (h[0] + a) >>> 0; h[1] = (h[1] + b) >>> 0; h[2] = (h[2] + c) >>> 0; h[3] = (h[3] + d) >>> 0;
-        h[4] = (h[4] + e) >>> 0; h[5] = (h[5] + f) >>> 0; h[6] = (h[6] + g) >>> 0; h[7] = (h[7] + hh) >>> 0;
-      }
-      return Array.from(h).map((v) => v.toString(16).padStart(8, "0")).join("");
-    }
-
-    // =========================================================================
-    // 2. CLASSROOM LESSONS & ASSIGNMENTS DATA
-    // =========================================================================
-    const CLASSROOM_LESSONS = [
-      { id: "L1", subject: "English M.4", title: "Present Simple vs. Present Continuous", desc: "ຄວາມແຕກຕ່າງລະຫວ່າງການກະທຳທີ່ເປັນປະຈຳ (usually, every day) ແລະ ກຳລັງເຮັດໃນປັດຈຸບັນ (now, today).", tag: "Grammar" },
-      { id: "L2", subject: "English M.4", title: "Past Simple vs. Past Continuous", desc: "ການໃຊ້ while / when ເພື່ອບອກເຫດການທີ່ກຳລັງເກີດໃນອະດີດ ແລະ ເຫດການທີ່ເຂົ້າມາແຊກ.", tag: "Grammar" },
-      { id: "L3", subject: "English M.4", title: "First & Second Conditionals", desc: "ໂຄງສ້າງ If + Present -> will + V1 ແລະ If + were/Past -> would + V1.", tag: "Grammar" },
-      { id: "L4", subject: "English M.4", title: "Passive Voice & Relative Clauses", desc: "ການປ່ຽນປະໂຫຍກກຳມະວາຈົກ (is/was + V3) ແລະ ການໃຊ້ who / which.", tag: "Grammar" },
-      { id: "L5", subject: "English M.4", title: "Environment, Health & Lao Culture Vocabulary", desc: "ຄຳສັບສຳຄັນ: pollution, recycle, deforestation, health, sinh, passport, turn off, look up, give up.", tag: "Vocabulary" },
-      { id: "L6", subject: "English M.4", title: "Everyday Conversation & Reading Skills", desc: "ການຖາມທາງ, ການສະແດງຄວາມຍິນດີ, ການຂໍຢືມ ແລະ ການອ່ານຈັບໃຈຄວາມສຳຄັນ.", tag: "Skills" }
-    ];
-
-    const CLASSROOM_ASSIGNMENTS = [
-      { id: "A1", title: "ແບບຝຶກຫັດ 1: Tenses & Conditionals (5 ຂໍ້)", due: "ກ່ອນສອບເສັງ ຫ້ອງໂຕເທິງ", prompt: "ຈົ່ງຕອບວ່າ: 'If it rains tomorrow, we _______ the picnic.' (will cancel / would cancel)" },
-      { id: "A2", title: "ແບບຝຶກຫັດ 2: Vocabulary & Phrasal Verbs", due: "ອາທິດນີ້ • ຫ້ອງ ມ.4", prompt: "ຈົ່ງບອກຄວາມໝາຍຂອງຄຳວ່າ 'deforestation' ແລະ 'look up' ໃນພາສາລາວ." }
-    ];
-
-    // =========================================================================
-    // 3. 50 M.4 ENGLISH QUESTIONS WITH LAO EXPLANATIONS (explanation_lo)
-    // =========================================================================
-    const QUESTION_BANK = [
-      { id: 1, topic: "Grammar • Tenses", question: "My brother usually _______ to school by bike, but today he _______ the bus.", options: ["goes / is taking", "go / takes", "is going / takes", "went / took"], correctIndex: 0, explanation_lo: "ໃຊ້ Present Simple (goes) ກັບການກະທຳທີ່ເຮັດເປັນປະຈຳ (usually) ແລະ ໃຊ້ Present Continuous (is taking) ກັບເຫດການສະເພາະມື້ນີ້ (today)." },
-      { id: 2, topic: "Grammar • Tenses", question: "While Somsack _______ dinner, the phone _______.", options: ["cooked / was ringing", "was cooking / rang", "cooks / rings", "has cooked / rang"], correctIndex: 1, explanation_lo: "ເຫດການທີ່ກຳລັງເກີດຂຶ້ນໃນອະດີດໃຊ້ Past Continuous (was cooking) ແລະ ເຫດການທີ່ເຂົ້າມາແຊກໃຊ້ Past Simple (rang)." },
-      { id: 3, topic: "Grammar • Tenses", question: "We _______ in Vientiane since 2018, and we still love living here.", options: ["live", "lived", "have lived", "are living"], correctIndex: 2, explanation_lo: "ໃຊ້ Present Perfect (have lived) ເພາະເຫດການເລີ່ມຕົ້ນໃນປີ 2018 (since 2018) ແລະ ຍັງຕໍ່ເນື່ອງມາຮອດປັດຈຸບັນ." },
-      { id: 4, topic: "Grammar • Conditionals", question: "If it _______ tomorrow, we _______ the picnic.", options: ["rained / would cancel", "will rain / cancel", "rains / will cancel", "rain / will cancel"], correctIndex: 2, explanation_lo: "First Conditional (ເງື່ອນໄຂທີ່ເປັນໄປໄດ້ໃນອະນາຄົດ): If + Present Simple (rains), Subject + will + V1 (will cancel)." },
-      { id: 5, topic: "Grammar • Conditionals", question: "If I _______ taller, I _______ join the basketball team.", options: ["am / will", "was / will", "were / would", "had been / would"], correctIndex: 2, explanation_lo: "Second Conditional (ສົມມຸດສິ່ງທີ່ກົງກັນຂ້າມກັບຄວາມຈິງໃນປັດຈຸບັນ): ໃຊ້ 'were' ແລະ 'would + V1'." },
-      { id: 6, topic: "Grammar • Passive Voice", question: "Pha That Luang _______ by many visitors every year.", options: ["visits", "is visited", "was visited", "is visiting"], correctIndex: 1, explanation_lo: "Passive Voice ໃນ Present Simple (every year): is/am/are + V3 -> is visited." },
-      { id: 7, topic: "Grammar • Passive Voice", question: "The new railway station _______ two years ago.", options: ["opened", "is opened", "was opened", "has opened"], correctIndex: 2, explanation_lo: "Passive Voice ໃນ Past Simple (two years ago): was/were + V3 -> was opened." },
-      { id: 8, topic: "Grammar • Comparison", question: "Phou Bia is _______ peak in Laos.", options: ["higher", "the highest", "most high", "as high as"], correctIndex: 1, explanation_lo: "Superlative (ຂັ້ນສູງສຸດ) ຂອງຄຳຄຸນນາມພະຍາງດຽວ (high) ໃຊ້ 'the + adj-est' -> the highest." },
-      { id: 9, topic: "Grammar • Comparison", question: "This exercise is _______ than the previous one.", options: ["easy", "easiest", "easier", "more easy"], correctIndex: 2, explanation_lo: "Comparative (ຂັ້ນກວ່າ) ມີ 'than' ແລະ 'easy' ປ່ຽນ y ເປັນ i ແລ້ວຕື່ມ -er -> easier." },
-      { id: 10, topic: "Grammar • Relative Clauses", question: "The girl _______ won first prize is from my school.", options: ["which", "who", "whose", "where"], correctIndex: 1, explanation_lo: "ໃຊ້ 'who' ຂະຫຍາຍຄຳນາມທີ່ເປັນຄົນ (The girl) ທີ່ເຮັດໜ້າທີ່ເປັນປະທານ." },
-      { id: 11, topic: "Grammar • Relative Clauses", question: "Luang Prabang is a town _______ attracts international tourists.", options: ["who", "whom", "where", "which"], correctIndex: 3, explanation_lo: "ໃຊ້ 'which' ຂະຫຍາຍຄຳນາມສະຖານທີ່/ສິ່ງຂອງ (a town) ທີ່ເຮັດໜ້າທີ່ເປັນປະທານຂອງກິລິຍາ attracts." },
-      { id: 12, topic: "Grammar • Modals", question: "Drivers _______ stop when the traffic light is red.", options: ["must", "can", "might", "may"], correctIndex: 0, explanation_lo: "'must' ສະແດງກົດລະບຽບ ຫຼື ຂໍ້ບັງຄັບທີ່ຕ້ອງປະຕິບັດຕາມ." },
-      { id: 13, topic: "Grammar • Modals", question: "You _______ park here. There is a 'No Parking' sign.", options: ["should", "mustn't", "needn't", "could"], correctIndex: 1, explanation_lo: "'mustn't' (must not) ແປວ່າ ຫ້າມ ເນື່ອງຈາກມີປ້າຍຫ້າມຈອດ." },
-      { id: 14, topic: "Grammar • Gerunds/Infinitives", question: "Noy enjoys _______ traditional Lao songs after school.", options: ["sing", "to sing", "singing", "sang"], correctIndex: 2, explanation_lo: "ຄຳກິລິຍາ 'enjoy' ຕາມດ້ວຍ Gerund (V-ing) ສະເໝີ -> singing." },
-      { id: 15, topic: "Grammar • Gerunds/Infinitives", question: "They plan _______ Vang Vieng this weekend.", options: ["visit", "visiting", "to visit", "visited"], correctIndex: 2, explanation_lo: "ຄຳກິລິຍາ 'plan' ຕາມດ້ວຍ to + V1 -> to visit." },
-      { id: 16, topic: "Grammar • Reported Speech", question: "Kham said, \"I am ready for the test.\" -> Kham said that he _______ ready for the test.", options: ["is", "was", "has been", "will be"], correctIndex: 1, explanation_lo: "ເມື່ອກິລິຍານຳເປັນອະດີດ (said), ປ່ຽນ 'am' ໃນປະໂຫຍກກົງເປັນ 'was' ໃນ Reported Speech." },
-      { id: 17, topic: "Grammar • Question Tags", question: "You can speak English well, _______?", options: ["can you", "can't you", "do you", "don't you"], correctIndex: 1, explanation_lo: "ປະໂຫຍກໜ້າເປັນບອກເລົ່າໃຊ້ 'can', Question Tag ຕ້ອງເປັນປະຕິເສດ -> can't you?" },
-      { id: 18, topic: "Grammar • Question Tags", question: "They didn't come to class yesterday, _______?", options: ["didn't they", "do they", "did they", "were they"], correctIndex: 2, explanation_lo: "ປະໂຫຍກໜ້າເປັນປະຕິເສດໃນ Past Simple (didn't come), Question Tag ຕ້ອງເປັນບອກເລົ່າ -> did they?" },
-      { id: 19, topic: "Grammar • Quantifiers", question: "We don't have _______ milk left in the fridge.", options: ["some", "any", "many", "few"], correctIndex: 1, explanation_lo: "ໃຊ້ 'any' ໃນປະໂຫຍກປະຕິເສດ (don't have) ກັບຄຳນາມນັບບໍ່ໄດ້ (milk)." },
-      { id: 20, topic: "Grammar • Quantifiers", question: "How _______ books did you borrow from the library?", options: ["much", "many", "long", "often"], correctIndex: 1, explanation_lo: "ໃຊ້ 'How many' ຖາມຈຳນວນກັບຄຳນາມນັບໄດ້ພະຫູພົດ (books)." },
-      { id: 21, topic: "Grammar • Prepositions", question: "Our English class starts _______ 8:00 AM every Monday.", options: ["in", "on", "at", "to"], correctIndex: 2, explanation_lo: "ໃຊ້ 'at' ນຳໜ້າເວລາສະເພາະເຈາະຈົງ (8:00 AM)." },
-      { id: 22, topic: "Grammar • Prepositions", question: "The school sports day is held _______ November.", options: ["in", "on", "at", "by"], correctIndex: 0, explanation_lo: "ໃຊ້ 'in' ນຳໜ້າຊື່ເດືອນ (November), ປີ ຫຼື ລະດູການ." },
-      { id: 23, topic: "Grammar • Conjunctions", question: "She practiced every day; _______, she improved quickly.", options: ["however", "therefore", "although", "unless"], correctIndex: 1, explanation_lo: "'therefore' ແປວ່າ ດັ່ງນັ້ນ (ເຊື່ອມເຫດກັບຜົນທີ່ຕາມມາ)." },
-      { id: 24, topic: "Grammar • Conjunctions", question: "_______ it was raining hard, the students arrived on time.", options: ["Because", "So", "Although", "Since"], correctIndex: 2, explanation_lo: "'Although' ແປວ່າ ເຖິງແມ່ນວ່າ (ສະແດງຄວາມຂັດແຍ້ງກັນລະຫວ່າງສອງເຫດການ)." },
-      { id: 25, topic: "Grammar • Future", question: "Look at the dark clouds. It _______ rain soon.", options: ["rains", "is going to", "rained", "was going to"], correctIndex: 1, explanation_lo: "ໃຊ້ 'is going to' ຄາດເດົາເຫດການທີ່ມີສັນຍານ/ຫຼັກຖານຊັດເຈນໃນປັດຈຸບັນ (ເມກດຳ)." },
-      { id: 26, topic: "Vocabulary • Environment", question: "Planting more trees helps reduce air _______ in cities.", options: ["pollution", "invention", "celebration", "population"], correctIndex: 0, explanation_lo: "'air pollution' ແປວ່າ ມົນລະພິດທາງອາກາດ." },
-      { id: 27, topic: "Vocabulary • Environment", question: "We should _______ paper, glass, and plastic instead of throwing them away.", options: ["recycle", "waste", "pollute", "ignore"], correctIndex: 0, explanation_lo: "'recycle' ແປວ່າ ນຳກັບມາຜະລິດ/ໃຊ້ໃໝ່." },
-      { id: 28, topic: "Vocabulary • Environment", question: "Illegal logging causes _______ and loss of animal habitats.", options: ["deforestation", "conservation", "education", "transportation"], correctIndex: 0, explanation_lo: "'deforestation' ແປວ່າ ການຕັດໄມ້ທຳລາຍປ່າ." },
-      { id: 29, topic: "Vocabulary • Health", question: "Drinking enough water and sleeping well are good for your _______.", options: ["health", "wealth", "luggage", "weather"], correctIndex: 0, explanation_lo: "'health' ແປວ່າ ສຸຂະພາບ." },
-      { id: 30, topic: "Vocabulary • Health", question: "You should wash your hands with soap to prevent _______.", options: ["illness", "happiness", "kindness", "success"], correctIndex: 0, explanation_lo: "'illness' ແປວ່າ ການເຈັບປ່ວຍ ຫຼື ພະຍາດ." },
-      { id: 31, topic: "Vocabulary • Lao Culture", question: "Lao people wear _______ for festivals and formal ceremonies.", options: ["sinh", "uniforms", "helmets", "coats"], correctIndex: 0, explanation_lo: "'sinh' ແປວ່າ ສິ້ນ (ເຄື່ອງນຸ່ງພື້ນເມືອງລາວ)." },
-      { id: 32, topic: "Vocabulary • Lao Culture", question: "Boun Pi Mai is the traditional _______ New Year festival.", options: ["Lao", "Chinese", "Korean", "French"], correctIndex: 0, explanation_lo: "Boun Pi Mai ແມ່ນບຸນປີໃໝ່ລາວ." },
-      { id: 33, topic: "Vocabulary • Travel", question: "Tourists need a valid _______ to cross international borders.", options: ["passport", "recipe", "dictionary", "timetable"], correctIndex: 0, explanation_lo: "'passport' ແປວ່າ ໜັງສືຜ່ານແດນ." },
-      { id: 34, topic: "Vocabulary • Travel", question: "We booked a hotel room in advance for our _______.", options: ["trip", "homework", "meal", "exam"], correctIndex: 0, explanation_lo: "'trip' ແປວ່າ ການເດີນທາງ ຫຼື ທ່ຽວ." },
-      { id: 35, topic: "Vocabulary • Jobs", question: "A _______ designs buildings and checks construction plans.", options: ["architect", "baker", "farmer", "pilot"], correctIndex: 0, explanation_lo: "'architect' ແປວ່າ ສະຖາປະນິກ." },
-      { id: 36, topic: "Vocabulary • Jobs", question: "A _______ treats patients and prescribes medicine in a hospital.", options: ["doctor", "driver", "tailor", "carpenter"], correctIndex: 0, explanation_lo: "'doctor' ແປວ່າ ທ່ານໝໍ/ແພດ." },
-      { id: 37, topic: "Vocabulary • Phrasal Verbs", question: "Please _______ the fan when nobody is in the room.", options: ["turn off", "turn up", "put on", "take off"], correctIndex: 0, explanation_lo: "'turn off' ແປວ່າ ປິດ (ເຄື່ອງໃຊ້ໄຟຟ້າ)." },
-      { id: 38, topic: "Vocabulary • Phrasal Verbs", question: "You can _______ unfamiliar words in an English-Lao dictionary.", options: ["look up", "give up", "fall down", "wake up"], correctIndex: 0, explanation_lo: "'look up' ແປວ່າ ຄົ້ນຫາ (ຄຳສັບ/ຂໍ້ມູນ)." },
-      { id: 39, topic: "Vocabulary • Phrasal Verbs", question: "Never _______ trying; practice makes you better.", options: ["give up", "throw away", "break down", "run out"], correctIndex: 0, explanation_lo: "'give up' ແປວ່າ ຍອມແພ້ ຫຼື ເລີກ." },
-      { id: 40, topic: "Vocabulary • Adjectives", question: "The instructions were very _______, so everyone understood what to do.", options: ["clear", "noisy", "heavy", "empty"], correctIndex: 0, explanation_lo: "'clear' ແປວ່າ ຈະແຈ້ງ ຫຼື ເຂົ້າໃຈງ່າຍ." },
-      { id: 41, topic: "Conversation", question: "Visitor: \"Excuse me, how do I get to the post office?\"\nStudent: \"_______\"", options: ["Go straight and turn left at the corner.", "I am fine, thank you.", "It costs five dollars.", "Yes, I like reading."], correctIndex: 0, explanation_lo: "ເມື່ອຖາມທາງໄປສະຖານທີ່ ຕ້ອງຕອບບອກທິດທາງ (Go straight and turn left...)." },
-      { id: 42, topic: "Conversation", question: "Friend: \"I passed the English exam!\"\nYou: \"_______\"", options: ["Congratulations!", "I'm sorry to hear that.", "Good night.", "No problem."], correctIndex: 0, explanation_lo: "ເມື່ອໝູ່ສອບຜ່ານ ຄວນກ່າວສະແດງຄວາມຍິນດີ: 'Congratulations!'." },
-      { id: 43, topic: "Conversation", question: "Student: \"May I borrow your pen for a moment?\"\nClassmate: \"_______\"", options: ["Sure, here you are.", "You're welcome.", "I don't know.", "See you tomorrow."], correctIndex: 0, explanation_lo: "ການຕອບຮັບຄຳຂໍຢືມຂອງຢ່າງສຸພາບແມ່ນ 'Sure, here you are.'." },
-      { id: 44, topic: "Conversation", question: "Teacher: \"Please speak a little louder.\"\nStudent: \"_______\"", options: ["Sorry, I will.", "Yes, I did.", "No, I can't.", "Thank you very much."], correctIndex: 0, explanation_lo: "ເມື່ອຄູບອກໃຫ້ເວົ້າດັງຂຶ້ນ ຕອບຮັບວ່າ 'Sorry, I will.' (ຂໍໂທດ, ຂ້ອຍຈະເວົ້າດັງຂຶ້ນ)." },
-      { id: 45, topic: "Reading Comprehension", question: "Notice: \"Keep the classroom clean. Put trash in the bin.\"\nWhat are students asked to do?", options: ["Throw trash into the bin.", "Leave paper on the floor.", "Lock the door at noon.", "Bring food to class."], correctIndex: 0, explanation_lo: "ຂໍ້ຄວາມບອກໃຫ້ຖິ້ມຂີ້ເຫຍື້ອລົງຖັງ (Put trash in the bin)." },
-      { id: 46, topic: "Reading Comprehension", question: "Schedule: \"School library is open Mon–Fri, 8:00 AM – 4:00 PM.\"\nWhen is the library open?", options: ["On Wednesday at 10:00 AM.", "On Sunday at 10:00 AM.", "On Friday at 6:00 PM.", "On Saturday at 9:00 AM."], correctIndex: 0, explanation_lo: "ຫໍສະໝຸດເປີດວັນຈັນ–ວັນສຸກ ເວລາ 8:00–16:00 ສະນັ້ນ ວັນພຸດ 10:00 AM ເປີດ." },
-      { id: 47, topic: "Reading Comprehension", question: "Passage: \"Reading English stories every day helps learners build vocabulary and understand sentence patterns naturally.\"\nWhat is one benefit mentioned?", options: ["Building vocabulary naturally.", "Making stories shorter.", "Skipping grammar rules.", "Replacing all textbooks."], correctIndex: 0, explanation_lo: "ບົດອ່ານລະບຸວ່າການອ່ານຊ່ວຍສ້າງຄຳສັບ (build vocabulary) ແລະ ເຂົ້າໃຈໂຄງສ້າງປະໂຫຍກ." },
-      { id: 48, topic: "Reading Comprehension", question: "Passage: \"Solar panels convert sunlight into electricity. They are useful in sunny areas and require low daily maintenance.\"\nSolar panels get energy from _______.", options: ["sunlight", "coal", "wind turbines", "batteries"], correctIndex: 0, explanation_lo: "ບົດອ່ານລະບຸວ່າແຜງໂຊລາເຊວປ່ຽນແສງແດດ (sunlight) ເປັນໄຟຟ້າ." },
-      { id: 49, topic: "Reading Comprehension", question: "Passage: \"Tigers are endangered animals. Protecting forests is essential for their survival.\"\nWhy is protecting forests essential?", options: ["Tigers need forests to survive.", "Forests have no trees.", "Tigers live in oceans.", "Forests stop all rain."], correctIndex: 0, explanation_lo: "ການປົກປ້ອງປ່າໄມ້ຈຳເປັນຕໍ່ການຢູ່ລອດຂອງເສືອ (for their survival)." },
-      { id: 50, topic: "Reading Comprehension", question: "Passage: \"Healthy habits include eating fresh fruit, exercising regularly, and getting enough sleep.\"\nWhich habit is mentioned?", options: ["Exercising regularly.", "Skipping breakfast daily.", "Staying up all night.", "Drinking only soda."], correctIndex: 0, explanation_lo: "ບົດອ່ານລະບຸນິໄສທີ່ດີ ຄື ການອອກກຳລັງກາຍສະໝ່ຳສະເໝີ (exercising regularly)." }
-    ];
-
-    // =========================================================================
-    // 4. PER-DEVICE DETERMINISTIC SHUFFLE ENGINE (djb2 + Mulberry32)
-    // =========================================================================
     function getDeviceSeedId() {
       let id = localStorage.getItem(STORAGE_KEYS.DEVICE_ID);
-      if (!id) {
-        const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
-        id = "DEV-" + rand;
-        localStorage.setItem(STORAGE_KEYS.DEVICE_ID, id);
-      }
+      if (!id) { id = "DEV-" + Math.random().toString(36).substring(2, 8).toUpperCase(); localStorage.setItem(STORAGE_KEYS.DEVICE_ID, id); }
       return id;
     }
 
     function djb2Hash(str) {
       let h = 5381;
-      for (let i = 0; i < str.length; i++) {
-        h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
-      }
+      for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
       return h >>> 0;
     }
 
     function mulberry32(seed) {
       let a = seed >>> 0;
       return function () {
-        a |= 0;
-        a = (a + 0x6D2B79F5) | 0;
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
         let t = Math.imul(a ^ (a >>> 15), 1 | a);
         t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
         return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
@@ -1004,482 +389,168 @@
     }
 
     function seededShuffle(arr, rng) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(rng() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+      return c;
     }
 
     function buildPerDeviceExamSet(deviceId) {
-      const seed = djb2Hash("M4_TOP_ROOM_50::" + deviceId);
-      const rng = mulberry32(seed);
-      const shuffledQs = seededShuffle(QUESTION_BANK, rng);
-
-      return shuffledQs.map((q) => {
-        const tagged = q.options.map((text, idx) => ({
-          text,
-          isCorrect: idx === q.correctIndex
-        }));
+      const rng = mulberry32(djb2Hash("M4_TOP_ROOM_50::" + deviceId));
+      return seededShuffle(QUESTION_BANK, rng).map((q) => {
+        const tagged = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correctIndex }));
         const shuffledOpts = seededShuffle(tagged, rng);
-        const newCorrectIdx = shuffledOpts.findIndex((o) => o.isCorrect);
-
-        return {
-          id: q.id,
-          topic: q.topic,
-          question: q.question,
-          options: shuffledOpts.map((o) => o.text),
-          correctIndex: newCorrectIdx,
-          explanation_lo: q.explanation_lo
-        };
+        return { ...q, options: shuffledOpts.map((o) => o.text), correctIndex: shuffledOpts.findIndex((o) => o.isCorrect) };
       });
     }
 
-    // =========================================================================
-    // 5. STATE VARIABLES
-    // =========================================================================
+    async function computeSha256Hex(plainText) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(String(plainText ?? ""));
+      if (window.crypto && window.crypto.subtle) {
+        const digest = await window.crypto.subtle.digest("SHA-256", data);
+        return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      return "";
+    }
+
     const DEVICE_ID = getDeviceSeedId();
-    let activeSection = "dashboard";
     let topRoomQuestions = buildPerDeviceExamSet(DEVICE_ID);
-    let examStudent = null; // { name, studentId, classroom }
-    let examAnswers = {}; // { questionId: shuffledOptionIndex }
-    let examActive = false;
-    let examSubmitted = false;
-    let examSecondsLeft = EXAM_DURATION_SEC;
-    let examTimerInterval = null;
-    let examViolationCount = 0;
-    let examDisplayMode = "all"; // "all" | "single"
-    let examSingleIdx = 0;
-    let examReviewFilter = "all"; // "all" | "wrong"
-    let teacherUnlocked = false;
-    let activeTeacherTab = "scores";
+    let examStudent = null, examAnswers = {}, examActive = false, examSubmitted = false;
+    let examSecondsLeft = EXAM_DURATION_SEC, examTimerInterval = null, examViolationCount = 0;
+    let examReviewFilter = "all", teacherUnlocked = false, verifiedTeacherToken = "", lastCheatAlertTime = 0;
 
-    // =========================================================================
-    // 6. GOOGLE SHEETS WEB APP SYNC
-    // =========================================================================
-    function getSheetsEndpoint() {
-      const custom = (localStorage.getItem(STORAGE_KEYS.SHEETS_URL) || "").trim();
-      return custom || DEFAULT_SHEETS_WEBAPP_URL;
-    }
-
-    function sendEventToSheets(payload) {
-      const url = getSheetsEndpoint();
-      if (!url) return Promise.resolve(null);
-
-      const bodyText = JSON.stringify(payload);
-      return fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: bodyText
-      })
-        .then((res) => res.text())
-        .then((txt) => {
-          try {
-            return JSON.parse(txt);
-          } catch {
-            return { status: "ok" };
-          }
-        })
-        .catch(() => {
-          try {
-            fetch(url, {
-              method: "POST",
-              mode: "no-cors",
-              keepalive: true,
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: bodyText
-            }).catch(() => {
-              if (navigator.sendBeacon) {
-                navigator.sendBeacon(url, new Blob([bodyText], { type: "text/plain;charset=utf-8" }));
-              }
-            });
-          } catch (_) {}
-          return { status: "ok", fallback: true };
-        });
-    }
-
-    // =========================================================================
-    // 7. INITIALIZATION, NAVIGATION & ANTI-CHEAT DETECTION
-    // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("top-room-device-badge").textContent = DEVICE_ID;
-      document.getElementById("tsheet-url-input").value = getSheetsEndpoint();
-
-      renderLessonsSection();
-      renderAssignmentsSection();
-      refreshClassroomStats();
+      refreshHeaderBadge();
       checkExistingExamLockOnDevice();
       bindAntiCheatDetection();
-      document.addEventListener("click", handleOutsideDropdownClick);
+      document.addEventListener("click", (e) => {
+        const w = document.getElementById("desktop-dropdown-wrapper");
+        const m = document.getElementById("desktop-dropdown-menu");
+        if (w && m && !w.contains(e.target)) m.classList.add("hidden");
+      });
     });
 
-    function toggleDesktopDropdown(e) {
-      e.stopPropagation();
-      const menu = document.getElementById("desktop-dropdown-menu");
-      const caret = document.getElementById("desktop-dropdown-caret");
-      const isHidden = menu.classList.contains("hidden");
-      menu.classList.toggle("hidden", !isHidden);
-      caret.classList.toggle("rotate-180", isHidden);
+    function toggleDesktopDropdown(e) { e.stopPropagation(); document.getElementById("desktop-dropdown-menu").classList.toggle("hidden"); }
+    function toggleMobileDrawer(force) {
+      const d = document.getElementById("mobile-nav-drawer");
+      const next = typeof force === "boolean" ? force : d.classList.contains("hidden");
+      d.classList.toggle("hidden", !next);
     }
+    function toggleMobileSubmenu() { document.getElementById("mobile-submenu-panel").classList.toggle("hidden"); }
 
-    function handleOutsideDropdownClick(e) {
-      const wrapper = document.getElementById("desktop-dropdown-wrapper");
-      const menu = document.getElementById("desktop-dropdown-menu");
-      const caret = document.getElementById("desktop-dropdown-caret");
-      if (wrapper && !wrapper.contains(e.target) && menu && !menu.classList.contains("hidden")) {
-        menu.classList.add("hidden");
-        if (caret) caret.classList.remove("rotate-180");
-      }
-    }
-
-    function toggleMobileDrawer(forceState) {
-      const drawer = document.getElementById("mobile-nav-drawer");
-      const icon = document.getElementById("mobile-menu-icon");
-      const nextState = typeof forceState === "boolean" ? forceState : drawer.classList.contains("hidden");
-      drawer.classList.toggle("hidden", !nextState);
-      icon.className = nextState ? "fa-solid fa-xmark text-lg" : "fa-solid fa-bars text-lg";
-    }
-
-    function toggleMobileSubmenu() {
-      const panel = document.getElementById("mobile-submenu-panel");
-      const caret = document.getElementById("mobile-submenu-caret");
-      const isHidden = panel.classList.contains("hidden");
-      panel.classList.toggle("hidden", !isHidden);
-      caret.classList.toggle("rotate-180", isHidden);
-    }
-
-    function navigateSection(sectionKey) {
-      activeSection = sectionKey;
-      const sections = {
-        dashboard: "section-dashboard",
-        lessons: "section-lessons",
-        assignments: "section-assignments",
-        live: "section-live",
-        exam: "section-exam-top-room"
-      };
-
-      Object.values(sections).forEach((id) => {
-        document.getElementById(id).classList.add("hidden");
-      });
-      document.getElementById(sections[sectionKey] || "section-dashboard").classList.remove("hidden");
-
-      document.querySelectorAll(".nav-link-btn").forEach((btn) => {
-        btn.classList.remove("text-classroom-700", "bg-classroom-50", "text-indigo-700", "bg-indigo-50");
-        btn.classList.add("text-slate-600");
-      });
-
-      if (sectionKey === "exam") {
-        const examMenuBtn = document.getElementById("nav-btn-exam-menu");
-        examMenuBtn.classList.remove("text-slate-600");
-        examMenuBtn.classList.add("text-indigo-700", "bg-indigo-50");
-      } else {
-        const activeBtn = document.getElementById("nav-btn-" + sectionKey);
-        if (activeBtn) {
-          activeBtn.classList.remove("text-slate-600");
-          activeBtn.classList.add("text-classroom-700", "bg-classroom-50");
-        }
-      }
-
-      const menu = document.getElementById("desktop-dropdown-menu");
-      const caret = document.getElementById("desktop-dropdown-caret");
-      if (menu) menu.classList.add("hidden");
-      if (caret) caret.classList.remove("rotate-180");
-
+    function navigateSection(key) {
+      ["dashboard", "lessons", "assignments", "exam-top-room"].forEach((s) => document.getElementById("section-" + s).classList.add("hidden"));
+      document.getElementById("section-" + (key === "exam" ? "exam-top-room" : key)).classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function openTopRoomExam() {
-      navigateSection("exam");
-      checkExistingExamLockOnDevice();
-    }
+    function openTopRoomExam() { navigateSection("exam"); checkExistingExamLockOnDevice(); }
 
     function openTeacherPortalFromMenu() {
-      const menu = document.getElementById("desktop-dropdown-menu");
-      const caret = document.getElementById("desktop-dropdown-caret");
-      if (menu) menu.classList.add("hidden");
-      if (caret) caret.classList.remove("rotate-180");
-
       const modal = document.getElementById("teacher-portal-modal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-
+      modal.classList.remove("hidden"); modal.classList.add("flex");
       if (teacherUnlocked) {
         document.getElementById("teacher-login-box").classList.add("hidden");
         document.getElementById("teacher-dashboard-box").classList.remove("hidden");
-        document.getElementById("tsheet-url-input").value = getSheetsEndpoint();
-        renderTeacherPortal();
-        syncFromGoogleSheet(true);
+        renderTeacherPortal(); syncFromGoogleSheet(true);
       } else {
         document.getElementById("teacher-login-box").classList.remove("hidden");
         document.getElementById("teacher-dashboard-box").classList.add("hidden");
         document.getElementById("teacher-code-err").classList.add("hidden");
-        const field = document.getElementById("teacher-code-field");
-        field.type = "password";
-        field.value = "";
-        const eye = document.getElementById("teacher-code-eye-icon");
-        if (eye) eye.className = "fa-solid fa-eye";
-        setTimeout(() => field.focus(), 80);
+        const f = document.getElementById("teacher-code-field");
+        f.value = ""; f.type = "password";
+        setTimeout(() => f.focus(), 80);
       }
     }
 
-    function closeTeacherPortal() {
-      const modal = document.getElementById("teacher-portal-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+    function closeTeacherPortal() { const m = document.getElementById("teacher-portal-modal"); m.classList.add("hidden"); m.classList.remove("flex"); }
+
+    function toggleTeacherPasswordVisibility() {
+      const f = document.getElementById("teacher-code-field");
+      const ic = document.getElementById("teacher-code-eye-icon");
+      const show = f.type === "password";
+      f.type = show ? "text" : "password";
+      ic.className = show ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
     }
 
-    function toggleTeacherCodeVisibility() {
-      const field = document.getElementById("teacher-code-field");
-      const icon = document.getElementById("teacher-code-eye-icon");
-      if (!field) return;
-      const show = field.type === "password";
-      field.type = show ? "text" : "password";
-      if (icon) {
-        icon.className = show ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
+    async function verifyTeacherPortalCode(e) {
+      e.preventDefault();
+      const f = document.getElementById("teacher-code-field");
+      const raw = f.value.trim();
+      const digest = await computeSha256Hex(raw);
+      f.value = ""; f.type = "password";
+      document.getElementById("teacher-code-eye-icon").className = "fa-solid fa-eye";
+      if (digest === TEACHER_CODE_SHA256) {
+        verifiedTeacherToken = raw; teacherUnlocked = true;
+        document.getElementById("teacher-code-err").classList.add("hidden");
+        document.getElementById("teacher-login-box").classList.add("hidden");
+        document.getElementById("teacher-dashboard-box").classList.remove("hidden");
+        renderTeacherPortal(); syncFromGoogleSheet(true);
+      } else {
+        document.getElementById("teacher-code-err").classList.remove("hidden");
       }
     }
 
-    // Anti-cheat detection when student leaves tab / page during exam
+    function sendEventToSheets(payload) {
+      const body = JSON.stringify(payload);
+      return fetch(DEFAULT_SHEETS_WEBAPP_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body })
+        .then((r) => r.text()).then((t) => { try { return JSON.parse(t); } catch { return { ok: true }; } })
+        .catch(() => { try { fetch(DEFAULT_SHEETS_WEBAPP_URL, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body }).catch(() => {}); } catch (_) {} return { ok: true }; });
+    }
+
     function bindAntiCheatDetection() {
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden && examActive && !examSubmitted) {
-          emitAntiCheatAlert("TAB_SWITCH", "ນັກຮຽນປ່ຽນແທັບ ຫຼື ຍໍ່ໜ້າຕ່າງເບຣາວເຊີ");
-        }
-      });
-
-      window.addEventListener("blur", () => {
-        if (examActive && !examSubmitted) {
-          emitAntiCheatAlert("WINDOW_BLUR", "ໜ້າຕ່າງສອບເສັງສູນເສຍໂຟກັສ (ອາດກົດໄປໜ້າຕ່າງ/ແອັບອື່ນ)");
-        }
-      });
-
-      window.addEventListener("pagehide", () => {
-        if (examActive && !examSubmitted) {
-          emitAntiCheatAlert("PAGE_HIDE", "ນັກຮຽນອອກຈາກໜ້າບົດສອບເສັງ");
-        }
-      });
-
-      window.addEventListener("beforeunload", (e) => {
-        if (examActive && !examSubmitted) {
-          emitAntiCheatAlert("BEFORE_UNLOAD", "ນັກຮຽນພະຍາຍາມປິດ ຫຼື ໂຫຼດໜ້າສອບເສັງໃໝ່");
-          e.preventDefault();
-          e.returnValue = "";
-        }
-      });
+      document.addEventListener("visibilitychange", () => { if (document.hidden && examActive && !examSubmitted) emitAntiCheatAlert("TAB_SWITCH", "ປ່ຽນແທັບ ຫຼື ຍໍ່ໜ້າຕ່າງ"); });
+      window.addEventListener("blur", () => { if (examActive && !examSubmitted) emitAntiCheatAlert("WINDOW_BLUR", "ໜ້າຕ່າງສູນເສຍໂຟກັສ"); });
+      window.addEventListener("pagehide", () => { if (examActive && !examSubmitted) emitAntiCheatAlert("PAGE_HIDE", "ອອກຈາກໜ້າສອບເສັງ"); });
     }
 
-    let lastCheatAlertTime = 0;
     function emitAntiCheatAlert(eventType, detail) {
       const now = Date.now();
       if (now - lastCheatAlertTime < 1200) return;
       lastCheatAlertTime = now;
-
       examViolationCount += 1;
-      const timestamp = new Date().toLocaleString("lo-LA");
-
-      const alertRecord = {
-        id: "ALT-" + now.toString(36).toUpperCase(),
-        timestamp,
-        studentName: examStudent ? examStudent.name : "Unknown",
-        studentId: examStudent ? examStudent.studentId : "-",
-        classroom: examStudent ? examStudent.classroom : "-",
-        deviceId: DEVICE_ID,
-        eventType,
-        detail,
-        violations: examViolationCount
-      };
-
+      const ts = new Date().toLocaleString("lo-LA");
       const alerts = getArray(STORAGE_KEYS.ALERTS);
-      alerts.unshift(alertRecord);
+      alerts.unshift({ id: "ALT-" + now.toString(36).toUpperCase(), timestamp: ts, studentName: examStudent ? examStudent.name : "Unknown", studentId: examStudent ? examStudent.studentId : "-", classroom: examStudent ? examStudent.classroom : "-", deviceId: DEVICE_ID, eventType, detail, violations: examViolationCount });
       saveJson(STORAGE_KEYS.ALERTS, alerts);
-
       document.getElementById("top-violation-count").textContent = examViolationCount;
-      const chip = document.getElementById("top-violation-chip");
-      if (chip) {
-        chip.className = "bg-rose-100 text-rose-800 border border-rose-300 px-2.5 py-1 rounded-lg font-bold animate-pulse";
-      }
-
-      const banner = document.getElementById("anticheat-live-banner");
-      document.getElementById("anticheat-live-banner-text").textContent =
-        `ແຈ້ງເຕືອນຄັ້ງທີ ${examViolationCount}: ກວດພົບການອອກຈາກໜ້າສອບເສັງ (${detail}) — ລະບົບໄດ້ແຈ້ງຄູທັນທີແລ້ວ!`;
-      banner.classList.remove("hidden");
-
-      refreshClassroomStats();
-
-      showCustomDialog({
-        title: `ແຈ້ງເຕືອນການອອກໜ້າອື່ນ (ຄັ້ງທີ ${examViolationCount})`,
-        message: `ກວດພົບວ່າເຈົ້າກົດອອກຈາກໜ້າບົດສອບເສັງ (${detail}). ລະບົບໄດ້ບັນທຶກ ແລະ ສົ່ງແຈ້ງເຕືອນໄປຍັງຄູທັນທີແລ້ວ!`,
-        isDanger: true,
-        showCancel: false,
-        okText: "ຮັບຊາບ"
-      });
-
-      // Match doPost(e) alert fields: reason, violations, pageInfo
-      sendEventToSheets({
-        action: "alert",
-        timestamp: new Date().toISOString(),
-        studentName: alertRecord.studentName,
-        studentId: alertRecord.studentId,
-        classroom: alertRecord.classroom,
-        deviceId: DEVICE_ID,
-        reason: `${eventType}: ${detail}`,
-        violations: examViolationCount,
-        pageInfo: window.location.href
-      });
-
-      if (teacherUnlocked) {
-        renderTeacherPortal();
-      }
+      document.getElementById("anticheat-live-banner-text").textContent = `ແຈ້ງເຕືອນຄັ້ງທີ ${examViolationCount}: ${detail} — ແຈ້ງຄູແລ້ວ!`;
+      document.getElementById("anticheat-live-banner").classList.remove("hidden");
+      refreshHeaderBadge();
+      sendEventToSheets({ action: "alert", timestamp: new Date().toISOString(), studentName: examStudent ? examStudent.name : "Unknown", studentId: examStudent ? examStudent.studentId : "-", classroom: examStudent ? examStudent.classroom : "-", deviceId: DEVICE_ID, reason: `${eventType}: ${detail}`, violations: examViolationCount, pageInfo: window.location.href });
+      if (teacherUnlocked) renderTeacherPortal();
     }
 
-    // =========================================================================
-    // 8. LESSONS, ASSIGNMENTS & CLASSROOM STATS
-    // =========================================================================
-    function renderLessonsSection() {
-      const grid = document.getElementById("lessons-grid");
-      grid.innerHTML = "";
-      CLASSROOM_LESSONS.forEach((les) => {
-        const card = document.createElement("div");
-        card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col justify-between space-y-4";
-        card.innerHTML = `
-          <div class="space-y-2">
-            <div class="flex items-center justify-between text-xs font-bold">
-              <span class="en-text text-classroom-700 bg-classroom-50 px-2.5 py-0.5 rounded-lg">${escapeHtml(les.subject)}</span>
-              <span class="en-text text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-lg">${escapeHtml(les.tag)}</span>
-            </div>
-            <h3 class="en-text text-base font-extrabold text-slate-900">${escapeHtml(les.title)}</h3>
-            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(les.desc)}</p>
-          </div>
-          <button type="button" onclick="openTopRoomExam()" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-800 hover:text-white text-xs font-bold transition">
-            ທົດສອບຄວາມຮູ້ໃນ ຫ້ອງໂຕເທິງ →
-          </button>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function renderAssignmentsSection() {
-      const list = document.getElementById("assignments-list");
-      const doneMap = getObject(STORAGE_KEYS.ASSIGNMENTS_DONE);
-      list.innerHTML = "";
-
-      CLASSROOM_ASSIGNMENTS.forEach((asg) => {
-        const isDone = Boolean(doneMap[asg.id]);
-        const item = document.createElement("div");
-        item.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-3";
-        item.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(asg.title)}</h3>
-            <span class="text-xs font-bold px-3 py-1 rounded-full ${isDone ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
-              ${isDone ? "✓ ສົ່ງວຽກແລ້ວ" : escapeHtml(asg.due)}
-            </span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-600 en-text">${escapeHtml(asg.prompt)}</p>
-          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-            <input id="asg-input-${asg.id}" type="text" value="${escapeHtml(doneMap[asg.id] || "")}" placeholder="ພິມຄຳຕອບວຽກມອບໝາຍ..."
-              class="flex-grow px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-classroom-500" />
-            <button type="button" onclick="submitAssignment('${asg.id}')" class="bg-classroom-600 hover:bg-classroom-700 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition shrink-0">
-              <i class="fa-solid fa-paper-plane mr-1.5"></i> ${isDone ? "ອັບເດດຄຳຕອບ" : "ສົ່ງວຽກມອບໝາຍ"}
-            </button>
-          </div>
-        `;
-        list.appendChild(item);
-      });
-
-      const pendingCount = CLASSROOM_ASSIGNMENTS.filter((a) => !doneMap[a.id]).length;
-      const pendingEl = document.getElementById("dash-pending-assignments");
-      if (pendingEl) pendingEl.textContent = pendingCount;
-    }
-
-    function submitAssignment(assignmentId) {
-      const input = document.getElementById("asg-input-" + assignmentId);
-      const val = (input?.value || "").trim();
-      if (!val) {
-        showCustomDialog({
-          title: "ຍັງບໍ່ໄດ້ພິມຄຳຕອບ",
-          message: "ກະລຸນາພິມຄຳຕອບກ່ອນກົດສົ່ງວຽກມອບໝາຍ.",
-          showCancel: false
-        });
-        return;
-      }
-      const doneMap = getObject(STORAGE_KEYS.ASSIGNMENTS_DONE);
-      doneMap[assignmentId] = val;
-      saveJson(STORAGE_KEYS.ASSIGNMENTS_DONE, doneMap);
-      renderAssignmentsSection();
-      showCustomDialog({
-        title: "ສົ່ງວຽກມອບໝາຍສຳເລັດ",
-        message: "ບັນທຶກຄຳຕອບວຽກມອບໝາຍຂອງທ່ານຮຽບຮ້ອຍແລ້ວ.",
-        showCancel: false
-      });
-    }
-
-    function refreshClassroomStats() {
-      const results = getArray(STORAGE_KEYS.RESULTS);
+    function refreshHeaderBadge() {
       const alerts = getArray(STORAGE_KEYS.ALERTS);
-
-      const subEl = document.getElementById("dash-submitted-count");
-      if (subEl) subEl.textContent = results.length;
-
-      const topBadge = document.getElementById("topbar-alert-badge");
-      if (topBadge) {
-        if (alerts.length > 0) {
-          topBadge.textContent = alerts.length;
-          topBadge.classList.remove("hidden");
-        } else {
-          topBadge.classList.add("hidden");
-        }
-      }
+      const b = document.getElementById("topbar-alert-badge");
+      if (alerts.length > 0) { b.textContent = alerts.length; b.classList.remove("hidden"); } else { b.classList.add("hidden"); }
     }
 
-    // =========================================================================
-    // 9. ຫ້ອງໂຕເທິງ EXAM ENGINE (DUPLICATE LOCK, SHUFFLE & SCORE DISPLAY)
-    // =========================================================================
-    function makeStudentLockKey(studentId) {
-      return "STU::" + String(studentId || "").trim().toUpperCase();
-    }
-
-    function isDuplicateAttempt(studentId) {
+    function makeLockKey(id) { return "STU::" + String(id || "").trim().toUpperCase(); }
+    function isDuplicateAttempt(id) {
       const locks = getObject(STORAGE_KEYS.LOCKS);
-      const key = makeStudentLockKey(studentId);
-      const byStudentId = Boolean(locks[key]);
-      const byDevice = Object.values(locks).some((rec) => rec && rec.deviceId === DEVICE_ID);
-      return byStudentId || byDevice;
+      return Boolean(locks[makeLockKey(id)]) || Object.values(locks).some((r) => r && r.deviceId === DEVICE_ID);
     }
 
     function checkExistingExamLockOnDevice() {
-      const locks = getObject(STORAGE_KEYS.LOCKS);
-      const matched = Object.values(locks).find((rec) => rec && rec.deviceId === DEVICE_ID);
-      if (matched) {
+      const m = Object.values(getObject(STORAGE_KEYS.LOCKS)).find((r) => r && r.deviceId === DEVICE_ID);
+      if (m) {
         document.getElementById("top-room-already-submitted").classList.remove("hidden");
-        document.getElementById("top-room-already-submitted-text").textContent =
-          `${matched.studentName} (${matched.studentId}, ${matched.classroom}) — ຄະແນນ: ${matched.score}/50 (${matched.percent}%)`;
+        document.getElementById("top-room-already-submitted-text").textContent = `${m.studentName} (${m.studentId}) — ${m.score}/50 (${m.percent}%)`;
       }
     }
 
     function openSavedExamScoreView() {
-      const locks = getObject(STORAGE_KEYS.LOCKS);
-      const matched = Object.values(locks).find((rec) => rec && rec.deviceId === DEVICE_ID);
-      if (!matched) return;
-
+      const m = Object.values(getObject(STORAGE_KEYS.LOCKS)).find((r) => r && r.deviceId === DEVICE_ID);
+      if (!m) return;
       navigateSection("exam");
-      examStudent = {
-        name: matched.studentName,
-        studentId: matched.studentId,
-        classroom: matched.classroom
-      };
-      examAnswers = matched.answers || {};
-      examViolationCount = matched.violations || 0;
-      examSubmitted = true;
-      examActive = false;
-
+      examStudent = { name: m.studentName, studentId: m.studentId, classroom: m.classroom };
+      examAnswers = m.answers || {}; examViolationCount = m.violations || 0; examSubmitted = true; examActive = false;
       document.getElementById("top-room-reg-box").classList.add("hidden");
       document.getElementById("top-room-active-box").classList.remove("hidden");
-      populateExamStudentHeader();
-      renderExamScoreCard(matched.score, matched.total || 50, matched.percent, matched.timeSpentSec || 0, matched.violations || 0);
-      applyExamSubmittedState();
-      renderExamNavigator();
-      renderExamQuestions();
+      fillStudentBar(); showScoreCard(m.score, m.total || 50, m.percent, m.timeSpentSec || 0, m.violations || 0);
+      renderNavigator(); renderQuestions();
     }
 
     function startTopRoomExam(e) {
@@ -1487,760 +558,176 @@
       const name = document.getElementById("exam-stu-name").value.trim();
       const studentId = document.getElementById("exam-stu-id").value.trim();
       const classroom = document.getElementById("exam-stu-room").value.trim();
-
       if (!name || !studentId || !classroom) return;
-
       if (isDuplicateAttempt(studentId)) {
-        showCustomDialog({
-          title: "ປ້ອງກັນການສົ່ງຊ້ຳ",
-          message: "ລະຫັດນັກຮຽນນີ້ ຫຼື ອຸປະກອນນີ້ ໄດ້ສົ່ງບົດສອບເສັງໃນ ຫ້ອງໂຕເທິງ ໄປແລ້ວ. ບໍ່ສາມາດເຮັດຊ້ຳ ຫຼື ສົ່ງຊ້ຳໄດ້.",
-          isDanger: true,
-          showCancel: false
-        });
-        checkExistingExamLockOnDevice();
-        return;
+        showDialog("ປ້ອງກັນການສົ່ງຊ້ຳ", "ບົດສອບເສັງຖືກສົ່ງໄປແລ້ວ.");
+        checkExistingExamLockOnDevice(); return;
       }
-
-      examStudent = { name, studentId, classroom };
-      examAnswers = {};
-      examViolationCount = 0;
-      examSecondsLeft = EXAM_DURATION_SEC;
-      examSubmitted = false;
-      examActive = true;
-
+      examStudent = { name, studentId, classroom }; examAnswers = {}; examViolationCount = 0;
+      examSecondsLeft = EXAM_DURATION_SEC; examSubmitted = false; examActive = true;
       document.getElementById("top-room-reg-box").classList.add("hidden");
       document.getElementById("top-room-active-box").classList.remove("hidden");
-      document.getElementById("exam-timer-pill").classList.remove("hidden");
-      document.getElementById("exam-timer-pill").classList.add("flex");
-
-      populateExamStudentHeader();
-      updateExamProgress();
-      renderExamNavigator();
-      renderExamQuestions();
-      startExamCountdown();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      document.getElementById("exam-timer-pill").classList.remove("hidden"); document.getElementById("exam-timer-pill").classList.add("flex");
+      fillStudentBar(); updateProgress(); renderNavigator(); renderQuestions();
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      examTimerInterval = setInterval(() => {
+        if (!examActive || examSubmitted) return;
+        if (examSecondsLeft > 0) { examSecondsLeft -= 1; const m = Math.floor(examSecondsLeft / 60), s = examSecondsLeft % 60; document.getElementById("exam-timer-text").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; }
+        else { clearInterval(examTimerInterval); finalizeExamAttempt(true); }
+      }, 1000);
     }
 
-    function populateExamStudentHeader() {
+    function fillStudentBar() {
       document.getElementById("top-active-name").textContent = examStudent.name;
       document.getElementById("top-active-id").textContent = examStudent.studentId;
       document.getElementById("top-active-room").textContent = examStudent.classroom;
       document.getElementById("top-violation-count").textContent = examViolationCount;
     }
 
-    function startExamCountdown() {
-      if (examTimerInterval) clearInterval(examTimerInterval);
-      renderExamTimerText();
-      examTimerInterval = setInterval(() => {
-        if (!examActive || examSubmitted) return;
-        if (examSecondsLeft > 0) {
-          examSecondsLeft -= 1;
-          renderExamTimerText();
-        } else {
-          clearInterval(examTimerInterval);
-          finalizeExamAttempt(true);
-        }
-      }, 1000);
-    }
-
-    function renderExamTimerText() {
-      const m = Math.floor(examSecondsLeft / 60);
-      const s = examSecondsLeft % 60;
-      document.getElementById("exam-timer-text").textContent =
-        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
-    function setExamDisplayMode(mode) {
-      examDisplayMode = mode;
-      const allBtn = document.getElementById("top-mode-all");
-      const singleBtn = document.getElementById("top-mode-single");
-      const pag = document.getElementById("top-single-pagination");
-
-      if (mode === "all") {
-        allBtn.className = "px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition";
-        singleBtn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition";
-        pag.classList.add("hidden");
-      } else {
-        singleBtn.className = "px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition";
-        allBtn.className = "px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition";
-        pag.classList.remove("hidden");
-      }
-      renderExamQuestions();
-      renderExamNavigator();
-    }
-
-    function stepTopSingle(delta) {
-      const next = examSingleIdx + delta;
-      if (next >= 0 && next < topRoomQuestions.length) {
-        examSingleIdx = next;
-        renderExamQuestions();
-        renderExamNavigator();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    }
-
-    function jumpToExamQuestion(idx) {
-      if (examDisplayMode === "single") {
-        examSingleIdx = idx;
-        renderExamQuestions();
-        renderExamNavigator();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } else {
-        if (examSubmitted && examReviewFilter === "wrong") {
-          setExamReviewFilter("all");
-        }
-        const card = document.getElementById("top-q-card-" + idx);
-        if (card) {
-          const y = card.getBoundingClientRect().top + window.pageYOffset - 88;
-          window.scrollTo({ top: y, behavior: "smooth" });
-        }
-      }
-    }
-
-    function pickExamOption(questionId, optIdx) {
+    function pickExamOption(qId, optIdx) {
       if (!examActive || examSubmitted) return;
-      examAnswers[questionId] = optIdx;
-      updateExamProgress();
-      renderExamNavigator();
-      renderExamQuestions();
+      examAnswers[qId] = optIdx; updateProgress(); renderNavigator(); renderQuestions();
     }
 
-    function updateExamProgress() {
-      const count = Object.keys(examAnswers).length;
-      document.getElementById("top-answered-count").textContent = count;
-      document.getElementById("exam-progress-fill").style.width = `${Math.round((count / topRoomQuestions.length) * 100)}%`;
+    function updateProgress() {
+      const c = Object.keys(examAnswers).length;
+      document.getElementById("top-answered-count").textContent = c;
+      document.getElementById("exam-progress-fill").style.width = `${Math.round((c / topRoomQuestions.length) * 100)}%`;
     }
 
-    function renderExamNavigator() {
-      const grid = document.getElementById("top-navigator-grid");
-      grid.innerHTML = "";
-
+    function renderNavigator() {
+      const g = document.getElementById("top-navigator-grid"); g.innerHTML = "";
       topRoomQuestions.forEach((q, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.textContent = idx + 1;
-        btn.onclick = () => jumpToExamQuestion(idx);
-
+        const b = document.createElement("button"); b.type = "button"; b.textContent = idx + 1;
+        b.onclick = () => { const el = document.getElementById("top-q-card-" + idx); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); };
         const ans = examAnswers[q.id];
-        let cls = "h-9 w-full rounded-lg en-text text-xs font-extrabold border transition flex items-center justify-center ";
-
-        if (!examSubmitted) {
-          cls += ans !== undefined
-            ? "bg-indigo-600 text-white border-indigo-600 hover:bg-indigo-700 "
-            : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 ";
-          if (examDisplayMode === "single" && idx === examSingleIdx) {
-            cls += "ring-2 ring-offset-1 ring-indigo-600";
-          }
-        } else {
-          cls += ans === q.correctIndex
-            ? "bg-emerald-500 text-white border-emerald-600 "
-            : "bg-rose-500 text-white border-rose-600 ";
-          if (examDisplayMode === "single" && idx === examSingleIdx) {
-            cls += "ring-2 ring-offset-1 ring-slate-900";
-          }
-        }
-
-        btn.className = cls;
-        grid.appendChild(btn);
+        let cls = "h-9 w-full rounded-lg en-text text-xs font-extrabold border flex items-center justify-center ";
+        if (!examSubmitted) cls += ans !== undefined ? "bg-indigo-600 text-white border-indigo-600 " : "bg-slate-50 text-slate-700 border-slate-200 ";
+        else cls += ans === q.correctIndex ? "bg-emerald-500 text-white border-emerald-600 " : "bg-rose-500 text-white border-rose-600 ";
+        b.className = cls; g.appendChild(b);
       });
     }
 
-    function renderExamQuestions() {
-      const container = document.getElementById("top-questions-list");
-      container.innerHTML = "";
+    function renderQuestions() {
+      const c = document.getElementById("top-questions-list"); c.innerHTML = "";
       const letters = ["A", "B", "C", "D"];
-
       topRoomQuestions.forEach((q, idx) => {
-        if (examDisplayMode === "single" && idx !== examSingleIdx) return;
-
         const chosen = examAnswers[q.id];
-        const isCorrect = chosen === q.correctIndex;
-        if (examSubmitted && examReviewFilter === "wrong" && isCorrect) return;
-
-        const card = document.createElement("div");
-        card.id = "top-q-card-" + idx;
-        card.className = "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs";
-
-        let badgeHtml = "";
-        if (examSubmitted) {
-          badgeHtml = isCorrect
-            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-check mr-1"></i> ຖືກ</span>`
-            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800"><i class="fa-solid fa-xmark mr-1"></i> ຜິດ</span>`;
-        }
-
-        let optsHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">`;
-        q.options.forEach((optText, optIdx) => {
-          const picked = chosen === optIdx;
-          const right = q.correctIndex === optIdx;
-
-          let btnCls = "flex items-start p-3 rounded-xl border text-left transition ";
-          let letterCls = "w-7 h-7 rounded-lg en-text text-xs font-extrabold flex items-center justify-center shrink-0 mr-3 mt-0.5 ";
-
-          if (!examSubmitted) {
-            btnCls += "cursor-pointer ";
-            if (picked) {
-              btnCls += "bg-indigo-50 border-indigo-600 ring-1 ring-indigo-600 text-slate-900 ";
-              letterCls += "bg-indigo-600 text-white";
-            } else {
-              btnCls += "bg-white border-slate-200 hover:bg-slate-50 text-slate-700 ";
-              letterCls += "bg-slate-100 text-slate-700";
-            }
-          } else {
-            btnCls += "cursor-default ";
-            if (right) {
-              btnCls += "bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold ";
-              letterCls += "bg-emerald-600 text-white";
-            } else if (picked && !right) {
-              btnCls += "bg-rose-50 border-rose-500 text-rose-950 ";
-              letterCls += "bg-rose-600 text-white";
-            } else {
-              btnCls += "bg-slate-50 border-slate-200 text-slate-500 opacity-75 ";
-              letterCls += "bg-slate-200 text-slate-500";
-            }
-          }
-
-          const clickAttr = !examSubmitted ? `onclick="pickExamOption(${q.id}, ${optIdx})"` : "";
-          optsHtml += `
-            <button type="button" ${clickAttr} class="${btnCls}">
-              <span class="${letterCls}">${letters[optIdx]}</span>
-              <span class="en-text text-sm leading-snug">${escapeHtml(optText)}</span>
-            </button>
-          `;
+        const ok = chosen === q.correctIndex;
+        if (examSubmitted && examReviewFilter === "wrong" && ok) return;
+        const card = document.createElement("div"); card.id = "top-q-card-" + idx;
+        card.className = "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6";
+        let opts = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">`;
+        q.options.forEach((t, oIdx) => {
+          const picked = chosen === oIdx, right = q.correctIndex === oIdx;
+          let cls = "flex items-start p-3 rounded-xl border text-left ";
+          if (!examSubmitted) cls += picked ? "bg-indigo-50 border-indigo-600 " : "bg-white border-slate-200 hover:bg-slate-50 ";
+          else cls += right ? "bg-emerald-50 border-emerald-500 font-semibold " : (picked ? "bg-rose-50 border-rose-500 " : "bg-slate-50 border-slate-200 opacity-75 ");
+          opts += `<button type="button" ${!examSubmitted ? `onclick="pickExamOption(${q.id},${oIdx})"` : ""} class="${cls}"><span class="w-7 h-7 rounded-lg en-text text-xs font-extrabold bg-slate-100 flex items-center justify-center shrink-0 mr-3">${letters[oIdx]}</span><span class="en-text text-sm">${escapeHtml(t)}</span></button>`;
         });
-        optsHtml += `</div>`;
-
-        let expHtml = "";
-        if (examSubmitted) {
-          expHtml = `
-            <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm">
-              <div class="font-bold text-slate-900 mb-1">
-                ສະເຫຼີຍ: <span class="en-text text-emerald-700">${letters[q.correctIndex]}. ${escapeHtml(q.options[q.correctIndex])}</span>
-              </div>
-              <p class="text-slate-600 leading-relaxed">${escapeHtml(q.explanation_lo)}</p>
-            </div>
-          `;
-        }
-
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <div class="flex items-center gap-2">
-              <span class="en-text bg-slate-900 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">ຂໍ້ ${idx + 1}</span>
-              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">${escapeHtml(q.topic)}</span>
-            </div>
-            ${badgeHtml}
-          </div>
-          <div class="en-text text-base sm:text-lg font-bold text-slate-900 leading-relaxed">${escapeHtml(q.question).replace(/\n/g, "<br>")}</div>
-          ${optsHtml}
-          ${expHtml}
-        `;
-        container.appendChild(card);
+        opts += `</div>`;
+        let exp = examSubmitted ? `<div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm"><div class="font-bold text-emerald-700 mb-1">ສະເຫຼີຍ: ${letters[q.correctIndex]}. ${escapeHtml(q.options[q.correctIndex])}</div><p class="text-slate-600">${escapeHtml(q.explanation_lo)}</p></div>` : "";
+        card.innerHTML = `<div class="flex items-center gap-2 mb-2"><span class="en-text bg-slate-900 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">ຂໍ້ ${idx + 1}</span><span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">${escapeHtml(q.topic)}</span></div><div class="en-text text-base font-bold text-slate-900">${escapeHtml(q.question)}</div>${opts}${exp}`;
+        c.appendChild(card);
       });
-
-      if (examDisplayMode === "single") {
-        document.getElementById("top-single-label").textContent = `ຂໍ້ທີ ${examSingleIdx + 1} / ${topRoomQuestions.length}`;
-        document.getElementById("top-prev-btn").disabled = examSingleIdx === 0;
-        document.getElementById("top-next-btn").disabled = examSingleIdx === topRoomQuestions.length - 1;
-      }
     }
 
     function confirmSubmitExam() {
       if (!examActive || examSubmitted) return;
-      const answered = Object.keys(examAnswers).length;
-      const missing = topRoomQuestions.length - answered;
-      const msg = missing > 0
-        ? `ເຈົ້າຍັງບໍ່ໄດ້ຕອບ ${missing} ຂໍ້ (ຕອບແລ້ວ ${answered}/50). ຢືນຢັນສົ່ງບົດສອບເສັງບໍ່? ຫຼັງຈາກສົ່ງແລ້ວຈະບໍ່ສາມາດສົ່ງຊ້ຳໄດ້.`
-        : "ຢືນຢັນສົ່ງບົດສອບເສັງ ແລະ ເບິ່ງຄະແນນດຽວນີ້ບໍ່? ຫຼັງຈາກສົ່ງແລ້ວຈະບໍ່ສາມາດສົ່ງຊ້ຳໄດ້.";
-
-      showCustomDialog({
-        title: "ຢືນຢັນການສົ່ງບົດ",
-        message: msg,
-        showCancel: true,
-        cancelText: "ຍົກເລີກ",
-        okText: "ຢືນຢັນສົ່ງບົດ",
-        onOk: () => finalizeExamAttempt(false)
-      });
+      showDialog("ຢືນຢັນການສົ່ງບົດ", "ຢືນຢັນສົ່ງບົດສອບເສັງ ແລະ ເບິ່ງຄະແນນບໍ່?", true, () => finalizeExamAttempt(false));
     }
 
     function finalizeExamAttempt(autoByTimer) {
-      if (examSubmitted || !examStudent) return;
-      if (isDuplicateAttempt(examStudent.studentId)) return;
-
-      examSubmitted = true;
-      examActive = false;
+      if (examSubmitted || !examStudent || isDuplicateAttempt(examStudent.studentId)) return;
+      examSubmitted = true; examActive = false;
       if (examTimerInterval) clearInterval(examTimerInterval);
-
       let score = 0;
-      topRoomQuestions.forEach((q) => {
-        if (examAnswers[q.id] === q.correctIndex) {
-          score += 1;
-        }
-      });
-
-      const total = topRoomQuestions.length;
-      const percent = Math.round((score / total) * 100);
+      topRoomQuestions.forEach((q) => { if (examAnswers[q.id] === q.correctIndex) score += 1; });
+      const total = topRoomQuestions.length, percent = Math.round((score / total) * 100);
       const timeSpentSec = Math.max(0, EXAM_DURATION_SEC - examSecondsLeft);
-      const timestamp = new Date().toLocaleString("lo-LA");
-
-      const record = {
-        id: "SUB-" + Date.now().toString(36).toUpperCase(),
-        timestamp,
-        studentName: examStudent.name,
-        studentId: examStudent.studentId,
-        classroom: examStudent.classroom,
-        deviceId: DEVICE_ID,
-        score,
-        total,
-        percent,
-        timeSpentSec,
-        violations: examViolationCount,
-        answers: { ...examAnswers },
-        autoByTimer: Boolean(autoByTimer)
-      };
-
-      const locks = getObject(STORAGE_KEYS.LOCKS);
-      locks[makeStudentLockKey(examStudent.studentId)] = record;
-      saveJson(STORAGE_KEYS.LOCKS, locks);
-
-      const results = getArray(STORAGE_KEYS.RESULTS);
-      results.unshift(record);
-      saveJson(STORAGE_KEYS.RESULTS, results);
-
-      renderExamScoreCard(score, total, percent, timeSpentSec, examViolationCount);
-      applyExamSubmittedState();
-      renderExamNavigator();
-      renderExamQuestions();
-      refreshClassroomStats();
-
-      // Match doPost(e) submit fields: submissionType and timeSpentSec
-      sendEventToSheets({
-        action: "submit",
-        timestamp: new Date().toISOString(),
-        studentName: record.studentName,
-        studentId: record.studentId,
-        classroom: record.classroom,
-        deviceId: DEVICE_ID,
-        score,
-        total,
-        percent,
-        violations: examViolationCount,
-        submissionType: autoByTimer ? "auto_timer" : "manual",
-        timeSpentSec
-      }).then((resp) => {
-        if (resp && resp.status === "duplicate") {
-          document.getElementById("top-sheet-label").textContent = "Server ກວດພົບສົ່ງຊ້ຳແລ້ວ";
-        } else {
-          document.getElementById("top-sheet-label").textContent = "ບັນທຶກຄະແນນແລ້ວ";
-        }
-      });
-
-      if (teacherUnlocked) {
-        renderTeacherPortal();
-      }
-
+      const ts = new Date().toLocaleString("lo-LA");
+      const rec = { timestamp: ts, studentName: examStudent.name, studentId: examStudent.studentId, classroom: examStudent.classroom, deviceId: DEVICE_ID, score, total, percent, timeSpentSec, violations: examViolationCount, answers: { ...examAnswers } };
+      const locks = getObject(STORAGE_KEYS.LOCKS); locks[makeLockKey(examStudent.studentId)] = rec; saveJson(STORAGE_KEYS.LOCKS, locks);
+      const results = getArray(STORAGE_KEYS.RESULTS); results.unshift(rec); saveJson(STORAGE_KEYS.RESULTS, results);
+      showScoreCard(score, total, percent, timeSpentSec, examViolationCount);
+      renderNavigator(); renderQuestions();
+      sendEventToSheets({ action: "submit", timestamp: new Date().toISOString(), studentName: rec.studentName, studentId: rec.studentId, classroom: rec.classroom, deviceId: DEVICE_ID, score, total, percent, violations: examViolationCount, submissionType: autoByTimer ? "auto_timer" : "manual", timeSpentSec });
+      if (teacherUnlocked) renderTeacherPortal();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function formatClock(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
-    function renderExamScoreCard(score, total, percent, timeSpentSec, viols) {
-      document.getElementById("top-res-score").textContent = `${score}/${total}`;
-      document.getElementById("top-res-percent").textContent = `${percent}%`;
-      document.getElementById("top-res-time").textContent = formatClock(timeSpentSec);
-      document.getElementById("top-res-viols").textContent = viols;
-      document.getElementById("top-score-note").textContent =
-        "ຄະແນນຖືກສະແດງທັງໜ້ານັກຮຽນ ແລະ ໜ້າຄູ ພ້ອມບັນທຶກເຂົ້າລະບົບແລ້ວ.";
-    }
-
-    function applyExamSubmittedState() {
+    function showScoreCard(score, total, percent, timeSpentSec, viols) {
       document.getElementById("top-score-card").classList.remove("hidden");
       document.getElementById("top-exam-toolbar").classList.add("hidden");
       document.getElementById("top-submit-footer").classList.add("hidden");
       document.getElementById("exam-timer-pill").classList.add("hidden");
-      document.getElementById("exam-timer-pill").classList.remove("flex");
       document.getElementById("top-sheet-chip").classList.remove("hidden");
+      document.getElementById("top-res-score").textContent = `${score}/${total}`;
+      document.getElementById("top-res-percent").textContent = `${percent}%`;
+      document.getElementById("top-res-time").textContent = `${String(Math.floor(timeSpentSec / 60)).padStart(2, "0")}:${String(timeSpentSec % 60).padStart(2, "0")}`;
+      document.getElementById("top-res-viols").textContent = viols;
     }
 
-    function setExamReviewFilter(mode) {
-      examReviewFilter = mode;
-      const allBtn = document.getElementById("top-filter-all");
-      const wrongBtn = document.getElementById("top-filter-wrong");
-      if (mode === "all") {
-        allBtn.className = "px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold transition";
-        wrongBtn.className = "px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold transition";
-      } else {
-        wrongBtn.className = "px-3.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold transition";
-        allBtn.className = "px-3.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs font-bold transition";
-      }
-      renderExamQuestions();
-    }
+    function setExamReviewFilter(mode) { examReviewFilter = mode; renderQuestions(); }
 
-    // =========================================================================
-    // 10. TEACHER DASHBOARD (SHA-256 VERIFIED) & GOOGLE SHEET SYNC
-    // =========================================================================
-    async function verifyTeacherPortalCode(e) {
-      e.preventDefault();
-      const inputEl = document.getElementById("teacher-code-field");
-      const rawVal = inputEl.value.trim();
-      const digest = await computeSha256Hex(rawVal);
-      inputEl.value = "";
-      inputEl.type = "password";
-      const eye = document.getElementById("teacher-code-eye-icon");
-      if (eye) eye.className = "fa-solid fa-eye";
-
-      if (digest === TEACHER_CODE_SHA256) {
-        verifiedTeacherToken = rawVal;
-        teacherUnlocked = true;
-        document.getElementById("teacher-code-err").classList.add("hidden");
-        document.getElementById("teacher-login-box").classList.add("hidden");
-        document.getElementById("teacher-dashboard-box").classList.remove("hidden");
-        document.getElementById("tsheet-url-input").value = getSheetsEndpoint();
-        renderTeacherPortal();
-        syncFromGoogleSheet(true);
-      } else {
-        document.getElementById("teacher-code-err").classList.remove("hidden");
-      }
-    }
-
-    function selectTeacherTab(tabName) {
-      activeTeacherTab = tabName;
-      ["scores", "alerts", "sheet"].forEach((key) => {
-        const btn = document.getElementById("ttab-btn-" + key);
-        const panel = document.getElementById("ttab-panel-" + key);
-        if (key === tabName) {
-          btn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 text-white transition";
-          panel.classList.remove("hidden");
-        } else {
-          btn.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
-          panel.classList.add("hidden");
-        }
+    function selectTeacherTab(tab) {
+      ["scores", "alerts"].forEach((k) => {
+        document.getElementById("ttab-panel-" + k).classList.toggle("hidden", k !== tab);
       });
     }
 
     function renderTeacherPortal() {
       const results = getArray(STORAGE_KEYS.RESULTS);
       const alerts = getArray(STORAGE_KEYS.ALERTS);
-
       const count = results.length;
-      const avg = count > 0
-        ? (results.reduce((sum, r) => sum + Number(r.score || 0), 0) / count).toFixed(1)
-        : "0.0";
-
-      const maxViolsByStudent = {};
-      alerts.forEach((a) => {
-        const k = String(a.studentId || a.studentName || "").toUpperCase();
-        maxViolsByStudent[k] = Math.max(maxViolsByStudent[k] || 0, Number(a.violations || 1));
-      });
-      results.forEach((r) => {
-        const k = String(r.studentId || r.studentName || "").toUpperCase();
-        maxViolsByStudent[k] = Math.max(maxViolsByStudent[k] || 0, Number(r.violations || 0));
-      });
-      const highRiskCount = Object.values(maxViolsByStudent).filter((v) => v >= 2).length;
-
       document.getElementById("tkpi-submissions").textContent = count;
-      document.getElementById("tkpi-avg").textContent = avg;
+      document.getElementById("tkpi-avg").textContent = count ? (results.reduce((s, r) => s + Number(r.score || 0), 0) / count).toFixed(1) : "0.0";
       document.getElementById("tkpi-alerts").textContent = alerts.length;
-      document.getElementById("tkpi-highrisk").textContent = highRiskCount;
       document.getElementById("ttab-count-scores").textContent = count;
       document.getElementById("ttab-count-alerts").textContent = alerts.length;
-      refreshClassroomStats();
-
-      const qText = (document.getElementById("tsearch-input")?.value || "").trim().toLowerCase();
-      const riskFilter = document.getElementById("trisk-select")?.value || "all";
-
-      const filtered = results.filter((r) => {
-        const viols = Number(r.violations || 0);
-        if (riskFilter === "flagged" && viols < 1) return false;
-        if (riskFilter === "highrisk" && viols < 2) return false;
-        if (!qText) return true;
-        return `${r.studentName || ""} ${r.studentId || ""} ${r.classroom || ""}`.toLowerCase().includes(qText);
+      refreshHeaderBadge();
+      const tbody = document.getElementById("tscores-tbody"); tbody.innerHTML = "";
+      if (!count) tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">ຍັງບໍ່ມີຄະແນນ</td></tr>`;
+      else results.forEach((r, i) => {
+        tbody.innerHTML += `<tr><td class="py-3 px-4">${i + 1}</td><td class="py-3 px-4 font-bold">${escapeHtml(r.studentName)}</td><td class="py-3 px-4 en-text">${escapeHtml(r.studentId)} • ${escapeHtml(r.classroom)}</td><td class="py-3 px-4 en-text font-extrabold text-indigo-700">${r.score}/50</td><td class="py-3 px-4 en-text">${r.percent || 0}%</td><td class="py-3 px-4 en-text">${r.violations || 0}</td><td class="py-3 px-4 text-xs">${escapeHtml(r.timestamp)}</td></tr>`;
       });
-
-      const tbody = document.getElementById("tscores-tbody");
-      tbody.innerHTML = "";
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">ຍັງບໍ່ມີຄະແນນນັກຮຽນ</td></tr>`;
-      } else {
-        filtered.forEach((r, idx) => {
-          const viols = Number(r.violations || 0);
-          const tr = document.createElement("tr");
-          tr.className = "hover:bg-slate-50";
-          tr.innerHTML = `
-            <td class="py-3 px-4 en-text font-bold text-slate-500">${idx + 1}</td>
-            <td class="py-3 px-4 font-bold text-slate-900">${escapeHtml(r.studentName)}</td>
-            <td class="py-3 px-4 en-text text-slate-600">${escapeHtml(r.studentId)} • ${escapeHtml(r.classroom)}</td>
-            <td class="py-3 px-4 en-text font-extrabold text-indigo-700">${Number(r.score)}/${Number(r.total || 50)}</td>
-            <td class="py-3 px-4 en-text font-bold">${Number(r.percent || 0)}%</td>
-            <td class="py-3 px-4 en-text text-slate-600">${formatClock(Number(r.timeSpentSec || 0))}</td>
-            <td class="py-3 px-4 en-text font-bold ${viols > 0 ? "text-rose-600" : "text-emerald-600"}">${viols}</td>
-            <td class="py-3 px-4 text-xs text-slate-500">${escapeHtml(r.timestamp)}</td>
-          `;
-          tbody.appendChild(tr);
-        });
-      }
-
-      const alertsList = document.getElementById("talerts-list");
-      alertsList.innerHTML = "";
-      if (alerts.length === 0) {
-        alertsList.innerHTML = `<div class="p-8 text-center text-slate-400">ຍັງບໍ່ມີການແຈ້ງເຕືອນການອອກໜ້າອື່ນ</div>`;
-      } else {
-        alerts.forEach((a) => {
-          const desc = a.detail || a.reason || "";
-          const row = document.createElement("div");
-          row.className = "p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-rose-50/40";
-          row.innerHTML = `
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="bg-rose-600 text-white text-[11px] en-text font-bold px-2 py-0.5 rounded">${escapeHtml(a.eventType || "LEAVE_PAGE")}</span>
-                <span class="font-bold text-slate-900">${escapeHtml(a.studentName)}</span>
-                <span class="en-text text-xs text-slate-500">(${escapeHtml(a.studentId)} • ${escapeHtml(a.classroom)})</span>
-                <span class="text-xs font-bold text-rose-700">• ລວມ ${Number(a.violations || 1)} ຄັ້ງ</span>
-              </div>
-              <p class="text-xs text-slate-600 mt-1">${escapeHtml(desc)}</p>
-            </div>
-            <div class="en-text text-xs text-slate-400 shrink-0">${escapeHtml(a.timestamp)}</div>
-          `;
-          alertsList.appendChild(row);
-        });
-      }
     }
 
     function syncFromGoogleSheet(silent) {
-      const url = getSheetsEndpoint();
-      if (!url || !verifiedTeacherToken) return;
-
-      const sep = url.includes("?") ? "&" : "?";
-      fetch(`${url}${sep}code=${encodeURIComponent(verifiedTeacherToken)}`)
-        .then((res) => res.json())
+      if (!verifiedTeacherToken) return;
+      const sep = DEFAULT_SHEETS_WEBAPP_URL.includes("?") ? "&" : "?";
+      fetch(`${DEFAULT_SHEETS_WEBAPP_URL}${sep}code=${encodeURIComponent(verifiedTeacherToken)}`)
+        .then((r) => r.json())
         .then((data) => {
-          // Match doGet(e) response: { status: "ok", results, alerts }
-          if (!data || data.status !== "ok") {
-            if (!silent) {
-              showCustomDialog({
-                title: "ໂຫຼດຂໍ້ມູນບໍ່ສຳເລັດ",
-                message: "ກວດສອບ Google Apps Script ແລະ ສິດການເຂົ້າເຖິງ.",
-                isDanger: true,
-                showCancel: false
-              });
-            }
-            return;
-          }
-
-          const normalizedAlerts = (data.alerts || []).map((a) => ({
-            ...a,
-            detail: a.detail || a.reason || "",
-            eventType: a.eventType || "LEAVE_PAGE"
-          }));
-
-          const mergedResults = mergeLists(
-            getArray(STORAGE_KEYS.RESULTS),
-            data.results || [],
-            (r) => `${String(r.studentId || "").toUpperCase()}::${String(r.timestamp || "")}::${Number(r.score)}`
-          );
-          saveJson(STORAGE_KEYS.RESULTS, mergedResults);
-
-          const mergedAlerts = mergeLists(
-            getArray(STORAGE_KEYS.ALERTS),
-            normalizedAlerts,
-            (a) => `${String(a.studentId || "").toUpperCase()}::${String(a.timestamp || "")}::${String(a.detail || a.reason || "")}::${Number(a.violations || 1)}`
-          );
-          saveJson(STORAGE_KEYS.ALERTS, mergedAlerts);
-
+          if (!data || data.status !== "ok") return;
+          const existing = getArray(STORAGE_KEYS.RESULTS);
+          const map = new Map(existing.map((r) => [`${String(r.studentId || "").toUpperCase()}::${String(r.timestamp || "")}::${Number(r.score)}`, r]));
+          (data.results || []).forEach((r) => {
+            const k = `${String(r.studentId || "").toUpperCase()}::${String(r.timestamp || "")}::${Number(r.score)}`;
+            if (!map.has(k)) map.set(k, r);
+          });
+          saveJson(STORAGE_KEYS.RESULTS, Array.from(map.values()));
+          saveJson(STORAGE_KEYS.ALERTS, data.alerts || []);
           renderTeacherPortal();
-          if (!silent) {
-            showCustomDialog({
-              title: "ໂຫຼດຂໍ້ມູນຈາກ Sheet ສຳເລັດ",
-              message: `ຄະແນນ ${mergedResults.length} ລາຍການ ແລະ ການແຈ້ງເຕືອນ ${mergedAlerts.length} ລາຍການ.`,
-              showCancel: false
-            });
-          }
-        })
-        .catch(() => {
-          if (!silent) {
-            showCustomDialog({
-              title: "ເຊື່ອມຕໍ່ Sheet ບໍ່ສຳເລັດ",
-              message: "ກວດສອບອິນເຕີເນັດ ຫຼື Web App URL.",
-              isDanger: true,
-              showCancel: false
-            });
-          }
-        });
+          if (!silent) showDialog("ໂຫຼດຂໍ້ມູນສຳເລັດ", "ອັບເດດຂໍ້ມູນຈາກ Google Sheet ແລ້ວ.");
+        }).catch(() => {});
     }
 
-    function mergeLists(localArr, remoteArr, keyFn) {
-      const map = new Map();
-      (localArr || []).forEach((x) => map.set(keyFn(x), x));
-      (remoteArr || []).forEach((x) => {
-        const k = keyFn(x);
-        if (!map.has(k)) map.set(k, x);
-      });
-      return Array.from(map.values());
-    }
+    function getArray(k) { try { const v = JSON.parse(localStorage.getItem(k)); return Array.isArray(v) ? v : []; } catch { return []; } }
+    function getObject(k) { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } }
+    function saveJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+    function escapeHtml(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
-    function saveSheetUrl() {
-      const val = document.getElementById("tsheet-url-input").value.trim();
-      localStorage.setItem(STORAGE_KEYS.SHEETS_URL, val);
-      const fb = document.getElementById("tsheet-feedback");
-      fb.textContent = val ? "ບັນທຶກ URL ຮຽບຮ້ອຍແລ້ວ." : "ໄດ້ລ້າງ URL ທີ່ກຳນົດເອງ (ກັບໄປໃຊ້ຄ່າເລີ່ມຕົ້ນ).";
-      fb.classList.remove("hidden");
-      fb.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
-    }
-
-    function testSheetConnection() {
-      const url = (document.getElementById("tsheet-url-input").value || "").trim() || getSheetsEndpoint();
-      if (!url || !verifiedTeacherToken) return;
-      localStorage.setItem(STORAGE_KEYS.SHEETS_URL, url);
-
-      const fb = document.getElementById("tsheet-feedback");
-      fb.textContent = "ກຳລັງທົດສອບ...";
-      fb.classList.remove("hidden");
-      fb.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-blue-50 text-blue-800 border border-blue-200";
-
-      const sep = url.includes("?") ? "&" : "?";
-      fetch(`${url}${sep}code=${encodeURIComponent(verifiedTeacherToken)}`)
-        .then((res) => res.json())
-        .then((data) => {
-          if (data && data.status === "ok") {
-            fb.textContent = `ເຊື່ອມຕໍ່ສຳເລັດ! (ຜົນສອບ: ${(data.results || []).length}, ແຈ້ງເຕືອນ: ${(data.alerts || []).length})`;
-            fb.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200";
-          } else {
-            fb.textContent = "ເຊື່ອມຕໍ່ໄດ້ ແຕ່ກວດສອບສິດ/ລະຫັດບໍ່ສຳເລັດ.";
-            fb.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200";
-          }
-        })
-        .catch(() => {
-          fb.textContent = "ເຊື່ອມຕໍ່ບໍ່ສຳເລັດ. ກວດສອບ Web App URL.";
-          fb.className = "text-xs font-bold px-3.5 py-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200";
-        });
-    }
-
-    function exportScoresCsv() {
-      const results = getArray(STORAGE_KEYS.RESULTS);
-      if (results.length === 0) {
-        showCustomDialog({
-          title: "ບໍ່ມີຂໍ້ມູນ",
-          message: "ຍັງບໍ່ມີຄະແນນນັກຮຽນໃຫ້ສົ່ງອອກເປັນ CSV.",
-          showCancel: false
-        });
-        return;
-      }
-
-      const headers = ["Timestamp", "StudentName", "StudentID", "Classroom", "DeviceID", "Score", "Total", "Percent", "TimeSpentSec", "Violations"];
-      const rows = results.map((r) => [
-        r.timestamp, r.studentName, r.studentId, r.classroom, r.deviceId,
-        r.score, r.total || 50, r.percent || 0, r.timeSpentSec || 0, r.violations || 0
-      ].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
-
-      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `m4_top_room_scores_${Date.now()}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function confirmClearLocalRecords() {
-      showCustomDialog({
-        title: "ລ້າງຂໍ້ມູນໃນເຄື່ອງນີ້?",
-        message: "ຈະລຶບຄະແນນ, ການແຈ້ງເຕືອນ ແລະ ລັອກການສົ່ງຊ້ຳໃນເຄື່ອງນີ້ (ຂໍ້ມູນໃນ Google Sheet ຍັງຢູ່ຄົບ).",
-        isDanger: true,
-        showCancel: true,
-        cancelText: "ຍົກເລີກ",
-        okText: "ລ້າງຂໍ້ມູນ",
-        onOk: () => {
-          localStorage.removeItem(STORAGE_KEYS.RESULTS);
-          localStorage.removeItem(STORAGE_KEYS.ALERTS);
-          localStorage.removeItem(STORAGE_KEYS.LOCKS);
-          document.getElementById("top-room-already-submitted").classList.add("hidden");
-          refreshClassroomStats();
-          renderTeacherPortal();
-        }
-      });
-    }
-
-    // =========================================================================
-    // 11. STORAGE & CUSTOM DIALOG HELPERS
-    // =========================================================================
-    function getArray(key) {
-      try {
-        const raw = localStorage.getItem(key);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function getObject(key) {
-      try {
-        const raw = localStorage.getItem(key);
-        const parsed = raw ? JSON.parse(raw) : {};
-        return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
-      } catch {
-        return {};
-      }
-    }
-
-    function saveJson(key, val) {
-      localStorage.setItem(key, JSON.stringify(val));
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    let customDialogOkAction = null;
-    function showCustomDialog({ title, message, isDanger = false, showCancel = false, cancelText = "ຍົກເລີກ", okText = "ຮັບຊາບ", onOk = null }) {
-      customDialogOkAction = onOk;
+    let dlgOk = null;
+    function showDialog(title, msg, showCancel = false, onOk = null) {
+      dlgOk = onOk;
       document.getElementById("cdialog-title").textContent = title;
-      document.getElementById("cdialog-message").textContent = message;
-
-      const wrap = document.getElementById("cdialog-icon-wrap");
-      const icon = document.getElementById("cdialog-icon");
-      if (isDanger) {
-        wrap.className = "w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0";
-        icon.className = "fa-solid fa-triangle-exclamation text-lg";
-      } else {
-        wrap.className = "w-10 h-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0";
-        icon.className = "fa-solid fa-circle-info text-lg";
-      }
-
-      const cancelBtn = document.getElementById("cdialog-cancel");
-      cancelBtn.textContent = cancelText;
-      cancelBtn.classList.toggle("hidden", !showCancel);
-
-      const okBtn = document.getElementById("cdialog-ok");
-      okBtn.textContent = okText;
-      okBtn.onclick = () => {
-        const fn = customDialogOkAction;
-        closeCustomDialog();
-        if (fn) fn();
-      };
-
-      const dlg = document.getElementById("custom-dialog");
-      dlg.classList.remove("hidden");
-      dlg.classList.add("flex");
+      document.getElementById("cdialog-message").textContent = msg;
+      document.getElementById("cdialog-cancel").classList.toggle("hidden", !showCancel);
+      document.getElementById("cdialog-ok").onclick = () => { const fn = dlgOk; closeCustomDialog(); if (fn) fn(); };
+      const d = document.getElementById("custom-dialog"); d.classList.remove("hidden"); d.classList.add("flex");
     }
-
-    function closeCustomDialog() {
-      customDialogOkAction = null;
-      const dlg = document.getElementById("custom-dialog");
-      dlg.classList.add("hidden");
-      dlg.classList.remove("flex");
-    }
-
-    function showInfoDialog(title, message) {
-      showCustomDialog({ title, message, showCancel: false });
-    }
+    function closeCustomDialog() { dlgOk = null; const d = document.getElementById("custom-dialog"); d.classList.add("hidden"); d.classList.remove("flex"); }
   </script>
 </body>
 </html>

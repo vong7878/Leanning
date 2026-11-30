@@ -351,10 +351,58 @@
       };
     });
 
-    const MATH_SAMPLE = [
-      { id: 1, topic: "Algebra", question: "If 2x + 6 = 16, what is x?", options: ["3", "4", "5", "6"], correctIndex: 2, explanation_lo: "2x = 10 -> x = 5." },
-      { id: 2, topic: "Geometry", question: "Sum of interior angles in a triangle is _______.", options: ["90°", "180°", "270°", "360°"], correctIndex: 1, explanation_lo: "ມຸມພາຍໃນຂອງຮູບສາມແຈລວມກັນເທົ່າກັບ 180°." }
-    ];
+    const MATH_50 = [
+  { id: 1, topic: "ພຶດຊະຄະນິດ • ສົມຜົນ", question: "If 2x + 6 = 16, what is x?", options: ["3", "4", "5", "6"], correctIndex: 2, explanation_lo: "2x = 16 - 6 = 10 ດັ່ງນັ້ນ x = 10 / 2 = 5." },
+  { id: 2, topic: "ພຶດຊະຄະນິດ • ສົມຜົນ", question: "Solve for x: 5x - 10 = 25.", options: ["5", "6", "7", "8"], correctIndex: 2, explanation_lo: "5x = 25 + 10 = 35 ດັ່ງນັ້ນ x = 35 / 5 = 7." },
+  { id: 3, topic: "ພຶດຊະຄະນິດ • ສົມຜົນ", question: "If 3(x + 2) = 21, what is x?", options: ["3", "4", "5", "6"], correctIndex: 2, explanation_lo: "x + 2 = 21 / 3 = 7 ດັ່ງນັ້ນ x = 7 - 2 = 5." },
+  { id: 4, topic: "ພຶດຊະຄະນິດ • ສົມຜົນ", question: "What is the solution of 4x + 3 = 2x + 11?", options: ["2", "3", "4", "5"], correctIndex: 2, explanation_lo: "4x - 2x = 11 - 3 -> 2x = 8 ດັ່ງນັ້ນ x = 4." },
+  { id: 5, topic: "ພຶດຊະຄະນິດ • ສົມຜົນ", question: "If x / 4 + 5 = 9, what is x?", options: ["12", "14", "16", "20"], correctIndex: 2, explanation_lo: "x / 4 = 4 ດັ່ງນັ້ນ x = 4 * 4 = 16." },
+  { id: 6, topic: "ພຶດຊະຄະນິດ • ກຳລັງ", question: "Simplify: 2^3 * 2^4.", options: ["2^7", "2^12", "4^7", "8^4"], correctIndex: 0, explanation_lo: "ຄູນເລກກຳລັງທີ່ມີພື້ນຄືກັນ ໃຫ້ບວກເລກຊີ້ກຳລັງ: 3 + 4 = 7 ໄດ້ 2^7." },
+  { id: 7, topic: "ພຶດຊະຄະນິດ • ກຳລັງ", question: "Simplify: 5^6 / 5^2.", options: ["5^3", "5^4", "5^8", "1^4"], correctIndex: 1, explanation_lo: "ຫານເລກກຳລັງທີ່ມີພື້ນຄືກັນ ໃຫ້ລົບເລກຊີ້ກຳລັງ: 6 - 2 = 4 ໄດ້ 5^4." },
+  { id: 8, topic: "ພຶດຊະຄະນິດ • ກຳລັງ", question: "What is the value of (3^2)^3?", options: ["3^5", "3^6", "9^5", "27^2"], correctIndex: 1, explanation_lo: "ກຳລັງຊ້ອນກຳລັງ ໃຫ້ຄູນເລກຊີ້ກຳລັງ: 2 * 3 = 6 ໄດ້ 3^6." },
+  { id: 9, topic: "ພຶດຊະຄະນິດ • ກຳລັງ", question: "What is the value of 7^0?", options: ["0", "1", "7", "-1"], correctIndex: 1, explanation_lo: "ຈຳນວນໃດກໍຕາມ (ທີ່ບໍ່ແມ່ນ 0) ຍົກກຳລັງ 0 ມີຄ່າເທົ່າກັບ 1 ສະເໝີ." },
+  { id: 10, topic: "ພຶດຊະຄະນິດ • ກຳລັງ", question: "What is 2^(-3) equal to?", options: ["-8", "-1/8", "1/8", "1/6"], correctIndex: 2, explanation_lo: "2^(-3) = 1 / 2^3 = 1/8." },
+  { id: 11, topic: "ພຶດຊະຄະນິດ • ພະຫຸພົດ", question: "Expand: (x + 3)(x + 5).", options: ["x^2 + 8x + 15", "x^2 + 15x + 8", "x^2 + 2x + 15", "x^2 + 8x + 8"], correctIndex: 0, explanation_lo: "x^2 + (3 + 5)x + (3 * 5) = x^2 + 8x + 15." },
+  { id: 12, topic: "ພຶດຊະຄະນິດ • ພະຫຸພົດ", question: "Expand: (x - 4)^2.", options: ["x^2 - 16", "x^2 - 4x + 16", "x^2 - 8x + 16", "x^2 + 8x + 16"], correctIndex: 2, explanation_lo: "ສູດ (a - b)^2 = a^2 - 2ab + b^2 -> x^2 - 8x + 16." },
+  { id: 13, topic: "ພຶດຊະຄະນິດ • ພະຫຸພົດ", question: "Factorize: x^2 - 25.", options: ["(x - 5)^2", "(x + 5)^2", "(x - 5)(x + 5)", "(x - 25)(x + 1)"], correctIndex: 2, explanation_lo: "ຜົນຕ່າງກຳລັງສອງ a^2 - b^2 = (a - b)(a + b) -> (x - 5)(x + 5)." },
+  { id: 14, topic: "ພຶດຊະຄະນິດ • ພະຫຸພົດ", question: "Factorize: x^2 + 7x + 12.", options: ["(x + 2)(x + 6)", "(x + 3)(x + 4)", "(x - 3)(x - 4)", "(x + 1)(x + 12)"], correctIndex: 1, explanation_lo: "ຊອກສອງຈຳນວນທີ່ບວກກັນໄດ້ 7 ແລະ ຄູນກັນໄດ້ 12 ຄື 3 ແລະ 4 -> (x + 3)(x + 4)." },
+  { id: 15, topic: "ພຶດຊະຄະນິດ • ຮາກ", question: "What is sqrt(144)?", options: ["11", "12", "13", "14"], correctIndex: 1, explanation_lo: "12 * 12 = 144 ດັ່ງນັ້ນ sqrt(144) = 12." },
+  { id: 16, topic: "ພຶດຊະຄະນິດ • ຮາກ", question: "Simplify: sqrt(50).", options: ["2*sqrt(5)", "5*sqrt(2)", "10*sqrt(5)", "25*sqrt(2)"], correctIndex: 1, explanation_lo: "sqrt(50) = sqrt(25 * 2) = 5*sqrt(2)." },
+  { id: 17, topic: "ພຶດຊະຄະນິດ • ອະສົມຜົນ", question: "Solve for x: 2x + 4 > 12.", options: ["x > 4", "x < 4", "x > 8", "x < 8"], correctIndex: 0, explanation_lo: "2x > 8 -> x > 4." },
+  { id: 18, topic: "ພຶດຊະຄະນິດ • ອະສົມຜົນ", question: "Solve for x: -3x >= 12.", options: ["x >= -4", "x <= -4", "x >= 4", "x <= 4"], correctIndex: 1, explanation_lo: "ຫານດ້ວຍຈຳນວນລົບ (-3) ຕ້ອງປີ້ນເຄື່ອງໝາຍອະສົມຜົນ: x <= -4." },
+  { id: 19, topic: "ພຶດຊະຄະນິດ • ສົມຜົນກຳລັງສອງ", question: "What are the roots of x^2 - 9 = 0?", options: ["x = 3 only", "x = -3 only", "x = 3 and x = -3", "x = 9 and x = -9"], correctIndex: 2, explanation_lo: "(x - 3)(x + 3) = 0 ໄດ້ x = 3 ຫຼື x = -3." },
+  { id: 20, topic: "ພຶດຊະຄະນິດ • ສົມຜົນກຳລັງສອງ", question: "What are the solutions of x^2 - 5x + 6 = 0?", options: ["1 and 6", "2 and 3", "-2 and -3", "-1 and -6"], correctIndex: 1, explanation_lo: "(x - 2)(x - 3) = 0 ໄດ້ x = 2 ຫຼື x = 3." },
+  { id: 21, topic: "ເລຂາຄະນິດ • ມຸມ", question: "What is the sum of interior angles of a triangle?", options: ["90°", "180°", "270°", "360°"], correctIndex: 1, explanation_lo: "ຜົນບວກມຸມພາຍໃນຂອງຮູບສາມແຈເທົ່າກັບ 180°." },
+  { id: 22, topic: "ເລຂາຄະນິດ • ມຸມ", question: "What is the sum of interior angles of a quadrilateral?", options: ["180°", "270°", "360°", "540°"], correctIndex: 2, explanation_lo: "ຜົນບວກມຸມພາຍໃນຂອງຮູບສີ່ແຈເທົ່າກັບ 360°." },
+  { id: 23, topic: "ເລຂາຄະນິດ • ມຸມ", question: "Two angles are complementary if their sum is _______.", options: ["45°", "90°", "180°", "360°"], correctIndex: 1, explanation_lo: "ມຸມປະກອບສາກ (Complementary angles) ບວກກັນເທົ່າກັບ 90°." },
+  { id: 24, topic: "ເລຂາຄະນິດ • ມຸມ", question: "Two angles are supplementary if their sum is _______.", options: ["90°", "120°", "180°", "360°"], correctIndex: 2, explanation_lo: "ມຸມປະກອບສອງມຸມສາກ (Supplementary angles) ບວກກັນເທົ່າກັບ 180°." },
+  { id: 25, topic: "ເລຂາຄະນິດ • ພື້ນທີ່ & ຮອບວົງ", question: "Find the area of a rectangle with length 12 cm and width 5 cm.", options: ["17 cm^2", "34 cm^2", "60 cm^2", "120 cm^2"], correctIndex: 2, explanation_lo: "ພື້ນທີ່ຮູບສີ່ແຈສາກ = ຍາວ * ກວ້າງ = 12 * 5 = 60 cm^2." },
+  { id: 26, topic: "ເລຂາຄະນິດ • ພື້ນທີ່ & ຮອບວົງ", question: "Find the perimeter of a square with side 9 cm.", options: ["18 cm", "27 cm", "36 cm", "81 cm"], correctIndex: 2, explanation_lo: "ລວງຮອບຮູບສີ່ແຈຈັດຕຸລັດ = 4 * ຂ້າງ = 4 * 9 = 36 cm." },
+  { id: 27, topic: "ເລຂາຄະນິດ • ພື້ນທີ່ & ຮອບວົງ", question: "Find the area of a triangle with base 10 cm and height 6 cm.", options: ["16 cm^2", "30 cm^2", "60 cm^2", "120 cm^2"], correctIndex: 1, explanation_lo: "ພື້ນທີ່ຮູບສາມແຈ = 1/2 * ຖານ * ສູງ = 0.5 * 10 * 6 = 30 cm^2." },
+  { id: 28, topic: "ເລຂາຄະນິດ • ວົງມົນ", question: "If the radius of a circle is 7 cm, what is its area? (Use pi ≈ 22/7)", options: ["44 cm^2", "154 cm^2", "49 cm^2", "308 cm^2"], correctIndex: 1, explanation_lo: "ພື້ນທີ່ວົງມົນ = pi * r^2 ≈ (22/7) * 7 * 7 = 154 cm^2." },
+  { id: 29, topic: "ເລຂາຄະນິດ • ວົງມົນ", question: "Find the circumference of a circle with diameter 10 cm (in terms of pi).", options: ["5*pi cm", "10*pi cm", "20*pi cm", "25*pi cm"], correctIndex: 1, explanation_lo: "ເສັ້ນຮອບວົງ = pi * d = 10*pi cm." },
+  { id: 30, topic: "ເລຂາຄະນິດ • ປີທາໂກຣັສ", question: "In a right triangle, if legs are 3 and 4, what is the hypotenuse?", options: ["5", "6", "7", "12"], correctIndex: 0, explanation_lo: "c = sqrt(3^2 + 4^2) = sqrt(9 + 16) = sqrt(25) = 5." },
+  { id: 31, topic: "ເລຂາຄະນິດ • ປີທາໂກຣັສ", question: "In a right triangle, hypotenuse is 13 and one leg is 5. Find the other leg.", options: ["8", "10", "12", "14"], correctIndex: 2, explanation_lo: "a = sqrt(13^2 - 5^2) = sqrt(169 - 25) = sqrt(144) = 12." },
+  { id: 32, topic: "ເລຂາຄະນິດ • ບໍລິມາດ", question: "Find the volume of a cube with side 4 cm.", options: ["12 cm^3", "16 cm^3", "48 cm^3", "64 cm^3"], correctIndex: 3, explanation_lo: "ບໍລິມາດຮູບກ້ອນສາກ = ຂ້າງ^3 = 4^3 = 64 cm^3." },
+  { id: 33, topic: "ເລຂາຄະນິດ • ບໍລິມາດ", question: "Find the volume of a rectangular box of 5 cm x 4 cm x 3 cm.", options: ["12 cm^3", "20 cm^3", "60 cm^3", "90 cm^3"], correctIndex: 2, explanation_lo: "ບໍລິມາດ = ກວ້າງ * ຍາວ * ສູງ = 5 * 4 * 3 = 60 cm^3." },
+  { id: 34, topic: "ໄຕຣມິຕິ • ພື້ນຖານ", question: "In a right triangle, sin(theta) is equal to _______.", options: ["Opposite / Hypotenuse", "Adjacent / Hypotenuse", "Opposite / Adjacent", "Adjacent / Opposite"], correctIndex: 0, explanation_lo: "sin = ຂ້າງກົງຂ້າມມຸມ / ຂ້າງກົງມຸມສາກ (O/H)." },
+  { id: 35, topic: "ໄຕຣມິຕິ • ພື້ນຖານ", question: "In a right triangle, cos(theta) is equal to _______.", options: ["Opposite / Hypotenuse", "Adjacent / Hypotenuse", "Opposite / Adjacent", "Hypotenuse / Adjacent"], correctIndex: 1, explanation_lo: "cos = ຂ້າງຢູ່ຕິດມຸມ / ຂ້າງກົງມຸມສາກ (A/H)." },
+  { id: 36, topic: "ໄຕຣມິຕິ • ພື້ນຖານ", question: "What is the value of sin(30°)?", options: ["0", "1/2", "sqrt(2)/2", "1"], correctIndex: 1, explanation_lo: "ຄ່າ sin(30°) = 1/2 (0.5)." },
+  { id: 37, topic: "ໄຕຣມິຕິ • ພື້ນຖານ", question: "What is the value of cos(60°)?", options: ["0", "1/2", "sqrt(3)/2", "1"], correctIndex: 1, explanation_lo: "ຄ່າ cos(60°) = 1/2 (0.5)." },
+  { id: 38, topic: "ໄຕຣມິຕິ • ພື້ນຖານ", question: "What is the value of tan(45°)?", options: ["0", "1/2", "1", "sqrt(3)"], correctIndex: 2, explanation_lo: "ຄ່າ tan(45°) = 1." },
+  { id: 39, topic: "ລະບົບພິກັດ • ເສັ້ນຊື່", question: "Find the slope (m) of the line passing through (0, 2) and (4, 10).", options: ["1", "2", "3", "4"], correctIndex: 1, explanation_lo: "m = (y2 - y1) / (x2 - x1) = (10 - 2) / (4 - 0) = 8 / 4 = 2." },
+  { id: 40, topic: "ລະບົບພິກັດ • ໄລຍະຫ່າງ", question: "What is the distance between (0, 0) and (6, 8)?", options: ["7", "10", "14", "100"], correctIndex: 1, explanation_lo: "d = sqrt((6 - 0)^2 + (8 - 0)^2) = sqrt(36 + 64) = sqrt(100) = 10." },
+  { id: 41, topic: "ລະບົບພິກັດ • ຈຸດກາງ", question: "Find the midpoint of (2, 4) and (6, 8).", options: ["(3, 5)", "(4, 6)", "(8, 12)", "(2, 2)"], correctIndex: 1, explanation_lo: "ຈຸດກາງ = ((2+6)/2, (4+8)/2) = (4, 6)." },
+  { id: 42, topic: "ຟັງຊັນ • ພື້ນຖານ", question: "If f(x) = 3x + 2, what is f(4)?", options: ["10", "12", "14", "16"], correctIndex: 2, explanation_lo: "f(4) = 3(4) + 2 = 12 + 2 = 14." },
+  { id: 43, topic: "ສະຖິຕິ • ຄ່າສະເລ່ຍ", question: "Find the mean of: 4, 6, 8, 10, 12.", options: ["7", "8", "9", "10"], correctIndex: 1, explanation_lo: "ຜົນບວກ = 40, ມີ 5 ຈຳນວນ -> ຄ່າສະເລ່ຍ = 40 / 5 = 8." },
+  { id: 44, topic: "ສະຖິຕິ • ມັດທະຍະຖານ", question: "Find the median of: 3, 9, 5, 11, 7.", options: ["5", "7", "8", "9"], correctIndex: 1, explanation_lo: "ລຽງຈາກນ້ອຍໄປຫາໃຫຍ່: 3, 5, 7, 9, 11 -> ໂຕກາງແມ່ນ 7." },
+  { id: 45, topic: "ສະຖິຕິ • ຖານນິຍົມ", question: "Find the mode of: 2, 5, 3, 5, 8, 5, 9.", options: ["2", "3", "5", "8"], correctIndex: 2, explanation_lo: "ເລກ 5 ປາກົດຫຼາຍທີ່ສຸດ (3 ຄັ້ງ) ຈຶ່ງເປັນຖານນິຍົມ." },
+  { id: 46, topic: "ຄວາມເປັນໄປໄດ້", question: "A fair coin is tossed once. What is the probability of getting heads?", options: ["0", "1/4", "1/2", "1"], correctIndex: 2, explanation_lo: "ມີ 2 ກໍລະນີເທົ່າໆກັນ (ຫົວ/ກ້ອຍ) -> P = 1/2." },
+  { id: 47, topic: "ຄວາມເປັນໄປໄດ້", question: "A die is rolled once. What is the probability of getting an even number?", options: ["1/6", "1/3", "1/2", "2/3"], correctIndex: 2, explanation_lo: "ເລກຄູ່ມີ 3 ໜ້າ (2, 4, 6) ຈາກທັງໝົດ 6 ໜ້າ -> 3/6 = 1/2." },
+  { id: 48, topic: "ອັດຕາສ່ວນ & ເປີເຊັນ", question: "What is 25% of 200?", options: ["25", "40", "50", "75"], correctIndex: 2, explanation_lo: "25% * 200 = 0.25 * 200 = 50." },
+  { id: 49, topic: "ອັດຕາສ່ວນ & ເປີເຊັນ", question: "Divide 60 in the ratio 2 : 3. What is the larger share?", options: ["24", "30", "36", "40"], correctIndex: 2, explanation_lo: "ລວມສ່ວນ = 2 + 3 = 5 -> ສ່ວນໃຫຍ່ = (3/5) * 60 = 36." },
+  { id: 50, topic: "ໂຈດບັນຫາ ມ.4", question: "A car travels at 60 km/h for 2.5 hours. How far does it travel?", options: ["120 km", "135 km", "150 km", "180 km"], correctIndex: 2, explanation_lo: "ໄລຍະທາງ s = v * t = 60 * 2.5 = 150 km." }
+];
 
     const PHYSICS_SAMPLE = [
       { id: 1, topic: "Mechanics", question: "Speed equals distance divided by _______.", options: ["time", "mass", "volume", "force"], correctIndex: 0, explanation_lo: "v = s / t (ໄລຍະທາງຫານເວລາ)." }

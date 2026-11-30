@@ -510,26 +510,26 @@ const PHYSICS_50 = [
   { id: 50, topic: "ການປະຍຸກໃຊ້ພາສາ", question: "ເປັນຫຍັງນັກຮຽນ ມ.4 ຄວນຝຶກອ່ານ ແລະ ຂຽນພາສາລາວຢ່າງສະໝ່ຳສະເໝີ?", options: ["ເພື່ອໃຊ້ສື່ສານໄດ້ຖືກຕ້ອງ ຊັດເຈນ ແລະ ຮັກສາຄວາມງາມຂອງພາສາ", "ເພື່ອໃຊ້ໃນວິຊາພາສາລາວເທົ່ານັ້ນ", "ບໍ່ຈຳເປັນຕ້ອງໃຊ້ໃນຊີວິດຈິງ", "ເພື່ອຫຼີກລ່ຽງການອ່ານປຶ້ມອື່ນ"], correctIndex: 0, explanation_lo: "ທັກສະພາສາລາວທີ່ດີຊ່ວຍທັງການຮຽນທຸກວິຊາ, ການສື່ສານ ແລະ ການອະນຸລັກພາສາ." }
 ];
 
-    const ROOMS_DATA = {
-      top_room: {
-        id: "top_room",
-        title: "ຫ້ອງໂຕເທິງ",
-        subjects: {
-          english: { id: "english", name: "ພາສາອັງກິດ (50 ຂໍ້)", durationSec: 60 * 60, questions: ENGLISH_50 },
-          math: { id: "math", name: "ຄະນິດສາດ", durationSec: 45 * 60, questions: MATH_SAMPLE },
-          physics: { id: "physics", name: "ຟີຊິກສາດ", durationSec: 45 * 60, questions: PHYSICS_SAMPLE }
-        }
-      },
-      lower_room: {
-        id: "lower_room",
-        title: "ຫ້ອງໂຕລຸ່ມ",
-        subjects: {
-          lao: { id: "lao", name: "ພາສາລາວ", durationSec: 45 * 60, questions: LAO_SAMPLE },
-          english: { id: "english", name: "ພາສາອັງກິດ", durationSec: 60 * 60, questions: ENGLISH_50 },
-          math: { id: "math", name: "ຄະນິດສາດ", durationSec: 45 * 60, questions: MATH_SAMPLE }
-        }
-      }
-    };
+   const ROOMS_DATA = {
+  top_room: {
+    id: "top_room",
+    title: "ຫ້ອງໂຕເທິງ",
+    subjects: {
+      english: { id: "english", name: "ພາສາອັງກິດ (50 ຂໍ້)", durationSec: 60 * 60, questions: ENGLISH_50 },
+      math: { id: "math", name: "ຄະນິດສາດ (50 ຂໍ້)", durationSec: 60 * 60, questions: MATH_50 },
+      physics: { id: "physics", name: "ຟີຊິກສາດ (50 ຂໍ້)", durationSec: 60 * 60, questions: PHYSICS_50 }
+    }
+  },
+  lower_room: {
+    id: "lower_room",
+    title: "ຫ້ອງໂຕລຸ່ມ",
+    subjects: {
+      lao: { id: "lao", name: "ພາສາລາວ (50 ຂໍ້)", durationSec: 60 * 60, questions: LAO_50 },
+      english: { id: "english", name: "ພາສາອັງກິດ (50 ຂໍ້)", durationSec: 60 * 60, questions: ENGLISH_50 },
+      math: { id: "math", name: "ຄະນິດສາດ (50 ຂໍ້)", durationSec: 60 * 60, questions: MATH_50 }
+    }
+  }
+};
 
     function getDeviceId() {
       let id = localStorage.getItem(STORAGE_KEYS.DEVICE_ID);

@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1,000 ປະໂຫຍກພາສາອັງກິດໃນຊີວິດປະຈຳວັນ | Daily English Practice</title>
+  <!-- Load Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter & Noto Sans Lao for crisp legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Lao:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Lao"', '"Inter"', 'system-ui', 'sans-serif'],
+            en: ['"Inter"', '"Noto Sans Lao"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth subtle scrollbars & custom animations */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+
+    @keyframes pulseRing {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(37, 99, 235, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+      }
+    }
+
+    .speaking-active {
+      animation: pulseRing 1.4s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 antialiased">
+  <!-- Single-toast notification container positioned at bottom-center -->
+  <div
+    id="toastContainer"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none max-w-md w-[calc(100%-2rem)]"
+    aria-live="polite"
+  ></div>
+
+  <!-- Top Navigation & Language Bar -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-blue-600/20 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 id="appTitle" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white truncate">
+            1,000 ປະໂຫຍກພາສາອັງກິດໃນຊີວິດປະຈຳວັນ
+          </h1>
+          <p id="appSubtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            ຝຶກອ່ານ ຟັງສຽງ ແລະ ແປພາສາລາວ • Daily English Practice
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: UI Language Switcher, Practice Mode Toggle, Dark Mode, Reset Progress -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Practice Mode Toggle -->
+        <button
+          id="practiceModeBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 text-slate-700 dark:text-slate-200 transition shadow-sm"
+          title="Toggle Practice Mode (Hide Lao Translation)"
+        >
+          <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span id="practiceModeLabel">ໂໝດຝຶກທົດສອບ</span>
+        </button>
+
+        <!-- UI Language Switch (Lao / English) -->
+        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200/80 dark:border-slate-700">
+          <button
+            id="langLoBtn"
+            type="button"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm"
+          >
+            ລາວ
+          </button>
+          <button
+            id="langEnBtn"
+            type="button"
+            class="px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+          >
+            EN
+          </button>
+        </div>
+
+        <!-- Dark Mode Toggle -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition shadow-sm"
+          aria-label="Toggle Theme"
+        >
+          <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Compact Audio Mode Indicator Badge -->
+        <span
+          id="audioModeBadge"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700"
+          title="Auto TTS + HTML5 Audio Fallback"
+        >
+          <span id="audioModeDot" class="w-2 h-2 rounded-full bg-blue-500"></span>
+          <span id="audioModeLabel">Auto TTS + Fallback</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <!-- Dashboard Stats & Mastery Progress Card -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <!-- Mastery Progress Overview -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span id="progressBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span id="progressBadgeText">ຄວາມຄືບໜ້າການຮຽນ</span>
+            </span>
+            <h2 id="masteryHeadline" class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mt-2">
+              <span id="masteredCount">0</span> / <span id="totalCorpusCount">1,000</span> <span id="sentencesUnit" class="text-base font-medium text-slate-500 dark:text-slate-400">ປະໂຫຍກທີ່ຮຽນແລ້ວ</span>
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="filterMasteredBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+            >
+              <span id="filterMasteredLabel">ສະແດງສະເພາະທີ່ຮຽນແລ້ວ</span>
+            </button>
+            <button
+              id="resetProgressBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-rose-200 dark:border-rose-900/60 bg-rose-50/70 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-900/50 text-rose-700 dark:text-rose-300 transition"
+            >
+              <span id="resetProgressLabel">ລ້າງຄວາມຄືບໜ້າ</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div>
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400 mb-1.5">
+            <span id="progressSubLabel">ບັນທຶກອັດຕະໂນມັດໃນເຄື່ອງຂອງທ່ານ (localStorage)</span>
+            <span id="masteryPercent" class="font-bold text-blue-600 dark:text-blue-400">0.0%</span>
+          </div>
+          <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden p-0.5 border border-slate-200/60 dark:border-slate-700/60">
+            <div
+              id="masteryBar"
+              class="h-full rounded-full bg-gradient-to-r from-blue-600 via-indigo-500 to-emerald-500 transition-all duration-500"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats & Matching Results Card -->
+      <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span id="statMatchingLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400">ປະໂຫຍກທີ່ກົງກັນ</span>
+            <span class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center text-sm font-bold">#</span>
+          </div>
+          <div class="mt-2">
+            <p id="matchingCount" class="text-2xl font-extrabold text-slate-900 dark:text-white">1,000</p>
+            <p id="statShowingRange" class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">ກຳລັງສະແດງ 1 - 24</p>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span id="statCategoriesLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400">ໝວດໝູ່ທັງໝົດ</span>
+            <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-2">
+            <p class="text-2xl font-extrabold text-slate-900 dark:text-white">5</p>
+            <p id="statAudioHint" class="text-xs text-slate-400 dark:text-slate-500 mt-0.5">ສຽງອ່ານ 1.0x & 0.7x</p>
+          </div>
+        </div>
+
+        <!-- Practice Mode Info Strip -->
+        <div id="practiceBanner" class="col-span-2 hidden rounded-2xl bg-indigo-600 text-white px-4 py-3 shadow-sm flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+            <span class="px-2 py-0.5 rounded-lg bg-white/20 font-bold">PRACTICE</span>
+            <span id="practiceBannerText">ເຊື່ອງຄຳແປພາສາລາວ — ຄລິກ "ເບິ່ງຄຳແປ" ໃນແຕ່ລະບັດເພື່ອກວດສອບ</span>
+          </div>
+          <button
+            id="revealAllBtn"
+            type="button"
+            class="px-3 py-1 rounded-lg bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-bold shrink-0 transition"
+          >
+            <span id="revealAllLabel">ເປີດທັງໝົດ</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Category Filter Controls -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
+      <!-- Search Bar + Page Size -->
+      <div class="flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            autocomplete="off"
+            placeholder="ຄົ້ນຫາປະໂຫຍກພາສາອັງກິດ, ຄຳແປພາສາລາວ, ຫຼື ໝາຍເລກ ID (ເຊັ່ນ: coffee, ກາເຟ, 42)..."
+            class="w-full pl-11 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1"
+            aria-label="Clear search"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <label for="pageSizeSelect" id="perPageLabel" class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+            ສະແດງຕໍ່ໜ້າ:
+          </label>
+          <select
+            id="pageSizeSelect"
+            class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            <option value="12">12</option>
+            <option value="24" selected>24</option>
+            <option value="48">48</option>
+            <option value="100">100</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- Sentence Cards Grid -->
+    <section id="sentencesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+      <!-- Sentence cards rendered dynamically -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center space-y-3">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 id="emptyTitle" class="text-base font-bold text-slate-800 dark:text-slate-100">ບໍ່ພົບປະໂຫຍກທີ່ກົງກັບການຄົ້ນຫາ</h3>
+      <p id="emptyDesc" class="text-sm text-slate-500 dark:text-slate-400">ລອງປ່ຽນຄຳຄົ້ນຫາ, ໝວດໝູ່, ຫຼື ລ້າງຕົວກອງເບິ່ງອີກຄັ້ງ</p>
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition shadow-sm"
+      >
+        <span id="resetFiltersLabel">ສະແດງປະໂຫຍກທັງໝົດ</span>
+      </button>
+    </div>
+
+    <!-- Pagination & Load More Controls -->
+    <section id="paginationBar" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div id="paginationInfo" class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
+        ໜ້າທີ່ 1 ຈາກ 42
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap justify-center">
+        <button
+          id="prevPageBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold transition"
+        >
+          <span id="prevPageLabel">← ກ່ອນໜ້າ</span>
+        </button>
+
+        <button
+          id="loadMoreBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/70 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold transition"
+        >
+          <span id="loadMoreLabel">ໂຫຼດເພີ່ມອີກ</span>
+        </button>
+
+        <button
+          id="nextPageBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-xs sm:text-sm font-semibold transition"
+        >
+          <span id="nextPageLabel">ຖັດໄປ →</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400 dark:text-slate-500">
+    <p id="footerText">
+      ສ້າງຂຶ້ນເພື່ອການຝຶກພາສາອັງກິດປະຈຳວັນ 1,000 ປະໂຫຍກ • ໃຊ້ Web Speech API ສຳລັບການອອກສຽງພາສາອັງກິດ
+    </p>
+  </footer>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. DATA GENERATOR (Ported from Python Generator Logic -> 1,000 Unique Items)
+     * =========================================================================
+     */
+    const CATEGORIES_DATA = {
+      "Greetings & Daily Routine": [
+        ["Good morning! How did you sleep?", "ສະບາຍດີຕອນເຊົ້າ! ນອນຫຼັບສະບາຍບໍ່?"],
+        ["Have a great day at work today.", "ຂໍໃຫ້ເປັນມື້ທີ່ດີໃນການເຮັດວຽກມື້ນີ້."],
+        ["I need to grab a cup of coffee first.", "ຂ້ອຍຕ້ອງໄປຫາກາເຟດື່ມຈອກໜຶ່ງກ່ອນ."],
+        ["What time do you usually wake up?", "ປົກກະຕິເຈົ້າຕື່ນນອນຈັກໂມງ?"],
+        ["I am running late for my appointment.", "ຂ້ອຍກຳລັງຈະໄປນັດຊ້າແລ້ວ."],
+        ["See you later this evening.", "ພົບກັນໃໝ່ຕອນແລງນີ້."],
+        ["Take care and drive safely.", "ດູແລຕົນເອງ ແລະ ຂັບລົດປອດໄພເດີ້."],
+        ["How has your week been so far?", "ອາທິດນີ້ຂອງເຈົ້າເປັນແນວໃດແດ່ຮອດຕອນນີ້?"],
+      ],
+      "Food & Dining": [
+        ["Could I see the menu, please?", "ຂໍເບິ່ງເມນູແດ່ໄດ້ບໍ່?"],
+        ["This food tastes really delicious.", "ອາຫານນີ້ລົດຊາດແຊບຫຼາຍ."],
+        ["I am allergic to peanuts and seafood.", "ຂ້ອຍແພ້ຖົ່ວດິນ ແລະ ອາຫານທະເລ."],
+        ["Can I get the bill, please?", "ຂໍເກັບເງິນແດ່ໄດ້ບໍ່?"],
+        ["Would you like water or something else to drink?", "ເຈົ້າຢາກໄດ້ນ້ຳ ຫຼື ເຄື່ອງດື່ມຢ່າງອື່ນບໍ່?"],
+        ["It is a bit too spicy for me.", "ມັນເຜັດເກີນໄປສຳລັບຂ້ອຍໜ້ອຍໜຶ່ງ."],
+        ["Let us order some food to share.", "ພວກເຮົາມາສັ່ງອາຫານແບ່ງກັນກິນເຖາະ."],
+        ["I am full, thank you so much.", "ຂ້ອຍອີ່ມແລ້ວ, ຂອບໃຈຫຼາຍໆ."],
+      ],
+      "Study & Work": [
+        ["I have a deadline to meet tomorrow.", "ຂ້ອຍມີກຳນົດສົ່ງວຽກມື້ອື່ນ."],
+        ["Can you explain this part again?", "ເຈົ້າຊ່ວຍອະທິບາຍສ່ວນນີ້ອີກຄັ້ງໄດ້ບໍ່?"],
+        ["Let us review the notes before the test.", "ພວກເຮົາມາທົບທວນບົດບັນທຶກກ່ອນສອບເສັງກັນ."],
+        ["My laptop battery is almost dead.", "ແບັດເຕີຣີໂນດບຸກຂອງຂ້ອຍໃກ້ຈະໝົດແລ້ວ."],
+        ["Please send me the file when you are free.", "ກະລຸນາສົ່ງໄຟລ໌ໃຫ້ຂ້ອຍເມື່ອເຈົ້າຫວ່າງ."],
+        ["We need to solve this bug quickly.", "ພວກເຮົາຕ້ອງແກ້ໄຂບັນຫານີ້ໃຫ້ໄວ."],
+        ["Do you have any questions about the task?", "ເຈົ້າມີຄຳຖາມຫຍັງກ່ຽວກັບວຽກນີ້ບໍ່?"],
+        ["I am focusing on my project right now.", "ຕອນນີ້ຂ້ອຍກຳລັງຕັ້ງໃຈເຮັດໂປຣເຈັກຂອງຂ້ອຍຢູ່."],
+      ],
+      "Travel & Directions": [
+        ["Excuse me, where is the nearest station?", "ຂໍໂທດ, ສະຖານີທີ່ໃກ້ທີ່ສຸດຢູ່ໃສ?"],
+        ["How much is the ticket to the city center?", "ປີ້ໄປໃຈກາງເມືອງລາຄາເທົ່າໃດ?"],
+        ["Turn left at the next traffic light.", "ລ້ຽວຊ້າຍຢູ່ໄຟແດງຂ້າງໜ້າ."],
+        ["Is there free Wi-Fi available here?", "ບ່ອນນີ້ມີ Wi-Fi ຟຣີໃຫ້ໃຊ້ບໍ່?"],
+        ["Our flight has been delayed by an hour.", "ຖ້ຽວບິນຂອງພວກເຮົາເລື່ອນອອກໄປ 1 ຊົ່ວໂມງ."],
+        ["Can you take a photo for us, please?", "ຊ່ວຍຖ່າຍຮູບໃຫ້ພວກເຮົາແດ່ໄດ້ບໍ່?"],
+        ["I lost my way near the market.", "ຂ້ອຍຫຼົງທາງຢູ່ແຖວຕະຫຼາດ."],
+        ["How long does it take to get there?", "ໃຊ້ເວລາດົນປານໃດຈຶ່ງຈະໄປຮອດຫັ້ນ?"],
+      ],
+      "Feelings & Opinions": [
+        ["I completely agree with your idea.", "ຂ້ອຍເຫັນດ້ວຍກັບຄວາມຄິດຂອງເຈົ້າຢ່າງສົມບູນ."],
+        ["I feel a little tired today.", "ມື້ນີ້ຂ້ອຍຮູ້ສຶກເມື່ອຍໜ້ອຍໜຶ່ງ."],
+        ["That sounds like a great plan.", "ຟັງເບິ່ງຄືເປັນແຜນທີ່ດີຫຼາຍ."],
+        ["Do not worry, everything will be fine.", "ບໍ່ຕ້ອງກັງວົນ, ທຸກຢ່າງຈະດີຂຶ້ນ."],
+        ["I am not sure about this choice.", "ຂ້ອຍບໍ່ແນ່ໃຈກ່ຽວກັບການເລືອກນີ້ປານໃດ."],
+        ["Thank you for helping me out.", "ຂອບໃຈທີ່ຊ່ວຍເຫຼືອຂ້ອຍ."],
+        ["I really appreciate your time and effort.", "ຂ້ອຍຂອບໃຈເວລາ ແລະ ຄວາມພະຍາຍາມຂອງເຈົ້າແທ້ໆ."],
+        ["Let me think about it for a moment.", "ຂໍຂ້ອຍຄິດເບິ່ງຈັກໜ້ອຍກ່ອນ."],
+      ],
+    };
+
+    const CATEGORY_META = {
+      "All": {
+        lo: "ທັງໝົດ",
+        en: "All",
+        badgeClass: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300",
+      },
+      "Greetings & Daily Routine": {
+        lo: "ທັກທາຍ ແລະ ຊີວິດປະຈຳວັນ",
+        en: "Greetings & Daily Routine",
+        badgeClass: "bg-sky-50 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300 border border-sky-200/60 dark:border-sky-800/60",
+      },
+      "Food & Dining": {
+        lo: "ອາຫານ ແລະ ການກິນດື່ມ",
+        en: "Food & Dining",
+        badgeClass: "bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60",
+      },
+      "Study & Work": {
+        lo: "ການຮຽນ ແລະ ການເຮັດວຽກ",
+        en: "Study & Work",
+        badgeClass: "bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60",
+      },
+      "Travel & Directions": {
+        lo: "ການເດີນທາງ ແລະ ເສັ້ນທາງ",
+        en: "Travel & Directions",
+        badgeClass: "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60",
+      },
+      "Feelings & Opinions": {
+        lo: "ຄວາມຮູ້ສຶກ ແລະ ຄວາມຄິດເຫັນ",
+        en: "Feelings & Opinions",
+        badgeClass: "bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-950/60 dark:text-fuchsia-300 border border-fuchsia-200/60 dark:border-fuchsia-800/60",
+      },
+    };
+
+    const MODIFIERS_EN = [
+      "right now",
+      "today",
+      "when possible",
+      "honestly",
+      "at the moment",
+      "if you don't mind",
+      "as soon as you can",
+      "in my opinion",
+      "for sure",
+      "actually",
+      "please",
+      "this morning",
+      "this afternoon",
+      "tonight",
+      "really",
+      "to be honest",
+      "if possible",
+      "step by step",
+      "with care",
+      "before we leave",
+      "after lunch",
+      "before going home",
+      "in a calm way",
+      "without rushing",
+      "from my experience",
+      "as usual",
+    ];
+
+    const MODIFIERS_LO = [
+      "ດຽວນີ້",
+      "ມື້ນີ້",
+      "ເມື່ອເປັນໄປໄດ້",
+      "ເວົ້າຕາມຄວາມຈິງ",
+      "ໃນຕອນນີ້",
+      "ຖ້າເຈົ້າບໍ່ຖື",
+      "ໄວເທົ່າທີ່ເຈົ້າຈະເຮັດໄດ້",
+      "ຕາມຄວາມຄິດຂອງຂ້ອຍ",
+      "ແນ່ນອນ",
+      "ຕາມຈິງແລ້ວ",
+      "ກະລຸນາ",
+      "ຕອນເຊົ້ານີ້",
+      "ຕອນບ່າຍນີ້",
+      "ຄືນນີ້",
+      "ແທ້ໆ",
+      "ເວົ້າກັນຕາມຕົງ",
+      "ຖ້າເປັນໄປໄດ້",
+      "ເປັນຂັ້ນເປັນຕອນ",
+      "ຢ່າງລະມັດລະວັງ",
+      "ກ່ອນພວກເຮົາຈະອອກໄປ",
+      "ຫຼັງກິນເຂົ້າທ່ຽງ",
+      "ກ່ອນກັບບ້ານ",
+      "ຢ່າງໃຈເຢັນ",
+      "ແບບບໍ່ຟ້າວຟັ່ງ",
+      "ຈາກປະສົບການຂອງຂ້ອຍ",
+      "ຄືເກົ່າທຸກມື້",
+    ];
+
+    /**
+     * Deterministic pseudo-random generator (Mulberry32) so that the 1,000
+     * sentences are consistent across reloads while still well-shuffled/varied.
+     */
+    function createSeededRandom(seed = 20261000) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    /**
+     * Generates exactly `targetCount` (1,000) deduplicated sentences with IDs 1..1000.
+     */
+    function generate1000Sentences(targetCount = 1000) {
+      const rand = createSeededRandom(20261000);
+      const sentences = [];
+      const seenEn = new Set();
+      let idx = 1;
+
+      // 1. Insert all base sentence pairs first
+      for (const [category, pairs] of Object.entries(CATEGORIES_DATA)) {
+        for (const [en, lo] of pairs) {
+          if (!seenEn.has(en) && sentences.length < targetCount) {
+            seenEn.add(en);
+            sentences.append ? null : sentences.push({
+              id: idx,
+              category,
+              en,
+              lo,
+            });
+            idx += 1;
+          }
+        }
+      }
+
+      // Flatten all base items for modifier expansion
+      const allItems = [];
+      for (const [category, pairs] of Object.entries(CATEGORIES_DATA)) {
+        for (const [en, lo] of pairs) {
+          allItems.push({ category, en, lo });
+        }
+      }
+
+      // 2. Expand with contextual modifiers until we reach exactly 1,000 items
+      let guardCounter = 0;
+      while (sentences.length < targetCount && guardCounter < 20000) {
+        guardCounter += 1;
+        for (const item of allItems) {
+          if (sentences.length >= targetCount) break;
+
+          const modIdx = Math.floor(rand() * MODIFIERS_EN.length);
+          const modEn = MODIFIERS_EN[modIdx];
+          const modLo = MODIFIERS_LO[modIdx];
+
+          const lastChar = item.en.slice(-1);
+          const hasPunct = [".", "!", "?"].includes(lastChar);
+          const punct = hasPunct ? lastChar : ".";
+          const cleanEn = hasPunct ? item.en.slice(0, -1) : item.en;
+
+          const newEn = `${cleanEn}, ${modEn}${punct}`;
+          const cleanLo = item.lo.replace(/[.!?]+$/g, "");
+          const newLo = `${cleanLo} (${modLo}).`;
+
+          if (!seenEn.has(newEn)) {
+            seenEn.add(newEn);
+            sentences.push({
+              id: idx,
+              category: item.category,
+              en: newEn,
+              lo: newLo,
+            });
+            idx += 1;
+          }
+        }
+      }
+
+      return sentences.slice(0, targetCount);
+    }
+
+    const ALL_SENTENCES = generate1000Sentences(1000);
+
+    /**
+     * =========================================================================
+     * 2. UI TRANSLATIONS (Lao Primary + Optional English UI Labels)
+     * =========================================================================
+     */
+    const UI_TEXT = {
+      lo: {
+        appTitle: "1,000 ປະໂຫຍກພາສາອັງກິດໃນຊີວິດປະຈຳວັນ",
+        appSubtitle: "ຝຶກອ່ານ ຟັງສຽງ ແລະ ແປພາສາລາວ • Daily English Practice",
+        practiceModeOn: "ອອກຈາກໂໝດຝຶກ",
+        practiceModeOff: "ໂໝດຝຶກທົດສອບ",
+        progressBadge: "ຄວາມຄືບໜ້າການຮຽນ",
+        sentencesUnit: "ປະໂຫຍກທີ່ຮຽນແລ້ວ",
+        filterMasteredShow: "ສະແດງສະເພາະທີ່ຮຽນແລ້ວ",
+        filterMasteredActive: "ກຳລັງສະແດງສະເພາະທີ່ຮຽນແລ້ວ",
+        resetProgress: "ລ້າງຄວາມຄືບໜ້າ",
+        progressSub: "ບັນທຶກອັດຕະໂນມັດໃນເຄື່ອງຂອງທ່ານ (localStorage)",
+        statMatching: "ປະໂຫຍກທີ່ກົງກັນ",
+        statShowing: (start, end, total) => total === 0 ? "ບໍ່ມີລາຍການ" : `ກຳລັງສະແດງ ${start} - ${end}`,
+        statCategories: "ໝວດໝູ່ທັງໝົດ",
+        statAudioHint: "ສຽງອ່ານ 1.0x & 0.7x",
+        practiceBanner: "ເຊື່ອງຄຳແປພາສາລາວ — ຄລິກ \"ເບິ່ງຄຳແປ\" ໃນແຕ່ລະບັດເພື່ອກວດສອບ",
+        revealAll: "ເປີດທັງໝົດ",
+        searchPlaceholder: "ຄົ້ນຫາປະໂຫຍກພາສາອັງກິດ, ຄຳແປພາສາລາວ, ຫຼື ໝາຍເລກ ID (ເຊັ່ນ: coffee, ກາເຟ, 42)...",
+        perPage: "ສະແດງຕໍ່ໜ້າ:",
+        emptyTitle: "ບໍ່ພົບປະໂຫຍກທີ່ກົງກັບການຄົ້ນຫາ",
+        emptyDesc: "ລອງປ່ຽນຄຳຄົ້ນຫາ, ໝວດໝູ່, ຫຼື ລ້າງຕົວກອງເບິ່ງອີກຄັ້ງ",
+        resetFilters: "ສະແດງປະໂຫຍກທັງໝົດ",
+        pageInfo: (page, totalPages, totalItems) => `ໜ້າທີ່ ${page} ຈາກ ${totalPages} (${totalItems.toLocaleString()} ປະໂຫຍກ)`,
+        prevPage: "← ກ່ອນໜ້າ",
+        nextPage: "ຖັດໄປ →",
+        loadMore: (remaining) => remaining > 0 ? `ໂຫຼດເພີ່ມອີກ (${remaining} ປະໂຫຍກ)` : "ໂຫຼດຄົບທັງໝົດແລ້ວ",
+        footer: "ສ້າງຂຶ້ນເພື່ອການຝຶກພາສາອັງກິດປະຈຳວັນ 1,000 ປະໂຫຍກ • ໃຊ້ Web Speech API ສຳລັບການອອກສຽງພາສາອັງກິດ",
+        masteredBtn: "ຮຽນແລ້ວ",
+        markMasteredBtn: "ໝາຍວ່າຮຽນແລ້ວ",
+        revealTranslationBtn: "ເບິ່ງຄຳແປພາສາລາວ",
+        hideTranslationBtn: "ເຊື່ອງຄຳແປ",
+        copyEnBtn: "ຄັດລອກ EN",
+        copyPairBtn: "ຄັດລອກຄູ່",
+        copiedEnToast: "ຄັດລອກປະໂຫຍກພາສາອັງກິດແລ້ວ",
+        copiedPairToast: "ຄັດລອກຄູ່ປະໂຫຍກ EN + LO ແລ້ວ",
+        resetConfirmToast: "ກົດອີກຄັ້ງພາຍໃນ 4 ວິນາທີ ເພື່ອຢືນຢັນການລ້າງຄວາມຄືບໜ້າ",
+        resetDoneToast: "ລ້າງຄວາມຄືບໜ້າການຮຽນຮຽບຮ້ອຍແລ້ວ",
+        speechUnsupportedToast: "ບໍ່ສາມາດຫຼິ້ນສຽງໄດ້ໃນ WebView ນີ້ — ກະລຸນາກວດສອບອິນເຕີເນັດ/TTS ຫຼື ເປີດໃນ Chrome",
+        speakingToast: (speed, engine = "TTS") => `ກຳລັງອອກສຽງ (${speed}x • ${engine})...`,
+        audioBadgeAuto: "Auto TTS + Fallback",
+        audioBadgeFallback: "Audio Fallback Active",
+        audioBadgeSpeech: "SpeechSynthesis Active",
+      },
+      en: {
+        appTitle: "1,000 Everyday English Sentences",
+        appSubtitle: "Practice reading, listening & Lao translations • ຝຶກພາສາອັງກິດປະຈຳວັນ",
+        practiceModeOn: "Exit Practice Mode",
+        practiceModeOff: "Practice Mode",
+        progressBadge: "Learning Progress",
+        sentencesUnit: "sentences mastered",
+        filterMasteredShow: "Show Mastered Only",
+        filterMasteredActive: "Showing Mastered Only",
+        resetProgress: "Reset Progress",
+        progressSub: "Saved automatically in your browser (localStorage)",
+        statMatching: "Matching Sentences",
+        statShowing: (start, end, total) => total === 0 ? "No items" : `Showing ${start} - ${end}`,
+        statCategories: "Categories",
+        statAudioHint: "Audio 1.0x & 0.7x",
+        practiceBanner: "Lao translations hidden — click \"Reveal Lao\" on any card to check your answer",
+        revealAll: "Reveal All",
+        searchPlaceholder: "Search English, Lao translation, or ID (e.g., coffee, ກາເຟ, 42)...",
+        perPage: "Per page:",
+        emptyTitle: "No matching sentences found",
+        emptyDesc: "Try another keyword, switch category, or clear active filters",
+        resetFilters: "Show All Sentences",
+        pageInfo: (page, totalPages, totalItems) => `Page ${page} of ${totalPages} (${totalItems.toLocaleString()} items)`,
+        prevPage: "← Previous",
+        nextPage: "Next →",
+        loadMore: (remaining) => remaining > 0 ? `Load More (${remaining} left)` : "All Loaded",
+        footer: "1,000 Everyday English Sentences Practice App • Powered by Web Speech API & Audio Fallback",
+        masteredBtn: "Mastered",
+        markMasteredBtn: "Mark Mastered",
+        revealTranslationBtn: "Reveal Lao Translation",
+        hideTranslationBtn: "Hide Lao",
+        copyEnBtn: "Copy EN",
+        copyPairBtn: "Copy Pair",
+        copiedEnToast: "Copied English sentence to clipboard",
+        copiedPairToast: "Copied English + Lao pair to clipboard",
+        resetConfirmToast: "Click Reset again within 4 seconds to confirm clearing progress",
+        resetDoneToast: "Study progress has been reset",
+        speechUnsupportedToast: "Unable to play audio in this WebView — check internet/TTS or open in Chrome",
+        speakingToast: (speed, engine = "TTS") => `Speaking (${speed}x • ${engine})...`,
+        audioBadgeAuto: "Auto TTS + Fallback",
+        audioBadgeFallback: "Audio Fallback Active",
+        audioBadgeSpeech: "SpeechSynthesis Active",
+      },
+    };
+
+    /**
+     * =========================================================================
+     * 3. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+     * =========================================================================
+     */
+    const STORAGE_KEYS = {
+      MASTERED: "daily1000_mastered_ids_v1",
+      LANG: "daily1000_ui_lang_v1",
+      THEME: "daily1000_theme_v1",
+      PAGE_SIZE: "daily1000_page_size_v1",
+    };
+
+    function loadMasteredSet() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.MASTERED);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return new Set(parsed.map((n) => Number(n)).filter((n) => n >= 1 && n <= 1000));
+        }
+      } catch (err) {
+        console.error("Failed to load mastered set:", err);
+      }
+      return new Set();
+    }
+
+    function saveMasteredSet(setObj) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.MASTERED, JSON.stringify(Array.from(setObj)));
+      } catch (err) {
+        console.error("Failed to save mastered set:", err);
+      }
+    }
+
+    const state = {
+      uiLang: localStorage.getItem(STORAGE_KEYS.LANG) === "en" ? "en" : "lo",
+      category: "All",
+      search: "",
+      onlyMastered: false,
+      practiceMode: false,
+      revealedIds: new Set(),
+      masteredIds: loadMasteredSet(),
+      page: 1,
+      pageSize: Number(localStorage.getItem(STORAGE_KEYS.PAGE_SIZE)) || 24,
+      speakingKey: null, // e.g., "12-1" or "12-0.7"
+      audioEngineStatus: "auto", // "auto" | "speech" | "fallback"
+      pendingResetConfirm: false,
+      resetTimerId: null,
+    };
+
+    /**
+     * =========================================================================
+     * 4. SINGLE-TOAST MANAGER & CLIPBOARD HELPERS
+     * =========================================================================
+     */
+    let activeToastTimeoutId = null;
+    let activeToastHideTimeoutId = null;
+    let activeToastElement = null;
+
+    function clearActiveToast() {
+      if (activeToastTimeoutId) {
+        clearTimeout(activeToastTimeoutId);
+        activeToastTimeoutId = null;
+      }
+      if (activeToastHideTimeoutId) {
+        clearTimeout(activeToastHideTimeoutId);
+        activeToastHideTimeoutId = null;
+      }
+      if (activeToastElement && activeToastElement.parentNode) {
+        activeToastElement.parentNode.removeChild(activeToastElement);
+      }
+      activeToastElement = null;
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+
+      // Enforce single visible toast at a time without duplicate stacking
+      clearActiveToast();
+
+      const toast = document.createElement("div");
+      const colorMap = {
+        info: "bg-slate-900 dark:bg-slate-800 text-white border-slate-700",
+        success: "bg-emerald-600 text-white border-emerald-500",
+        warning: "bg-amber-600 text-white border-amber-500",
+      };
+
+      toast.className = `pointer-events-auto text-center px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-medium shadow-xl transition-all duration-200 transform translate-y-2 opacity-0 ${
+        colorMap[type] || colorMap.info
+      }`;
+      toast.textContent = message;
+
+      container.appendChild(toast);
+      activeToastElement = toast;
+
+      requestAnimationFrame(() => {
+        if (activeToastElement === toast) {
+          toast.classList.remove("translate-y-2", "opacity-0");
+        }
+      });
+
+      activeToastTimeoutId = setTimeout(() => {
+        if (activeToastElement === toast) {
+          toast.classList.add("translate-y-2", "opacity-0");
+          activeToastHideTimeoutId = setTimeout(() => {
+            if (activeToastElement === toast && toast.parentNode) {
+              toast.parentNode.removeChild(toast);
+              activeToastElement = null;
+            }
+          }, 220);
+        }
+      }, 2800);
+    }
+
+    function copyTextToClipboard(text, successMessage) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMessage, "success"),
+            () => fallbackExecCommandCopy(text, successMessage)
+          );
+        } else {
+          fallbackExecCommandCopy(text, successMessage);
+        }
+      } catch (err) {
+        fallbackExecCommandCopy(text, successMessage);
+      }
+    }
+
+    function fallbackExecCommandCopy(text, successMessage) {
+      try {
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+        showToast(successMessage, "success");
+      } catch (err) {
+        console.error("Clipboard copy failed:", err);
+        showToast("Copy failed", "warning");
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. RESILIENT PRONUNCIATION (Web Speech API + Multi-Source Audio Fallback)
+     * =========================================================================
+     */
+    let activeFallbackAudio = null;
+    let speechStartTimeoutId = null;
+    let playbackSessionCounter = 0;
+
+    function updateAudioModeBadge() {
+      const t = UI_TEXT[state.uiLang];
+      const badge = document.getElementById("audioModeBadge");
+      const dot = document.getElementById("audioModeDot");
+      const label = document.getElementById("audioModeLabel");
+      if (!badge || !dot || !label) return;
+
+      if (state.audioEngineStatus === "fallback") {
+        label.textContent = t.audioBadgeFallback;
+        dot.className = "w-2 h-2 rounded-full bg-amber-500";
+        badge.className =
+          "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/70";
+      } else if (state.audioEngineStatus === "speech") {
+        label.textContent = t.audioBadgeSpeech;
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+        badge.className =
+          "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/70";
+      } else {
+        label.textContent = t.audioBadgeAuto;
+        dot.className = "w-2 h-2 rounded-full bg-blue-500";
+        badge.className =
+          "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700";
+      }
+    }
+
+    function stopAllAudioPlayback(clearSpeakingKey = false) {
+      playbackSessionCounter += 1;
+      clearTimeout(speechStartTimeoutId);
+      speechStartTimeoutId = null;
+
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (err) {
+        console.warn("speechSynthesis cancel error:", err);
+      }
+
+      if (activeFallbackAudio) {
+        try {
+          activeFallbackAudio.onended = null;
+          activeFallbackAudio.onerror = null;
+          activeFallbackAudio.pause();
+          activeFallbackAudio.src = "";
+          activeFallbackAudio.load();
+        } catch (err) {
+          console.warn("Fallback audio stop error:", err);
+        }
+        activeFallbackAudio = null;
+      }
+
+      if (clearSpeakingKey) {
+        state.speakingKey = null;
+        renderSentencesGrid();
+      }
+    }
+
+    function buildFallbackAudioSources(text) {
+      const clipped = text.slice(0, 200);
+      const encoded = encodeURIComponent(clipped);
+      return [
+        {
+          name: "Google TTS",
+          url: `https://translate.google.com/translate_tts?ie=UTF-8&q=${encoded}&tl=en&client=tw-ob`,
+        },
+        {
+          name: "StreamElements TTS",
+          url: `https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=${encoded}`,
+        },
+      ];
+    }
+
+    function tryHtml5AudioSources(sentenceId, text, rate, sessionId, sources, index = 0, notifiedFailure = false) {
+      if (sessionId !== playbackSessionCounter) return;
+
+      const t = UI_TEXT[state.uiLang];
+      const key = `${sentenceId}-${rate}`;
+
+      if (index >= sources.length) {
+        if (state.speakingKey === key) {
+          state.speakingKey = null;
+          renderSentencesGrid();
+        }
+        if (!notifiedFailure) {
+          showToast(t.speechUnsupportedToast, "warning");
+        }
+        return;
+      }
+
+      const currentSource = sources[index];
+
+      try {
+        if (activeFallbackAudio) {
+          try {
+            activeFallbackAudio.onended = null;
+            activeFallbackAudio.onerror = null;
+            activeFallbackAudio.pause();
+            activeFallbackAudio.src = "";
+          } catch (_) {}
+          activeFallbackAudio = null;
+        }
+
+        const audio = new Audio();
+        audio.preload = "auto";
+        audio.playbackRate = rate;
+        audio.defaultPlaybackRate = rate;
+        activeFallbackAudio = audio;
+
+        let settled = false;
+        const advanceToNextSource = () => {
+          if (settled || sessionId !== playbackSessionCounter) return;
+          settled = true;
+          try {
+            audio.onended = null;
+            audio.onerror = null;
+            audio.pause();
+            audio.src = "";
+          } catch (_) {}
+          if (activeFallbackAudio === audio) {
+            activeFallbackAudio = null;
+          }
+          tryHtml5AudioSources(
+            sentenceId,
+            text,
+            rate,
+            sessionId,
+            sources,
+            index + 1,
+            notifiedFailure
+          );
+        };
+
+        audio.onloadedmetadata = () => {
+          if (sessionId === playbackSessionCounter) {
+            try {
+              audio.playbackRate = rate;
+            } catch (_) {}
+          }
+        };
+
+        audio.onended = () => {
+          if (settled || sessionId !== playbackSessionCounter) return;
+          settled = true;
+          if (activeFallbackAudio === audio) {
+            activeFallbackAudio = null;
+          }
+          if (state.speakingKey === key) {
+            state.speakingKey = null;
+            renderSentencesGrid();
+          }
+        };
+
+        audio.onerror = () => {
+          advanceToNextSource();
+        };
+
+        audio.src = currentSource.url;
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise
+            .then(() => {
+              if (sessionId !== playbackSessionCounter || settled) return;
+              try {
+                audio.playbackRate = rate;
+              } catch (_) {}
+              state.audioEngineStatus = "fallback";
+              state.speakingKey = key;
+              updateAudioModeBadge();
+              renderSentencesGrid();
+              showToast(t.speakingToast(rate, currentSource.name), "info");
+            })
+            .catch(() => {
+              advanceToNextSource();
+            });
+        } else if (sessionId === playbackSessionCounter && !settled) {
+          state.audioEngineStatus = "fallback";
+          state.speakingKey = key;
+          updateAudioModeBadge();
+          renderSentencesGrid();
+          showToast(t.speakingToast(rate, currentSource.name), "info");
+        }
+      } catch (err) {
+        console.warn(`Fallback source ${currentSource.name} failed:`, err);
+        advanceToNextSource();
+      }
+    }
+
+    function playFallbackAudioChain(sentenceId, text, rate, sessionId) {
+      if (sessionId !== playbackSessionCounter) return;
+      const key = `${sentenceId}-${rate}`;
+      state.speakingKey = key;
+      renderSentencesGrid();
+      const sources = buildFallbackAudioSources(text);
+      tryHtml5AudioSources(sentenceId, text, rate, sessionId, sources, 0, false);
+    }
+
+    function speakSentence(sentenceId, text, rate) {
+      const t = UI_TEXT[state.uiLang];
+      const key = `${sentenceId}-${rate}`;
+
+      stopAllAudioPlayback(false);
+      const sessionId = playbackSessionCounter;
+
+      const hasSpeechSynthesis =
+        "speechSynthesis" in window &&
+        typeof window.SpeechSynthesisUtterance === "function";
+
+      if (!hasSpeechSynthesis) {
+        playFallbackAudioChain(sentenceId, text, rate, sessionId);
+        return;
+      }
+
+      try {
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = rate;
+        utter.pitch = 1.0;
+
+        if (voices && voices.length > 0) {
+          const preferredVoice =
+            voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en-us")) ||
+            voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+          if (preferredVoice) {
+            utter.voice = preferredVoice;
+          }
+        }
+
+        let didStart = false;
+        let fellBack = false;
+
+        const triggerFallbackOnce = () => {
+          if (fellBack || didStart || sessionId !== playbackSessionCounter) return;
+          fellBack = true;
+          clearTimeout(speechStartTimeoutId);
+          try {
+            window.speechSynthesis.cancel();
+          } catch (_) {}
+          playFallbackAudioChain(sentenceId, text, rate, sessionId);
+        };
+
+        state.speakingKey = key;
+        renderSentencesGrid();
+
+        // Short timeout safeguard for Android WebView where speechSynthesis hangs silently
+        speechStartTimeoutId = setTimeout(() => {
+          if (!didStart && state.speakingKey === key && sessionId === playbackSessionCounter) {
+            triggerFallbackOnce();
+          }
+        }, 850);
+
+        utter.onstart = () => {
+          if (sessionId !== playbackSessionCounter) return;
+          didStart = true;
+          clearTimeout(speechStartTimeoutId);
+          state.audioEngineStatus = "speech";
+          updateAudioModeBadge();
+          showToast(t.speakingToast(rate, "Web Speech"), "info");
+        };
+
+        utter.onend = () => {
+          clearTimeout(speechStartTimeoutId);
+          if (sessionId !== playbackSessionCounter) return;
+          if (!fellBack && state.speakingKey === key) {
+            state.speakingKey = null;
+            renderSentencesGrid();
+          }
+        };
+
+        utter.onerror = () => {
+          clearTimeout(speechStartTimeoutId);
+          if (sessionId !== playbackSessionCounter) return;
+          if (!didStart) {
+            triggerFallbackOnce();
+          } else if (state.speakingKey === key) {
+            state.speakingKey = null;
+            renderSentencesGrid();
+          }
+        };
+
+        window.speechSynthesis.speak(utter);
+
+        if (!voices || voices.length === 0) {
+          setTimeout(() => {
+            if (!didStart && !fellBack && state.speakingKey === key && sessionId === playbackSessionCounter) {
+              triggerFallbackOnce();
+            }
+          }, 900);
+        }
+      } catch (err) {
+        console.warn("SpeechSynthesis exception, switching to fallback:", err);
+        playFallbackAudioChain(sentenceId, text, rate, sessionId);
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        try {
+          window.speechSynthesis.getVoices();
+        } catch (_) {}
+      };
+    }
+
+    /**
+     * =========================================================================
+     * 6. FILTERING, SEARCH & PAGINATION LOGIC
+     * =========================================================================
+     */
+    function getFilteredSentences() {
+      const query = state.search.trim().toLowerCase();
+
+      return ALL_SENTENCES.filter((item) => {
+        if (state.category !== "All" && item.category !== state.category) {
+          return false;
+        }
+        if (state.onlyMastered && !state.masteredIds.has(item.id)) {
+          return false;
+        }
+        if (query) {
+          const idMatch = String(item.id) === query || `#${item.id}` === query;
+          const enMatch = item.en.toLowerCase().includes(query);
+          const loMatch = item.lo.toLowerCase().includes(query);
+          const catMatch = item.category.toLowerCase().includes(query);
+          return idMatch || enMatch || loMatch || catMatch;
+        }
+        return true;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function highlightMatch(text, query) {
+      const safe = escapeHtml(text);
+      const trimmed = query.trim();
+      if (!trimmed) return safe;
+
+      const escapedQuery = trimmed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      try {
+        const regex = new RegExp(`(${escapedQuery})`, "gi");
+        return safe.replace(
+          regex,
+          '<mark class="bg-amber-200/80 dark:bg-amber-500/30 text-slate-950 dark:text-amber-100 rounded px-0.5">$1</mark>'
+        );
+      } catch {
+        return safe;
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. RENDERING UI COMPONENTS
+     * =========================================================================
+     */
+    function applyStaticTranslations() {
+      const t = UI_TEXT[state.uiLang];
+
+      document.getElementById("appTitle").textContent = t.appTitle;
+      document.getElementById("appSubtitle").textContent = t.appSubtitle;
+      updateAudioModeBadge();
+      document.getElementById("practiceModeLabel").textContent = state.practiceMode
+        ? t.practiceModeOn
+        : t.practiceModeOff;
+      document.getElementById("progressBadgeText").textContent = t.progressBadge;
+      document.getElementById("sentencesUnit").textContent = t.sentencesUnit;
+      document.getElementById("filterMasteredLabel").textContent = state.onlyMastered
+        ? t.filterMasteredActive
+        : t.filterMasteredShow;
+      document.getElementById("resetProgressLabel").textContent = t.resetProgress;
+      document.getElementById("progressSubLabel").textContent = t.progressSub;
+      document.getElementById("statMatchingLabel").textContent = t.statMatching;
+      document.getElementById("statCategoriesLabel").textContent = t.statCategories;
+      document.getElementById("statAudioHint").textContent = t.statAudioHint;
+      document.getElementById("practiceBannerText").textContent = t.practiceBanner;
+      document.getElementById("revealAllLabel").textContent = t.revealAll;
+      document.getElementById("searchInput").placeholder = t.searchPlaceholder;
+      document.getElementById("perPageLabel").textContent = t.perPage;
+      document.getElementById("emptyTitle").textContent = t.emptyTitle;
+      document.getElementById("emptyDesc").textContent = t.emptyDesc;
+      document.getElementById("resetFiltersLabel").textContent = t.resetFilters;
+      document.getElementById("prevPageLabel").textContent = t.prevPage;
+      document.getElementById("nextPageLabel").textContent = t.nextPage;
+      document.getElementById("footerText").textContent = t.footer;
+
+      // Update active language pill styling
+      const loBtn = document.getElementById("langLoBtn");
+      const enBtn = document.getElementById("langEnBtn");
+      if (state.uiLang === "lo") {
+        loBtn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm";
+        enBtn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+      } else {
+        enBtn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm";
+        loBtn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+      }
+
+      // Practice mode button & banner state
+      const pmBtn = document.getElementById("practiceModeBtn");
+      const pmBanner = document.getElementById("practiceBanner");
+      if (state.practiceMode) {
+        pmBtn.classList.add("ring-2", "ring-indigo-500", "bg-indigo-50", "dark:bg-indigo-950/50");
+        pmBanner.classList.remove("hidden");
+      } else {
+        pmBtn.classList.remove("ring-2", "ring-indigo-500", "bg-indigo-50", "dark:bg-indigo-950/50");
+        pmBanner.classList.add("hidden");
+      }
+
+      // Mastered filter button state
+      const fmBtn = document.getElementById("filterMasteredBtn");
+      if (state.onlyMastered) {
+        fmBtn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold border border-emerald-500 bg-emerald-600 text-white shadow-sm transition";
+      } else {
+        fmBtn.className = "px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition";
+      }
+    }
+
+    function renderCategoryTabs() {
+      const container = document.getElementById("categoryTabs");
+      const tabKeys = ["All", ...Object.keys(CATEGORIES_DATA)];
+
+      container.innerHTML = tabKeys
+        .map((key) => {
+          const meta = CATEGORY_META[key];
+          const label = state.uiLang === "lo" ? meta.lo : meta.en;
+          const count =
+            key === "All"
+              ? ALL_SENTENCES.length
+              : ALL_SENTENCES.filter((s) => s.category === key).length;
+          const isActive = state.category === key;
+
+          const activeClasses =
+            "bg-blue-600 text-white border-blue-600 shadow-sm shadow-blue-600/20";
+          const inactiveClasses =
+            "bg-slate-50 dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800";
+
+          return `
+            <button
+              type="button"
+              data-category="${escapeHtml(key)}"
+              class="category-tab shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
+                isActive ? activeClasses : inactiveClasses
+              }"
+            >
+              <span>${escapeHtml(label)}</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[11px] font-bold ${
+                isActive
+                  ? "bg-white/20 text-white"
+                  : "bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300"
+              }">${count}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll(".category-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.getAttribute("data-category");
+          state.page = 1;
+          renderAll();
+        });
+      });
+    }
+
+    function updateProgressDashboard(filteredList, startIdx, endIdx) {
+      const t = UI_TEXT[state.uiLang];
+      const totalMastered = state.masteredIds.size;
+      const pct = ((totalMastered / ALL_SENTENCES.length) * 100).toFixed(1);
+
+      document.getElementById("masteredCount").textContent = totalMastered.toLocaleString();
+      document.getElementById("totalCorpusCount").textContent = ALL_SENTENCES.length.toLocaleString();
+      document.getElementById("masteryPercent").textContent = `${pct}%`;
+      document.getElementById("masteryBar").style.width = `${pct}%`;
+
+      document.getElementById("matchingCount").textContent = filteredList.length.toLocaleString();
+      document.getElementById("statShowingRange").textContent = t.statShowing(
+        startIdx + 1,
+        endIdx,
+        filteredList.length
+      );
+    }
+
+    function renderSentencesGrid() {
+      const t = UI_TEXT[state.uiLang];
+      const filtered = getFilteredSentences();
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / state.pageSize));
+
+      if (state.page > totalPages) {
+        state.page = totalPages;
+      }
+
+      const startIdx = (state.page - 1) * state.pageSize;
+      const endIdx = Math.min(startIdx + state.pageSize, totalItems);
+      const pageItems = filtered.slice(startIdx, endIdx);
+
+      updateProgressDashboard(filtered, startIdx, endIdx);
+
+      const grid = document.getElementById("sentencesGrid");
+      const emptyState = document.getElementById("emptyState");
+      const paginationBar = document.getElementById("paginationBar");
+
+      if (totalItems === 0) {
+        grid.innerHTML = "";
+        grid.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        paginationBar.classList.add("hidden");
+        return;
+      }
+
+      grid.classList.remove("hidden");
+      emptyState.classList.add("hidden");
+      paginationBar.classList.remove("hidden");
+
+      grid.innerHTML = pageItems
+        .map((item) => {
+          const isMastered = state.masteredIds.has(item.id);
+          const isRevealed = !state.practiceMode || state.revealedIds.has(item.id);
+          const catMeta = CATEGORY_META[item.category] || CATEGORY_META["All"];
+          const catLabel = state.uiLang === "lo" ? catMeta.lo : catMeta.en;
+
+          const isSpeakingNormal = state.speakingKey === `${item.id}-1`;
+          const isSpeakingSlow = state.speakingKey === `${item.id}-0.7`;
+
+          return `
+            <article
+              data-id="${item.id}"
+              class="group bg-white dark:bg-slate-900 rounded-2xl border ${
+                isMastered
+                  ? "border-emerald-300/90 dark:border-emerald-700/80 ring-1 ring-emerald-500/15"
+                  : "border-slate-200/80 dark:border-slate-800 hover:border-blue-300 dark:hover:border-slate-700"
+              } p-5 shadow-sm hover:shadow-md transition-all duration-200 flex flex-col justify-between gap-4"
+            >
+              <!-- Top Metadata: ID, Category & Mastered Toggle -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0">
+                      #${item.id}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold truncate ${catMeta.badgeClass}">
+                      ${escapeHtml(catLabel)}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-action="master"
+                    data-id="${item.id}"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-semibold transition shrink-0 ${
+                      isMastered
+                        ? "bg-emerald-600 text-white shadow-sm"
+                        : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-emerald-50 hover:text-emerald-700 dark:hover:bg-emerald-950/50 dark:hover:text-emerald-300"
+                    }"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                    <span>${isMastered ? t.masteredBtn : t.markMasteredBtn}</span>
+                  </button>
+                </div>
+
+                <!-- English Sentence -->
+                <p class="font-en text-base sm:text-lg font-semibold leading-snug text-slate-900 dark:text-white">
+                  ${highlightMatch(item.en, state.search)}
+                </p>
+
+                <!-- Lao Translation (or hidden behind Practice Mode reveal button) -->
+                <div class="pt-1">
+                  ${
+                    isRevealed
+                      ? `<p class="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 font-medium">
+                          ${highlightMatch(item.lo, state.search)}
+                        </p>`
+                      : `<button
+                          type="button"
+                          data-action="reveal"
+                          data-id="${item.id}"
+                          class="w-full py-2.5 px-3 rounded-xl border border-dashed border-indigo-300 dark:border-indigo-700 bg-indigo-50/60 dark:bg-indigo-950/30 hover:bg-indigo-100/80 dark:hover:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2"
+                        >
+                          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                          </svg>
+                          <span>${t.revealTranslationBtn}</span>
+                        </button>`
+                  }
+                </div>
+              </div>
+
+              <!-- Action Bar: TTS (1.0x & 0.7x) + Copy EN + Copy Pair -->
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-action="speak"
+                    data-rate="1"
+                    data-id="${item.id}"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
+                      isSpeakingNormal
+                        ? "bg-blue-600 text-white speaking-active"
+                        : "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/60"
+                    }"
+                    title="Listen at 1.0x normal speed"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                    <span>1.0x</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-action="speak"
+                    data-rate="0.7"
+                    data-id="${item.id}"
+                    class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold transition ${
+                      isSpeakingSlow
+                        ? "bg-indigo-600 text-white speaking-active"
+                        : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200/80 dark:hover:bg-slate-700"
+                    }"
+                    title="Listen slowly at 0.7x speed"
+                  >
+                    <span>0.7x</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    data-action="copy-en"
+                    data-id="${item.id}"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition"
+                  >
+                    ${t.copyEnBtn}
+                  </button>
+                  <button
+                    type="button"
+                    data-action="copy-pair"
+                    data-id="${item.id}"
+                    class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition"
+                  >
+                    ${t.copyPairBtn}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      // Update pagination footer controls
+      document.getElementById("paginationInfo").textContent = t.pageInfo(
+        state.page,
+        totalPages,
+        totalItems
+      );
+      document.getElementById("prevPageBtn").disabled = state.page <= 1;
+      document.getElementById("nextPageBtn").disabled = state.page >= totalPages;
+
+      const remaining = Math.max(0, totalItems - endIdx);
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+      document.getElementById("loadMoreLabel").textContent = t.loadMore(remaining);
+      loadMoreBtn.disabled = remaining === 0;
+    }
+
+    function renderAll() {
+      applyStaticTranslations();
+      renderCategoryTabs();
+      renderSentencesGrid();
+    }
+
+    /**
+     * =========================================================================
+     * 8. EVENT LISTENERS & INITIALIZATION
+     * =========================================================================
+     */
+    function bindEvents() {
+      // Card delegated clicks
+      document.getElementById("sentencesGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+
+        const action = btn.getAttribute("data-action");
+        const id = Number(btn.getAttribute("data-id"));
+        const sentence = ALL_SENTENCES.find((s) => s.id === id);
+        if (!sentence) return;
+
+        const t = UI_TEXT[state.uiLang];
+
+        if (action === "master") {
+          if (state.masteredIds.has(id)) {
+            state.masteredIds.delete(id);
+          } else {
+            state.masteredIds.add(id);
+          }
+          saveMasteredSet(state.masteredIds);
+          renderSentencesGrid();
+        } else if (action === "reveal") {
+          state.revealedIds.add(id);
+          renderSentencesGrid();
+        } else if (action === "speak") {
+          const rate = Number(btn.getAttribute("data-rate")) || 1;
+          speakSentence(id, sentence.en, rate);
+        } else if (action === "copy-en") {
+          copyTextToClipboard(sentence.en, t.copiedEnToast);
+        } else if (action === "copy-pair") {
+          const pairText = `${sentence.id}. ${sentence.en} — ${sentence.lo}`;
+          copyTextToClipboard(pairText, t.copiedPairToast);
+        }
+      });
+
+      // Instant search input
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        state.page = 1;
+        clearSearchBtn.classList.toggle("hidden", state.search.length === 0);
+        renderSentencesGrid();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        state.search = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        state.page = 1;
+        renderSentencesGrid();
+        searchInput.focus();
+      });
+
+      // Page size selector
+      const pageSizeSelect = document.getElementById("pageSizeSelect");
+      pageSizeSelect.value = String(state.pageSize);
+      pageSizeSelect.addEventListener("change", (e) => {
+        state.pageSize = Number(e.target.value) || 24;
+        localStorage.setItem(STORAGE_KEYS.PAGE_SIZE, String(state.pageSize));
+        state.page = 1;
+        renderSentencesGrid();
+      });
+
+      // Pagination buttons
+      document.getElementById("prevPageBtn").addEventListener("click", () => {
+        if (state.page > 1) {
+          state.page -= 1;
+          renderSentencesGrid();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      document.getElementById("nextPageBtn").addEventListener("click", () => {
+        const totalPages = Math.max(1, Math.ceil(getFilteredSentences().length / state.pageSize));
+        if (state.page < totalPages) {
+          state.page += 1;
+          renderSentencesGrid();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      // Load more expands visible items on current page
+      document.getElementById("loadMoreBtn").addEventListener("click", () => {
+        const totalItems = getFilteredSentences().length;
+        const currentShown = state.page * state.pageSize;
+        if (currentShown < totalItems) {
+          const nextSize = Math.min(100, state.pageSize + 24);
+          state.pageSize = nextSize;
+          renderSentencesGrid();
+        }
+      });
+
+      // Mastered filter toggle
+      document.getElementById("filterMasteredBtn").addEventListener("click", () => {
+        state.onlyMastered = !state.onlyMastered;
+        state.page = 1;
+        renderAll();
+      });
+
+      // Reset progress (two-step confirmation via toast, avoiding confirm())
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        const t = UI_TEXT[state.uiLang];
+        if (state.masteredIds.size === 0) return;
+
+        if (!state.pendingResetConfirm) {
+          state.pendingResetConfirm = true;
+          showToast(t.resetConfirmToast, "warning");
+          clearTimeout(state.resetTimerId);
+          state.resetTimerId = setTimeout(() => {
+            state.pendingResetConfirm = false;
+          }, 4000);
+        } else {
+          state.pendingResetConfirm = false;
+          clearTimeout(state.resetTimerId);
+          state.masteredIds.clear();
+          saveMasteredSet(state.masteredIds);
+          showToast(t.resetDoneToast, "success");
+          renderSentencesGrid();
+        }
+      });
+
+      // Practice Mode toggle
+      document.getElementById("practiceModeBtn").addEventListener("click", () => {
+        state.practiceMode = !state.practiceMode;
+        if (!state.practiceMode) {
+          state.revealedIds.clear();
+        }
+        applyStaticTranslations();
+        renderSentencesGrid();
+      });
+
+      document.getElementById("revealAllBtn").addEventListener("click", () => {
+        getFilteredSentences().forEach((item) => state.revealedIds.add(item.id));
+        renderSentencesGrid();
+      });
+
+      // Reset all filters from empty state
+      document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+        state.category = "All";
+        state.search = "";
+        state.onlyMastered = false;
+        state.page = 1;
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        renderAll();
+      });
+
+      // Language switcher (Lao / EN)
+      document.getElementById("langLoBtn").addEventListener("click", () => {
+        state.uiLang = "lo";
+        localStorage.setItem(STORAGE_KEYS.LANG, "lo");
+        renderAll();
+      });
+
+      document.getElementById("langEnBtn").addEventListener("click", () => {
+        state.uiLang = "en";
+        localStorage.setItem(STORAGE_KEYS.LANG, "en");
+        renderAll();
+      });
+
+      // Theme toggle (Light / Dark)
+      const themeBtn = document.getElementById("themeToggleBtn");
+      const sunIcon = document.getElementById("sunIcon");
+      const moonIcon = document.getElementById("moonIcon");
+
+      function syncThemeIcons() {
+        const isDark = document.documentElement.classList.contains("dark");
+        sunIcon.classList.toggle("hidden", !isDark);
+        moonIcon.classList.toggle("hidden", isDark);
+      }
+
+      const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
+      if (
+        savedTheme === "dark" ||
+        (!savedTheme && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ) {
+        document.documentElement.classList.add("dark");
+      }
+      syncThemeIcons();
+
+      themeBtn.addEventListener("click", () => {
+        document.documentElement.classList.toggle("dark");
+        const isDark = document.documentElement.classList.contains("dark");
+        localStorage.setItem(STORAGE_KEYS.THEME, isDark ? "dark" : "light");
+        syncThemeIcons();
+      });
+    }
+
+    // Boot application
+    document.addEventListener("DOMContentLoaded", () => {
+      bindEvents();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
